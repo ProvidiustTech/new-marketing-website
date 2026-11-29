@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState, type MouseEvent } from "react";
@@ -8,11 +9,12 @@ import { EASE } from "./motion";
 
 /* eslint-disable @next/next/no-img-element */
 
+// The same pages PageNav links to on every other screen.
 const links = [
-  { label: "SERVICES", href: "#how-it-works" },
-  { label: "INDUSTRIES", href: "#industries" },
-  { label: "PRICING", href: "#about" },
-  { label: "RESOURCES", href: "#faq", chevron: true },
+  { label: "SERVICES", href: "/services" },
+  { label: "INDUSTRIES", href: "/industries" },
+  { label: "PRICING", href: "/pricing" },
+  { label: "RESOURCES", href: "/blog", chevron: true },
 ];
 
 /** Transparent over the hero, then a frosted bar once the page scrolls. */
@@ -47,7 +49,7 @@ export default function Nav() {
     };
   }, [open, lenis]);
 
-  // Menu links: close first (which unlocks scrolling), then glide to the section.
+  // In-page anchors (Contact Sales): close first (which unlocks scrolling), then glide to the section.
   const navTo = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
     e.preventDefault();
     setOpen(false);
@@ -76,7 +78,7 @@ export default function Nav() {
 
         <div className="hidden items-center gap-[35px] md:flex">
           {links.map((l) => (
-            <a
+            <Link
               key={l.label}
               href={l.href}
               className="group relative flex items-center gap-[9px] text-[12px] font-medium leading-[13.8px] tracking-[1px] text-white transition-opacity hover:opacity-80"
@@ -88,7 +90,7 @@ export default function Nav() {
                 </svg>
               )}
               <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white/80 transition-transform duration-300 ease-out group-hover:scale-x-100" />
-            </a>
+            </Link>
           ))}
         </div>
 
@@ -149,14 +151,14 @@ export default function Nav() {
             className="mx-auto mt-2 flex max-w-[1048px] touch-none flex-col gap-1 rounded-3xl border border-white/15 bg-[#06224a]/90 p-3 text-white backdrop-blur-xl md:hidden"
           >
             {links.map((l) => (
-              <a
+              <Link
                 key={l.label}
                 href={l.href}
-                onClick={(e) => navTo(e, l.href)}
+                onClick={close}
                 className="rounded-2xl px-4 py-3 text-[15px] font-medium hover:bg-white/10"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
             <a
               href="#contact"
