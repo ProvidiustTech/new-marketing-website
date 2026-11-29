@@ -6,7 +6,9 @@ import { EASE, Reveal } from "./motion";
 
 /* eslint-disable @next/next/no-img-element */
 
-const faqs = [
+export type FaqItem = { from: string; q: string; a: string[]; ago?: string };
+
+const DEFAULT_FAQS: FaqItem[] = [
   {
     from: "Emma Wilson",
     q: "What is Providius?",
@@ -66,7 +68,9 @@ const faqs = [
   },
 ];
 
-export default function Faq() {
+/** FAQ "mail client". Pages can pass their own questions and window title; the home page uses the defaults. */
+export default function Faq({ items = DEFAULT_FAQS, title = "FAQs" }: { items?: FaqItem[]; title?: string } = {}) {
+  const faqs = items;
   const [active, setActive] = useState(0);
   const [read, setRead] = useState<number[]>([0]);
   const [query, setQuery] = useState("");
@@ -76,7 +80,7 @@ export default function Faq() {
     return faqs
       .map((f, i) => ({ ...f, i }))
       .filter((f) => !q || f.q.toLowerCase().includes(q) || f.a.join(" ").toLowerCase().includes(q));
-  }, [query]);
+  }, [query, faqs]);
 
   const select = (i: number) => {
     setActive(i);
@@ -103,7 +107,7 @@ export default function Faq() {
           <div className="flex h-[27px] items-center gap-[10px] px-3 pt-1">
             <span className="size-[19px] rounded-full bg-white" />
             <span className="size-[19px] rounded-full bg-white" />
-            <span className="ml-1 text-[16px] font-medium">FAQs</span>
+            <span className="ml-1 text-[16px] font-medium">{title}</span>
           </div>
 
           <div className="flex flex-col md:flex-row">
@@ -142,7 +146,7 @@ export default function Faq() {
                         <span className="flex min-w-0 flex-1 flex-col gap-[2px]">
                           <span className={`flex justify-between text-[13px] ${isActive ? "text-white/20" : "text-white/55"}`}>
                             <span>{f.from}</span>
-                            <span>2m ago</span>
+                            <span>{f.ago ?? "2m ago"}</span>
                           </span>
                           <span className="text-[15px] font-semibold leading-6 text-white">{f.q}</span>
                         </span>
