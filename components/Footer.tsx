@@ -155,8 +155,10 @@ export default function Footer() {
         <Reveal delay={0.12} className="relative flex flex-col gap-10 pt-[30px]">
           <img
             alt="Providiustech"
-            src="/img/footer-logo.png"
-            className="absolute right-0 top-[28px] hidden h-[41px] w-auto md:block"
+            src="/img/logo.png"
+            width={720}
+            height={135}
+            className="absolute right-0 top-[28px] hidden h-[28px] w-auto md:block"
           />
           <div className="grid grid-cols-2 gap-10 md:max-w-[480px] md:gap-[115px]">
             <div className="flex flex-col gap-[22px]">

@@ -12,6 +12,12 @@ export const PHONE_DISPLAY = "+234 913 465 7970";
 
 export const EMAIL = "support@providiustech.com";
 
+/**
+ * Sales inbox: receives Get Started sign-ups, Contact Sales messages and demo requests.
+ * Used only on the server, so the browser can never choose where mail goes.
+ */
+export const SALES_EMAIL = "sales@providiustech.com";
+
 export const SOCIALS = {
   facebook: "https://www.facebook.com/share/1E19DrpDTg/?mibextid=wwXIfr",
   instagram:
