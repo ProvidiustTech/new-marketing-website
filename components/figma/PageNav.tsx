@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { motion } from "motion/react";
 import { useEffect, useState } from "react";
-import { whatsappLink } from "@/lib/site";
 import { EASE } from "../motion";
 import CropImg from "./CropImg";
 
@@ -30,10 +29,13 @@ export default function PageNav({
   active,
   variant = "light",
   order = ["SERVICES", "INDUSTRIES", "PRICING", "RESOURCES"],
+  getStarted = true,
 }: {
   active?: Label;
   variant?: Variant;
   order?: Label[];
+  /** Show the blue GET STARTED pill (Figma "Get started" frame). */
+  getStarted?: boolean;
 }) {
   const [stuck, setStuck] = useState(false);
   const [open, setOpen] = useState(false);
@@ -108,17 +110,23 @@ export default function PageNav({
             })}
           </ul>
 
-          <div className="flex items-center gap-3">
-            <a
-              href={whatsappLink()}
-              target="_blank"
-              rel="noreferrer"
+          <div className="flex items-center gap-3 lg:gap-8">
+            {getStarted && (
+              <Link
+                href="/get-started"
+                className="hidden h-[41px] items-center justify-center rounded-full bg-[#146ef5] px-7 font-sans text-[13px] font-semibold tracking-[-0.24px] text-white shadow-[0_8px_20px_rgba(20,110,245,0.35)] transition-transform hover:scale-[1.04] sm:flex"
+              >
+                GET STARTED
+              </Link>
+            )}
+            <Link
+              href="/contact-sales"
               className={`hidden h-[35px] w-[142px] items-center justify-center rounded-[22px] font-sans text-[12px] font-semibold tracking-[-0.24px] text-[#082249] transition-transform hover:scale-[1.04] sm:flex ${
                 isLight ? "bg-[#06b6d4]" : "bg-white"
               }`}
             >
               CONTACT SALES
-            </a>
+            </Link>
             <button
               type="button"
               aria-label={open ? "Close menu" : "Open menu"}
@@ -152,15 +160,24 @@ export default function PageNav({
                 </Link>
               </li>
             ))}
+            {getStarted && (
+              <li className="sm:hidden">
+                <Link
+                  href="/get-started"
+                  onClick={() => setOpen(false)}
+                  className="mt-2 flex h-11 items-center justify-center rounded-[22px] bg-[#146ef5] font-sans text-[13px] font-semibold text-white"
+                >
+                  GET STARTED
+                </Link>
+              </li>
+            )}
             <li className="sm:hidden">
-              <a
-                href={whatsappLink()}
-                target="_blank"
-                rel="noreferrer"
+              <Link
+                href="/contact-sales"
                 className="mt-2 flex h-11 items-center justify-center rounded-[22px] bg-[#06b6d4] font-sans text-[13px] font-semibold text-[#082249]"
               >
                 CONTACT SALES
-              </a>
+              </Link>
             </li>
           </ul>
         </div>

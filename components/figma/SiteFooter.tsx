@@ -3,7 +3,6 @@
 import { useState, type FormEvent } from "react";
 import { EMAIL, PHONE_DISPLAY, SOCIALS } from "@/lib/site";
 import { Reveal } from "../motion";
-import CropImg from "./CropImg";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -135,11 +134,13 @@ export default function SiteFooter() {
                   ))}
                 </div>
               </div>
-              <CropImg
-                src="/figma/services/footer-logo.png"
+              {/* New brand logo (white version, same file as the dark nav). */}
+              <img
+                src="/img/logo.png"
                 alt="ProvidiusTech"
-                className="h-[53px] w-[50px] shrink-0"
-                crop={{ left: -92.94, top: -126.92, width: 571, height: 358.04 }}
+                width={720}
+                height={135}
+                className="h-[30px] w-[160px] shrink-0 object-contain object-right"
               />
             </div>
 

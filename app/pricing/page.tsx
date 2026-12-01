@@ -5,7 +5,6 @@ import FullControlBanner from "@/components/figma/FullControlBanner";
 import PageNav from "@/components/figma/PageNav";
 import SiteFooter from "@/components/figma/SiteFooter";
 import { Reveal, Words } from "@/components/motion";
-import { whatsappLink } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Pricing | ProvidiusTech",
@@ -102,10 +101,10 @@ export default function PricingPage() {
             </p>
           </Reveal>
           <Reveal delay={0.5} className="flex flex-wrap justify-center gap-3">
-            <a href={whatsappLink()} target="_blank" rel="noreferrer" className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#146ef5] font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5">
+            <a href="/get-started" className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#146ef5] font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5">
               Get started
             </a>
-            <a href={whatsappLink()} target="_blank" rel="noreferrer" className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#06b6d4] font-jakarta text-[14px] font-bold text-[#082249] transition hover:-translate-y-0.5">
+            <a href="/contact-sales" className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#06b6d4] font-jakarta text-[14px] font-bold text-[#082249] transition hover:-translate-y-0.5">
               Talk to our team
             </a>
           </Reveal>
@@ -123,7 +122,7 @@ export default function PricingPage() {
                 <p className="mt-5 font-inter text-[16px] leading-[1.35]">Be among the businesses shaping the future of customer support.</p>
                 <div className="my-6 h-px bg-white/70" />
                 <Bullets light items={["Every Feature available on Providius Tech in your region"]} />
-                <a href={whatsappLink()} target="_blank" rel="noreferrer" className={`${cta} mt-auto mb-16`}>
+                <a href="/get-started" className={`${cta} mt-auto mb-16`}>
                   Free for 14 Days
                 </a>
               </div>
@@ -150,10 +149,10 @@ export default function PricingPage() {
                     "Usage-based billing",
                   ]}
                 />
-                <a href={whatsappLink()} target="_blank" rel="noreferrer" className={`${cta} mt-7`}>
+                <a href="/contact-sales" className={`${cta} mt-7`}>
                   Talk to our team
                 </a>
-                <a href={whatsappLink("Hi, I'd like a custom quote.")} target="_blank" rel="noreferrer" className="mt-5 text-center font-inter text-[18px] font-medium text-[#2563eb] hover:underline">
+                <a href="/contact-sales" className="mt-5 text-center font-inter text-[18px] font-medium text-[#2563eb] hover:underline">
                   Custom quote
                 </a>
                 <p className="mt-4 text-center font-inter text-[11px] leading-[1.4] text-[#334155]">
@@ -178,11 +177,11 @@ export default function PricingPage() {
                   items={["AI-powered customer support", "limited supported channel connections", "Human escalation", "Support monitoring and Visibility"]}
                 />
                 <div className="mt-auto pt-7">
-                  <a href={whatsappLink()} target="_blank" rel="noreferrer" className={cta}>
+                  <a href="/contact-sales" className={cta}>
                     Talk to our team
                   </a>
                 </div>
-                <a href={whatsappLink("Hi, I'd like a custom quote.")} target="_blank" rel="noreferrer" className="mt-5 text-center font-inter text-[18px] font-medium text-[#2563eb] hover:underline">
+                <a href="/contact-sales" className="mt-5 text-center font-inter text-[18px] font-medium text-[#2563eb] hover:underline">
                   Custom quote
                 </a>
                 <p className="mt-4 font-inter text-[11px] leading-[1.4] text-[#1e293b]">

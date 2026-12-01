@@ -1,7 +1,8 @@
 "use client";
 
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useLenis } from "lenis/react";
+import { useEffect, useRef, useState } from "react";
 import { EASE, Reveal } from "../motion";
 
 type Tone = "hl" | "plain" | "accent";
@@ -196,33 +197,106 @@ function CapabilityCard({ card, className = "", delay = 0 }: { card: Card; class
 }
 
 /** Industry tabs: one panel per sector with its copy, tags, live chat mock and capability cards. */
+// Height of the fixed page nav (top offset + pill), so the tab bar pins just below it.
+const NAV_OFFSET = { base: 96, md: 92 };
+
 export default function IndustryTabs() {
   const [idx, setIdx] = useState(0);
+  const [stuck, setStuck] = useState(false);
+  const sectionRef = useRef<HTMLElement>(null);
+  const sentinelRef = useRef<HTMLDivElement>(null);
+  const stripRef = useRef<HTMLDivElement>(null);
+  const lenis = useLenis();
   const industry = industries[idx];
   const [a, b, c, d, e] = industry.cards;
 
+  // "Stuck" once the spot the bar starts from has scrolled up under the page nav.
+  useEffect(() => {
+    const el = sentinelRef.current;
+    if (!el) return;
+    const io = new IntersectionObserver(
+      ([entry]) => setStuck(!entry.isIntersecting && entry.boundingClientRect.top < NAV_OFFSET.base),
+      { rootMargin: `-${NAV_OFFSET.base}px 0px 0px 0px` },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+
+  const select = (i: number) => {
+    setIdx(i);
+
+    // Scrolled into the section? Go back to the top of the new industry's content.
+    const section = sectionRef.current;
+    if (section && section.getBoundingClientRect().top < 0) {
+      const offset = -(window.innerWidth >= 768 ? NAV_OFFSET.md : NAV_OFFSET.base);
+      if (lenis) lenis.scrollTo(section, { offset });
+      else window.scrollTo({ top: section.getBoundingClientRect().top + window.scrollY + offset, behavior: "smooth" });
+    }
+
+    // Keep the chosen tab centred in the swipeable strip on smaller screens.
+    const strip = stripRef.current;
+    const btn = strip?.children[i] as HTMLElement | undefined;
+    if (strip && btn && strip.scrollWidth > strip.clientWidth) {
+      strip.scrollTo({ left: btn.offsetLeft - (strip.clientWidth - btn.offsetWidth) / 2, behavior: "smooth" });
+    }
+  };
+
   return (
-    <section className="mx-auto w-full max-w-[1000px] px-5 xl:px-0">
-      <Reveal className="flex flex-wrap justify-center gap-4">
-        {industries.map((ind, i) => (
-          <button
-            key={ind.label}
-            type="button"
-            aria-pressed={i === idx}
-            onClick={() => setIdx(i)}
-            className={`flex h-[95px] flex-col justify-center rounded-[10px] px-6 text-left transition-all duration-300 ${
-              i === idx
-                ? "bg-[#14bfd6] text-white shadow-[0_10px_24px_rgba(6,182,212,0.3)]"
-                : "border border-[#eef0f4] bg-white text-[#1e293b] shadow-[0_2px_6px_rgba(15,23,42,0.04)] hover:-translate-y-0.5 hover:border-[#14bfd6]/50"
+    <section ref={sectionRef} className="mx-auto w-full max-w-[1000px] px-5 xl:px-0">
+      <div ref={sentinelRef} aria-hidden className="h-px" />
+
+      {/* Second nav: pins under the page nav for the whole industry section, then scrolls away with it. */}
+      <div className="sticky top-[96px] z-40 -mx-5 px-3 md:top-[92px] lg:mx-0 lg:px-0">
+        <Reveal>
+          <nav
+            aria-label="Industries"
+            className={`mx-auto w-full rounded-[18px] transition-all duration-300 lg:w-fit ${
+              stuck ? "bg-white/85 p-1.5 shadow-[0_12px_32px_rgba(15,23,42,0.14)] backdrop-blur-xl md:p-2" : ""
             }`}
           >
-            <span className={`font-inter text-[11px] font-medium uppercase leading-[18px] tracking-[0.3px] ${i === idx ? "text-white/85" : "text-[#64748b]"}`}>
-              By industry
-            </span>
-            <span className="mt-1 font-inter text-[15px] font-semibold leading-[1.4]">{ind.label}</span>
-          </button>
-        ))}
-      </Reveal>
+            <div
+              ref={stripRef}
+              role="tablist"
+              className="no-scrollbar flex snap-x snap-mandatory gap-2 overflow-x-auto px-2 lg:flex-wrap lg:justify-center lg:gap-4 lg:overflow-visible lg:px-0"
+            >
+              {industries.map((ind, i) => {
+                const on = i === idx;
+                return (
+                  <button
+                    key={ind.label}
+                    type="button"
+                    role="tab"
+                    aria-selected={on}
+                    onClick={() => select(i)}
+                    className={`flex shrink-0 snap-center flex-col justify-center rounded-[10px] px-4 text-left transition-all duration-300 md:px-6 ${
+                      stuck ? "h-[52px] md:h-[60px]" : "h-[68px] md:h-[95px]"
+                    } ${
+                      on
+                        ? "bg-[#14bfd6] text-white shadow-[0_10px_24px_rgba(6,182,212,0.3)]"
+                        : "border border-[#eef0f4] bg-white text-[#1e293b] shadow-[0_2px_6px_rgba(15,23,42,0.04)] hover:border-[#14bfd6]/50"
+                    }`}
+                  >
+                    <span
+                      className={`font-inter font-medium uppercase tracking-[0.3px] transition-all duration-300 ${
+                        stuck ? "text-[9px] leading-[12px]" : "text-[10px] leading-[16px] md:text-[11px] md:leading-[18px]"
+                      } ${on ? "text-white/85" : "text-[#64748b]"}`}
+                    >
+                      By industry
+                    </span>
+                    <span
+                      className={`whitespace-nowrap font-inter font-semibold leading-[1.4] transition-all duration-300 ${
+                        stuck ? "text-[13px] md:text-[14px]" : "mt-0.5 text-[14px] md:mt-1 md:text-[15px]"
+                      }`}
+                    >
+                      {ind.label}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </nav>
+        </Reveal>
+      </div>
 
       <AnimatePresence mode="wait">
         <motion.div

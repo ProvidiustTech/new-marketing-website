@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useLenis } from "lenis/react";
 import { AnimatePresence, motion } from "motion/react";
-import { useEffect, useState, type MouseEvent } from "react";
+import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { EASE } from "./motion";
 
@@ -49,17 +49,6 @@ export default function Nav() {
     };
   }, [open, lenis]);
 
-  // In-page anchors (Contact Sales): close first (which unlocks scrolling), then glide to the section.
-  const navTo = (e: MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setOpen(false);
-    // Wait a tick for the lock to release, then force the glide even if Lenis was just restarted.
-    window.setTimeout(() => {
-      if (lenis) lenis.scrollTo(href, { offset: -90, force: true });
-      else document.querySelector(href)?.scrollIntoView({ behavior: "smooth" });
-    }, 60);
-  };
-
   return (
     <header className="fixed inset-x-0 top-0 z-50 w-full px-4 pt-3 md:px-10 md:pt-5">
       <motion.nav
@@ -94,9 +83,15 @@ export default function Nav() {
           ))}
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2 lg:gap-8">
+          <Link
+            href="/get-started"
+            className="hidden h-[41px] items-center justify-center rounded-full bg-[#146ef5] px-7 text-[13px] font-semibold tracking-[-0.24px] text-white shadow-[0_8px_20px_rgba(20,110,245,0.35)] transition-transform hover:scale-[1.04] sm:flex"
+          >
+            GET STARTED
+          </Link>
           <motion.a
-            href="#contact"
+            href="/contact-sales"
             whileHover={{ scale: 1.04 }}
             whileTap={{ scale: 0.97 }}
             className="hidden h-[35px] w-[142px] place-items-center rounded-[22px] bg-white text-[12px] font-semibold leading-[13.8px] tracking-[-0.24px] text-[#082249] sm:grid"
@@ -160,9 +155,16 @@ export default function Nav() {
                 {l.label}
               </Link>
             ))}
+            <Link
+              href="/get-started"
+              onClick={close}
+              className="mt-1 rounded-full bg-[#146ef5] px-4 py-3 text-center text-[13px] font-semibold text-white"
+            >
+              GET STARTED
+            </Link>
             <a
-              href="#contact"
-              onClick={(e) => navTo(e, "#contact")}
+              href="/contact-sales"
+              onClick={close}
               className="mt-1 rounded-full bg-white px-4 py-3 text-center text-[13px] font-semibold text-[#082249]"
             >
               CONTACT SALES
