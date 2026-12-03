@@ -87,6 +87,8 @@ export type EmailContent = {
   buttonUrl?: string;
   afterButton?: string[];
   reason: string; // "You received this email because ..."
+  /** "icons" (default) for clients; "text" for our team inboxes, which block images. */
+  socials?: "icons" | "text";
 };
 
 const white = (inner: string) => `<div class="gm-screen"><div class="gm-diff">${inner}</div></div>`;
@@ -108,11 +110,27 @@ const button = (text: string, url: string) => {
 const link = (href: string, text: string) =>
   `<a class="em-link" href="${e(href)}" target="_blank" style="color:${BLUE_600};text-decoration:underline;">${e(text)}</a>`;
 
-const socials = () =>
-  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;"><tr>${SOCIAL_LINKS.map(
-    ([name, url, icon]) =>
-      `<td style="padding:0 10px 0 0;"><a href="${e(url)}" target="_blank"><img src="${icon}" width="32" height="32" alt="${name}" style="display:block;border:0;width:32px;height:32px;"></a></td>`,
-  ).join("")}</tr></table>`;
+// Icons for clients. Text buttons for the team inboxes: Gmail's app on our
+// non-Google inboxes blocks every image until "Show images" is tapped, and
+// text buttons still show there.
+const socialRow = (cells: string) =>
+  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 14px;"><tr>${cells}</tr></table>`;
+
+const socialIcons = () =>
+  socialRow(
+    SOCIAL_LINKS.map(
+      ([name, url, icon]) =>
+        `<td style="padding:0 10px 4px 0;"><a href="${e(url)}" target="_blank"><img src="${icon}" width="32" height="32" alt="${name}" style="display:block;border:0;outline:none;width:32px;height:32px;color:${BLUE_600};font-family:${FONT};font-size:10px;"></a></td>`,
+    ).join(""),
+  );
+
+const socialText = () =>
+  socialRow(
+    SOCIAL_LINKS.map(
+      ([name, url]) =>
+        `<td style="padding:0 8px 8px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${BLUE_600}" style="border-radius:999px;background-color:${BLUE_600};background-image:${SOLID_BLUE};"><a href="${e(url)}" target="_blank" style="display:block;padding:7px 14px;text-decoration:none;color:#FFFFFF;">${white(`<span style="font-family:${FONT};font-size:13px;font-weight:700;color:#FFFFFF;line-height:16px;">${e(name)}</span>`)}</a></td></tr></table></td>`,
+    ).join(""),
+  );
 
 export function renderEmail(c: EmailContent): string {
   let body = (c.paragraphs ?? []).map((t) => p(t)).join("");
@@ -156,7 +174,7 @@ ${STYLE}
 <tr><td align="center" style="padding:28px 12px;">
 <table class="em-card" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;max-width:600px;background-color:#FFFFFF;border-radius:18px;">
   <tr><td class="em-pad" bgcolor="${NAVY_900}" style="background-color:${NAVY_900};background-image:${HEADER_BG};border-radius:18px 18px 0 0;padding:30px 36px 38px;">
-    <a href="${SITE_URL}" target="_blank" style="text-decoration:none;"><img src="${LOGO_URL}" width="168" height="32" alt="ProvidiusTech" style="display:block;border:0;width:168px;height:auto;"></a>
+    <a href="${SITE_URL}" target="_blank" style="text-decoration:none;color:#FFFFFF;"><img src="${LOGO_URL}" width="168" height="32" alt="ProvidiusTech" style="display:block;border:0;outline:none;width:168px;height:auto;color:#FFFFFF;font-family:${FONT};font-size:22px;font-weight:700;line-height:32px;"></a>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:34px 0 14px;"><tr>
       <td bgcolor="${BLUE_600}" style="background-color:${BLUE_600};background-image:${SOLID_BLUE};border-radius:6px;padding:6px 12px;">${white(label)}</td>
     </tr></table>
@@ -169,7 +187,7 @@ ${STYLE}
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
       <td class="em-rule" style="border-top:1px solid ${BLUE_200};padding-top:24px;">
         <p class="em-strong" style="margin:0 0 12px;font-family:${FONT};font-size:15px;font-weight:700;color:${NAVY_900};">Follow ProvidiusTech</p>
-        ${socials()}
+        ${c.socials === "text" ? socialText() : socialIcons()}
         <p class="em-text" style="margin:0 0 8px;font-family:${FONT};font-size:14px;line-height:1.6;color:${TEXT};">Need help? Email ${link(`mailto:${EMAIL}`, EMAIL)}</p>
         <p class="em-muted" style="margin:0;font-family:${FONT};font-size:13px;line-height:1.6;color:${MUTED};">${e(c.reason)}</p>
       </td>
