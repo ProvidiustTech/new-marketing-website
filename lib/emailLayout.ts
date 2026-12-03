@@ -35,11 +35,11 @@ const SITE_URL = "https://www.providiustech.com";
 const ASSETS = `${SITE_URL}/img`;
 const LOGO_URL = `${ASSETS}/logo.png`; // white wordmark, 720x135
 
-const SOCIAL_LINKS: [string, string, string][] = [
-  ["Facebook", SOCIALS.facebook, `${ASSETS}/email/facebook.png`],
-  ["Instagram", SOCIALS.instagram, `${ASSETS}/email/instagram.png`],
-  ["X", SOCIALS.x, `${ASSETS}/email/x.png`],
-  ["WhatsApp", whatsappLink(), `${ASSETS}/email/whatsapp.png`],
+const SOCIAL_LINKS: [string, string][] = [
+  ["Facebook", SOCIALS.facebook],
+  ["Instagram", SOCIALS.instagram],
+  ["X", SOCIALS.x],
+  ["WhatsApp", whatsappLink()],
 ];
 
 const FONT = "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
@@ -108,10 +108,13 @@ const button = (text: string, url: string) => {
 const link = (href: string, text: string) =>
   `<a class="em-link" href="${e(href)}" target="_blank" style="color:${BLUE_600};text-decoration:underline;">${e(text)}</a>`;
 
+// Text buttons rather than icons: some mail apps (Gmail's app on non-Google
+// inboxes) block every image until the reader taps "Show images", even
+// attached ones, and these still show there.
 const socials = () =>
-  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 18px;"><tr>${SOCIAL_LINKS.map(
-    ([name, url, icon]) =>
-      `<td style="padding:0 10px 0 0;"><a href="${e(url)}" target="_blank"><img src="${icon}" width="32" height="32" alt="${name}" style="display:block;border:0;width:32px;height:32px;"></a></td>`,
+  `<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:0 0 10px;"><tr>${SOCIAL_LINKS.map(
+    ([name, url]) =>
+      `<td style="padding:0 8px 8px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td bgcolor="${BLUE_600}" style="border-radius:999px;background-color:${BLUE_600};background-image:${SOLID_BLUE};"><a href="${e(url)}" target="_blank" style="display:block;padding:7px 14px;text-decoration:none;color:#FFFFFF;">${white(`<span style="font-family:${FONT};font-size:13px;font-weight:700;color:#FFFFFF;line-height:16px;">${e(name)}</span>`)}</a></td></tr></table></td>`,
   ).join("")}</tr></table>`;
 
 export function renderEmail(c: EmailContent): string {
@@ -156,7 +159,7 @@ ${STYLE}
 <tr><td align="center" style="padding:28px 12px;">
 <table class="em-card" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;max-width:600px;background-color:#FFFFFF;border-radius:18px;">
   <tr><td class="em-pad" bgcolor="${NAVY_900}" style="background-color:${NAVY_900};background-image:${HEADER_BG};border-radius:18px 18px 0 0;padding:30px 36px 38px;">
-    <a href="${SITE_URL}" target="_blank" style="text-decoration:none;"><img src="${LOGO_URL}" width="168" height="32" alt="ProvidiusTech" style="display:block;border:0;width:168px;height:auto;"></a>
+    <a href="${SITE_URL}" target="_blank" style="text-decoration:none;color:#FFFFFF;"><img src="${LOGO_URL}" width="168" height="32" alt="ProvidiusTech" style="display:block;border:0;outline:none;width:168px;height:auto;color:#FFFFFF;font-family:${FONT};font-size:22px;font-weight:700;line-height:32px;"></a>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:34px 0 14px;"><tr>
       <td bgcolor="${BLUE_600}" style="background-color:${BLUE_600};background-image:${SOLID_BLUE};border-radius:6px;padding:6px 12px;">${white(label)}</td>
     </tr></table>
