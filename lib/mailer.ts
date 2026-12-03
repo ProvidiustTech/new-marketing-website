@@ -1,4 +1,5 @@
 import nodemailer from "nodemailer";
+import { INLINE_IMAGES } from "@/lib/emailAssets";
 import { type EmailContent, renderEmail, renderText } from "@/lib/emailLayout";
 
 // Shared SMTP sender for the website forms (Resend's SMTP relay). Required env
@@ -49,6 +50,13 @@ export async function sendSiteMail({ to, replyTo, subject, content }: Mail) {
     subject,
     text: renderText(content),
     html: renderEmail(content),
+    attachments: INLINE_IMAGES.map(({ cid, filename, base64 }) => ({
+      cid,
+      filename,
+      content: Buffer.from(base64, "base64"),
+      contentType: "image/png",
+      contentDisposition: "inline" as const,
+    })),
   });
 }
 
