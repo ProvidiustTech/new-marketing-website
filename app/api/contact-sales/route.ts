@@ -1,7 +1,9 @@
-import { EMAIL_RE, field, MailNotConfiguredError, sendSiteMail } from "@/lib/mailer";
+import { EMAIL_RE, field, MailNotConfiguredError, replyLink, sendFormEmails } from "@/lib/mailer";
 import { SALES_EMAIL } from "@/lib/site";
 
-// Contact Sales page: "message" is the form in the hero, "demo" is a Book A Demo slot request.
+// Contact Sales page: "message" is the form in the hero, "demo" is a Book A Demo
+// slot request. Each emails the sales inbox and sends the person a confirmation
+// (see lib/mailer.ts).
 
 const json = (body: unknown, status = 200) => Response.json(body, { status });
 
@@ -16,7 +18,7 @@ export async function POST(request: Request) {
   const email = field(input.email, 200);
   if (!EMAIL_RE.test(email)) return json({ error: "Please enter a valid work email address." }, 400);
 
-  let mail: Parameters<typeof sendSiteMail>[0];
+  let emails: Parameters<typeof sendFormEmails>;
 
   if (input.kind === "demo") {
     const name = field(input.name, 120);
@@ -24,19 +26,50 @@ export async function POST(request: Request) {
     const timezone = field(input.timezone, 80);
     if (!name) return json({ error: "Please enter your name." }, 400);
     if (!slot) return json({ error: "Please pick a time on the calendar." }, 400);
-    mail = {
-      to: SALES_EMAIL,
-      replyTo: email,
-      subject: `Demo request: ${name} – ${slot}`,
-      heading: "New demo request from the Contact Sales page",
-      rows: [
-        ["Name", name],
-        ["Email", email],
-        ["Requested time", slot],
-        ["Time zone", timezone || "-"],
-        ["Length", "20 minutes, Google Meet"],
-      ],
-    };
+    const subject = `Demo request: ${name} – ${slot}`;
+    const details: [string, string][] = [
+      ["Name", name],
+      ["Email", email],
+      ["Requested time", slot],
+      ["Time zone", timezone || "-"],
+      ["Length", "20 minutes, Google Meet"],
+    ];
+    emails = [
+      {
+        to: SALES_EMAIL,
+        replyTo: email,
+        subject,
+        content: {
+          label: "Demo request",
+          headline: `${name} booked a demo`,
+          preheader: `Requested time: ${slot}`,
+          paragraphs: ["Someone asked for a demo on the Contact Sales page. Send them a calendar invite to confirm the time."],
+          detailsTitle: "Demo details",
+          details,
+          buttonText: `Reply to ${name}`,
+          buttonUrl: replyLink(email, subject),
+          reason: "You received this email because someone booked a demo on providiustech.com.",
+        },
+      },
+      {
+        to: email,
+        replyTo: SALES_EMAIL,
+        subject: "Your ProvidiusTech demo request",
+        content: {
+          label: "Demo requested",
+          headline: `Thanks, ${name}. Your demo is requested.`,
+          preheader: `We'll confirm ${slot} with a calendar invite shortly.`,
+          paragraphs: [
+            "Thanks for booking a demo with ProvidiusTech. We'll send you a Google Meet calendar invite to confirm the time shortly.",
+          ],
+          detailsTitle: "Your request",
+          details,
+          afterButton: ["Need a different time? Just reply to this email."],
+          reason: "You received this email because you booked a demo on providiustech.com.",
+        },
+      },
+      "Demo request",
+    ];
   } else {
     const first = field(input.firstName, 80);
     const last = field(input.lastName, 80);
@@ -45,23 +78,57 @@ export async function POST(request: Request) {
     if (!first || !last) return json({ error: "Please enter your first and last name." }, 400);
     if (!company) return json({ error: "Please enter your company name." }, 400);
     if (!message) return json({ error: "Please tell us how we can help." }, 400);
-    mail = {
-      to: SALES_EMAIL,
-      replyTo: email,
-      subject: `Sales enquiry: ${first} ${last} (${company})`,
-      heading: "New enquiry from the Contact Sales page",
-      rows: [
-        ["Name", `${first} ${last}`],
-        ["Work email", email],
-        ["Company", company],
-        ["Product updates", input.updates === true ? "Yes, opted in" : "No"],
-      ],
-      note: { label: "Message", text: message },
-    };
+    const subject = `Sales enquiry: ${first} ${last} (${company})`;
+    const details: [string, string][] = [
+      ["Name", `${first} ${last}`],
+      ["Work email", email],
+      ["Company", company],
+      ["Product updates", input.updates === true ? "Yes, opted in" : "No"],
+    ];
+    emails = [
+      {
+        to: SALES_EMAIL,
+        replyTo: email,
+        subject,
+        content: {
+          label: "Sales enquiry",
+          headline: `${first} from ${company} wants to talk`,
+          preheader: message.slice(0, 120),
+          paragraphs: ["Someone sent a message from the Contact Sales page. Reply to this email to answer them directly."],
+          detailsTitle: "Contact details",
+          details,
+          noteTitle: "Message",
+          note: message,
+          buttonText: `Reply to ${first}`,
+          buttonUrl: replyLink(email, subject),
+          reason: "You received this email because someone contacted sales on providiustech.com.",
+        },
+      },
+      {
+        to: email,
+        replyTo: SALES_EMAIL,
+        subject: "We got your message",
+        content: {
+          label: "Message received",
+          headline: `Thanks, ${first}. We'll be in touch.`,
+          preheader: "Our sales team will get back to you within one business day.",
+          paragraphs: [
+            "Thanks for contacting ProvidiusTech. Our sales team will get back to you within one business day.",
+            "Here is a copy of what you sent us:",
+          ],
+          details,
+          noteTitle: "Your message",
+          note: message,
+          afterButton: ["Need to add something? Just reply to this email."],
+          reason: "You received this email because you contacted our sales team on providiustech.com.",
+        },
+      },
+      "Contact sales form",
+    ];
   }
 
   try {
-    await sendSiteMail(mail);
+    await sendFormEmails(...emails);
     return json({ ok: true });
   } catch (err) {
     console.error("Contact sales form:", err);

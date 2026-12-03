@@ -1,7 +1,8 @@
-import { EMAIL_RE, field, MailNotConfiguredError, sendSiteMail } from "@/lib/mailer";
+import { EMAIL_RE, field, MailNotConfiguredError, replyLink, sendFormEmails } from "@/lib/mailer";
 import { SALES_EMAIL } from "@/lib/site";
 
-// Emails each Get Started sign-up to the sales inbox.
+// Get Started sign-ups. Emails the sales inbox and sends the business a
+// confirmation (see lib/mailer.ts).
 
 const json = (body: unknown, status = 200) => Response.json(body, { status });
 
@@ -24,21 +25,56 @@ export async function POST(request: Request) {
   if (!EMAIL_RE.test(email)) return json({ error: "Please enter a valid business email address." }, 400);
   if (input.terms !== true) return json({ error: "Please accept the Terms of Service and Privacy Policy." }, 400);
 
+  const subject = `New sign-up: ${business}`;
+  const details: [string, string][] = [
+    ["Business name", business],
+    ["Business email", email],
+    ["Website", website || "-"],
+    ["Monthly enquiries", volume || "-"],
+    ["Industry", industry || "-"],
+  ];
+
   try {
-    await sendSiteMail({
-      to: SALES_EMAIL,
-      replyTo: email,
-      subject: `New sign-up: ${business}`,
-      heading: "New Get Started sign-up from the Providiustech website",
-      rows: [
-        ["Business name", business],
-        ["Business email", email],
-        ["Website", website || "-"],
-        ["Monthly enquiries", volume || "-"],
-        ["Industry", industry || "-"],
-      ],
-      note: { label: "What they'd like help with", text: help || "(not given)" },
-    });
+    await sendFormEmails(
+      {
+        to: SALES_EMAIL,
+        replyTo: email,
+        subject,
+        content: {
+          label: "New lead",
+          headline: `${business} wants to get started`,
+          preheader: `${business} signed up on the Get Started page.`,
+          paragraphs: ["A business signed up on the Get Started page. Reply to this email to reach them directly."],
+          detailsTitle: "Sign-up details",
+          details,
+          noteTitle: "What they'd like help with",
+          note: help || "(not given)",
+          buttonText: `Reply to ${business}`,
+          buttonUrl: replyLink(email, subject),
+          reason: "You received this email because someone signed up on providiustech.com.",
+        },
+      },
+      {
+        to: email,
+        replyTo: SALES_EMAIL,
+        subject: "Welcome to ProvidiusTech: next steps",
+        content: {
+          label: "Welcome",
+          headline: `Thanks for signing up, ${business}`,
+          preheader: "Our team will reach out within one business day to set you up.",
+          paragraphs: [
+            "Thanks for choosing ProvidiusTech. We've received your details and a member of our team will reach out within one business day to set up your AI assistant.",
+            "Here is what you told us:",
+          ],
+          details,
+          noteTitle: "What you'd like help with",
+          note: help || "(not given)",
+          afterButton: ["Questions in the meantime? Just reply to this email."],
+          reason: "You received this email because you signed up on providiustech.com.",
+        },
+      },
+      "Get started form",
+    );
     return json({ ok: true });
   } catch (err) {
     console.error("Get started form:", err);
