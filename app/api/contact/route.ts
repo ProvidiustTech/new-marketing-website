@@ -46,6 +46,7 @@ export async function POST(request: Request) {
           note: message || "(no message)",
           buttonText: `Reply to ${name}`,
           buttonUrl: replyLink(email, subject),
+          socials: "text",
           reason: "You received this email because someone used the contact form on providiustech.com.",
         },
       },

@@ -51,6 +51,7 @@ export async function POST(request: Request) {
           note: help || "(not given)",
           buttonText: `Reply to ${business}`,
           buttonUrl: replyLink(email, subject),
+          socials: "text",
           reason: "You received this email because someone signed up on providiustech.com.",
         },
       },
