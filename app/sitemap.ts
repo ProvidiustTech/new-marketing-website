@@ -6,9 +6,9 @@ import { SITE_URL } from "@/lib/seo";
 const lastModified = "2026-12-08";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  return PAGES.map(({ path, priority, changeFrequency }) => ({
+  return PAGES.map(({ path, priority, changeFrequency, lastModified: modified }) => ({
     url: path === "/" ? SITE_URL : `${SITE_URL}${path}`,
-    lastModified,
+    lastModified: modified ?? lastModified,
     changeFrequency,
     priority,
   }));

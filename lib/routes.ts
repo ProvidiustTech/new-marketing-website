@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { POSTS } from "./blog";
 
 /**
  * Every page this site serves. The sitemap is built from this list, and
@@ -10,6 +11,8 @@ export const PAGES: {
   path: string;
   priority: number;
   changeFrequency: NonNullable<MetadataRoute.Sitemap[number]["changeFrequency"]>;
+  /** ISO date; pages without one use the sitemap's default. */
+  lastModified?: string;
 }[] = [
   { path: "/", priority: 1, changeFrequency: "weekly" },
   { path: "/services", priority: 0.9, changeFrequency: "monthly" },
@@ -18,6 +21,8 @@ export const PAGES: {
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/get-started", priority: 0.7, changeFrequency: "yearly" },
   { path: "/contact-sales", priority: 0.6, changeFrequency: "yearly" },
+  // Blog articles, from lib/blog.ts.
+  ...POSTS.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.7, changeFrequency: "monthly" as const, lastModified: p.date })),
 ];
 
 /** Generated routes without a file extension that are not pages. */
