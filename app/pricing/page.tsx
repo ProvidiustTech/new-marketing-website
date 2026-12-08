@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
+import { ANNUAL_PACKAGE_NGN } from "@/lib/currency";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import Faq, { type FaqItem } from "@/components/Faq";
 import LocalPrice from "@/components/LocalPrice";
@@ -17,7 +18,7 @@ export const metadata: Metadata = pageMetadata({
 });
 
 /** Fixed Package price in naira; shown in the visitor's currency by LocalPrice. */
-const FIXED_NGN = 200_000;
+const FIXED_NGN = ANNUAL_PACKAGE_NGN;
 
 // The first answer is from Figma; the other answers are drafted and need sign-off.
 const faqs: FaqItem[] = [

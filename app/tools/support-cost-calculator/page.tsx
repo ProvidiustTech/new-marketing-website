@@ -9,7 +9,7 @@ import { SITE_URL, pageMetadata } from "@/lib/seo";
 
 const TITLE = "Customer Support Cost Calculator";
 const DESCRIPTION =
-  "Free calculator: work out how many hours and how much money your team spends answering customer messages each month, and how much of it goes on routine questions.";
+  "Free calculator: work out how many hours and how much money your team spends answering customer messages each month, and compare it with what you get from Providiustech.";
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/tools/support-cost-calculator" });
 
@@ -39,8 +39,8 @@ export default function CalculatorPage() {
           </h1>
           <Reveal delay={0.35} className="max-w-[860px] font-jakarta text-[clamp(15px,1.4vw,20px)] leading-[1.3]">
             <p>
-              Enter your own numbers to see how many hours your team spends on customer messages each month, what that costs,
-              and how much of it goes on routine questions.
+              Enter your own numbers to see how many hours your team spends on customer messages each month and what that costs,
+              side by side with what changes when Providiustech answers for you.
             </p>
           </Reveal>
         </div>
@@ -57,13 +57,12 @@ export default function CalculatorPage() {
           <h2 className="font-jakarta text-[clamp(22px,2vw,28px)] font-bold leading-[1.2]">How the calculation works</h2>
           <p>
             Monthly hours are your monthly messages multiplied by the minutes spent on each, divided by 60. Monthly cost is those
-            hours multiplied by the hourly cost of a support person. The routine share applies your own estimate of how many
-            messages are questions your business has already answered somewhere: prices, availability, delivery, policies and
-            how-tos.
+            hours multiplied by the hourly cost of a support person. The Providiustech figure is the fixed annual package divided
+            by 12, converted from naira at a fixed rate. Pay as you go is also available on the pricing page.
           </p>
           <p>
-            Routine questions are what AI agents handle well, because the answer comes from information you already have. With
-            Providiustech, AI agents answer those from your business knowledge on WhatsApp, web chat, Instagram, Telegram, Facebook
+            Many customer messages are questions your business has already answered somewhere: prices, availability, delivery,
+            policies and how-tos. With Providiustech, AI agents answer those instantly from your business knowledge on WhatsApp, web chat, Instagram, Telegram, Facebook
             and email, and pass anything that needs a person to your team with the full context.
           </p>
         </div>
