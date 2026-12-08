@@ -8,6 +8,12 @@ const CURRENCIES = ["NGN", "USD", "GBP", "EUR", "CAD", "AUD", "ZAR", "KES", "GHS
 // Example starting values only; every number is the visitor's to change.
 const DEFAULTS = { messages: 1500, minutes: 4, hourly: { NGN: 2500, USD: 20 } as Record<string, number> };
 
+// Each field spans three rows of the parent grid (label, box, hint) so labels, boxes and hints
+// line up across columns even when one label wraps onto two lines.
+const FIELD = "row-span-3 grid grid-rows-subgrid gap-2";
+const LABEL = "self-end font-inter text-[15px] font-semibold leading-[1.3] text-[#1e293b]";
+const BOX = "flex h-12 items-center rounded-[12px] border border-[#dbe3ef] bg-white px-4";
+
 function Field({
   label,
   hint,
@@ -28,9 +34,9 @@ function Field({
   step?: number;
 }) {
   return (
-    <label className="flex flex-col gap-2">
-      <span className="font-inter text-[15px] font-semibold text-[#1e293b]">{label}</span>
-      <span className="flex h-12 items-center rounded-[12px] border border-[#dbe3ef] bg-white px-4 focus-within:border-[#2563eb] focus-within:ring-2 focus-within:ring-[#2563eb]/20">
+    <label className={FIELD}>
+      <span className={LABEL}>{label}</span>
+      <span className={`${BOX} focus-within:border-[#2563eb] focus-within:ring-2 focus-within:ring-[#2563eb]/20`}>
         <input
           type="number"
           inputMode="decimal"
@@ -39,11 +45,11 @@ function Field({
           step={step}
           value={Number.isFinite(value) ? value : ""}
           onChange={(e) => onChange(e.target.value === "" ? 0 : Number(e.target.value))}
-          className="min-w-0 flex-1 bg-transparent font-inter text-[16px] text-[#1e293b] outline-none"
+          className="min-w-0 flex-1 bg-transparent font-inter text-[16px] text-[#1e293b] outline-none [appearance:textfield] [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-outer-spin-button]:appearance-none"
         />
-        {suffix && <span className="font-inter text-[14px] text-[#64748b]">{suffix}</span>}
+        {suffix && <span className="ml-2 font-inter text-[14px] text-[#64748b]">{suffix}</span>}
       </span>
-      {hint && <span className="font-inter text-[13px] leading-[1.35] text-[#64748b]">{hint}</span>}
+      <span className="font-inter text-[13px] leading-[1.35] text-[#64748b]">{hint}</span>
     </label>
   );
 }
@@ -125,20 +131,26 @@ export default function SupportCostCalculator({ defaultCurrency }: { defaultCurr
 
   return (
     <div className="flex flex-col gap-10">
-      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="grid gap-x-6 gap-y-2 sm:grid-cols-2 lg:grid-cols-4 [&>*]:mb-4 sm:[&>*]:mb-2">
         <Field label="Customer messages per month" value={messages} onChange={setMessages} hint="Across WhatsApp, Instagram, email, web chat and any other channel." />
         <Field label="Minutes your team spends per message" value={minutes} onChange={setMinutes} step={0.5} suffix="min" hint="Reading, finding the answer and replying." />
-        <label className="flex flex-col gap-2">
-          <span className="font-inter text-[15px] font-semibold text-[#1e293b]">Currency</span>
-          <select
-            value={currency}
-            onChange={(e) => setCurrency(e.target.value)}
-            className="h-12 rounded-[12px] border border-[#dbe3ef] bg-white px-4 font-inter text-[16px] text-[#1e293b] outline-none focus:border-[#2563eb]"
-          >
-            {CURRENCIES.map((c) => (
-              <option key={c}>{c}</option>
-            ))}
-          </select>
+        <label className={FIELD}>
+          <span className={LABEL}>Currency</span>
+          <span className={`relative ${BOX} focus-within:border-[#2563eb] focus-within:ring-2 focus-within:ring-[#2563eb]/20`}>
+            <select
+              value={currency}
+              onChange={(e) => setCurrency(e.target.value)}
+              className="h-full min-w-0 flex-1 cursor-pointer appearance-none bg-transparent pr-8 font-inter text-[16px] text-[#1e293b] outline-none"
+            >
+              {CURRENCIES.map((c) => (
+                <option key={c}>{c}</option>
+              ))}
+            </select>
+            <svg viewBox="0 0 24 24" fill="none" stroke="#64748b" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="pointer-events-none absolute right-4 size-4">
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </span>
+          <span className="font-inter text-[13px] leading-[1.35] text-[#64748b]">Prices are shown in this currency.</span>
         </label>
         <Field label="Hourly cost of a support person" value={hourly} onChange={setHourly} suffix={currency} hint="Salary and overheads, per hour." />
       </div>
