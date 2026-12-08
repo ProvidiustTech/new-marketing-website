@@ -1,5 +1,7 @@
 import type { MetadataRoute } from "next";
 import { POSTS } from "./blog";
+import { CHANNELS } from "./channels";
+import { INDUSTRIES } from "./industries";
 
 /**
  * Every page this site serves. The sitemap is built from this list, and
@@ -21,6 +23,10 @@ export const PAGES: {
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
   { path: "/get-started", priority: 0.7, changeFrequency: "yearly" },
   { path: "/contact-sales", priority: 0.6, changeFrequency: "yearly" },
+  { path: "/tools/support-cost-calculator", priority: 0.7, changeFrequency: "yearly" },
+  // Industry and channel pages, from lib/industries.ts and lib/channels.ts.
+  ...INDUSTRIES.map((i) => ({ path: `/industries/${i.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
+  ...CHANNELS.map((c) => ({ path: `/channels/${c.slug}`, priority: 0.8, changeFrequency: "monthly" as const })),
   // Blog articles, from lib/blog.ts.
   ...POSTS.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.7, changeFrequency: "monthly" as const, lastModified: p.date })),
 ];

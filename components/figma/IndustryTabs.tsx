@@ -5,78 +5,7 @@ import { useLenis } from "lenis/react";
 import { useEffect, useRef, useState } from "react";
 import { EASE, Reveal } from "../motion";
 
-type Tone = "hl" | "plain" | "accent";
-type Card = { title: string; body: string; tone: Tone };
-type Industry = { label: string; title: string; body: string[]; tags: string[]; cards: Card[] };
-
-// Copy transcribed from the Figma Industries page and frames 2147224258 / 263 / 264.
-// Card order is always: highlighted, plain, cyan, wide plain, highlighted.
-const industries: Industry[] = [
-  {
-    label: "E-commerce & Retail",
-    title: "More Orders Shouldn't Mean More Unanswered Messages.",
-    body: [
-      "As your store grows, customer support grows with it. Customers want to know what you're selling, how to order, when their order will arrive e.t.c.",
-      "When the same questions keep coming through WhatsApp, Instagram, email and other channels, your team spends more time answering enquiries than actually managing your business.",
-    ],
-    tags: ["Online stores", "Retail brands", "Fashion", "Lifestyle", "Product-based businesses."],
-    cards: [
-      { title: "Product enquiries", body: "Guide customers through how to purchase, explain ordering processes and help them understand what they need to complete a purchase.", tone: "hl" },
-      { title: "Shopping and ordering guidance", body: "Guide customers through how to purchase, explain ordering processes and help them understand what they need to complete a purchase.", tone: "plain" },
-      { title: "Delivery and fulfilment enquiries", body: "Explain delivery timelines, shipping options, fulfilment policies and delivery procedures using your business's available information.", tone: "accent" },
-      { title: "Returns, refunds and exchanges", body: "Explain your return and refund policies, eligibility, procedures and what customers need to do next.", tone: "plain" },
-      { title: "Order-related questions", body: "Handle common questions about ordering, purchases, customer requests and next steps, while directing enquiries requiring order-specific investigation to your team.", tone: "hl" },
-    ],
-  },
-  {
-    label: "Financial Services",
-    title: "When Money Is Involved, Customers Expect Answers Immediately.",
-    body: [
-      "Financial products come with questions that customers don't want to wait hours to have answered. Account access, fees, verification requirements, payment issues and product explanations all generate support requests.",
-      "For fintech businesses, an inefficient response isn't just an inconvenience. It can affect trust in the product and confidence in the  support team.",
-    ],
-    tags: ["Digital banks", "Payment providers", "Money transfer services", "Payment platforms"],
-    cards: [
-      { title: "Product and account information", body: "Explain account features, available services, account types, eligibility, product requirements and how your financial products work.", tone: "hl" },
-      { title: "Transaction and payment enquiries", body: "Guide customers through common payment questions, transfer processes, transaction terminology and the appropriate steps for reporting payment issues.", tone: "plain" },
-      { title: "Verification and onboarding guidance", body: "Explain KYC requirements, verification steps, onboarding processes and documentation customers need to complete.", tone: "accent" },
-      { title: "Fees, limits and service policies", body: "Answer questions about charges, limits, service conditions, product policies and other information using your approved knowledge base.", tone: "plain" },
-      { title: "Sensitive issue escalation", body: "Recognise when a customer reports fraud, suspicious activity, an unresolved financial issue or a sensitive complaint that requires a trained support specialist.", tone: "hl" },
-    ],
-  },
-  {
-    label: "Delivery & Logistics",
-    title: "Keep Deliveries Moving And Customers Informed Per Second.",
-    body: [
-      "Customers want to know where their package is, when it will arrive, how to arrange a delivery, what happens when a delivery fails, and how to resolve issues along the way.",
-      "For logistics businesses, support enquiries can quickly become overwhelming especially when dispatch, operations and customer support are all dealing with the same customer issues",
-    ],
-    tags: ["Courier companies", "Last-mile delivery services", "Logistics operators", "Dispatch businesses", "Shipping providers"],
-    cards: [
-      { title: "Delivery service enquiries", body: "Explain delivery options, service coverage, delivery timelines, pricing information and the processes customers need to understand before booking.", tone: "hl" },
-      { title: "Pickup and delivery arrangements", body: "Answer questions about pickup requests, delivery arrangements, scheduling procedures and the information customers need to provide.", tone: "plain" },
-      { title: "Delayed, missed or unsuccessful deliveries", body: "Guide customers through your processes for delays, failed delivery attempts, missing packages and delivery-related complaints.", tone: "accent" },
-      { title: "Tracking and delivery guidance", body: "Help customers understand how to track shipments, interpret delivery updates and navigate your tracking or delivery process. Live shipment status can be provided when the relevant tracking data is connected and available.", tone: "plain" },
-      { title: "Customer and merchant support", body: "Respond to recurring questions from customers, merchants and delivery partners about your logistics services, requirements and processes.", tone: "hl" },
-    ],
-  },
-  {
-    label: "Professional & Service Businesses",
-    title: "Your Customers Need Your Services, Support Shouldn’t Be A Blocker.",
-    body: [
-      "Whether you're providing consultations, treatments, repairs, professional services or specialised customer experiences, customers often need information before they're ready to book or engage.",
-      "Providiustech helps service-based businesses turn incoming enquiries into informed customers, while keeping their teams available for the work that actually requires them.",
-    ],
-    tags: ["Beauty and wellness businesses", "Consulting firms", "Appointment-based services.", "Repair and maintenance businesses"],
-    cards: [
-      { title: "Service information", body: "Explain your services, packages, offerings, processes, what is included and how customers can determine which service is right for them.", tone: "hl" },
-      { title: "Booking and appointment enquiries", body: "Answer questions about appointments, booking procedures, available services, scheduling requirements and how customers can secure a booking.", tone: "plain" },
-      { title: "Pricing and consultation enquiries", body: "Provide information about service pricing, packages, consultation fees and other business-defined costs, helping customers understand what to expect before engaging.", tone: "accent" },
-      { title: "Customer follow-up and human assistance", body: "Handle preliminary enquiries, guide prospective customers through next steps and hand conversations over to your team when individual attention is required.", tone: "plain" },
-      { title: "Requirements and preparation", body: "Explain what customers need before an appointment, consultation, service visit or engagement, including preparation steps and relevant policies.", tone: "hl" },
-    ],
-  },
-];
+import { INDUSTRIES as industries, type Card } from "@/lib/industries";
 
 /** The "Live Conversation" card from the Figma panel. Messages play out on a loop. */
 function ChatMock() {
@@ -165,7 +94,7 @@ function ChatMock() {
   );
 }
 
-function CapabilityCard({ card, className = "", delay = 0 }: { card: Card; className?: string; delay?: number }) {
+export function CapabilityCard({ card, className = "", delay = 0 }: { card: Card; className?: string; delay?: number }) {
   const inner = (
     <>
       <h4 className="font-inter text-[clamp(20px,1.85vw,26px)] font-semibold leading-[1.1] tracking-[-0.6px]">{card.title}</h4>
@@ -315,6 +244,12 @@ export default function IndustryTabs() {
               <p key={p}>{p}</p>
             ))}
           </div>
+          <a
+            href={`/industries/${industry.slug}`}
+            className="mt-4 font-inter text-[15px] font-semibold text-[#2563eb] hover:underline"
+          >
+            Learn more about AI support for {industry.label} →
+          </a>
           <div className="mt-5 flex flex-wrap justify-center gap-3">
             {industry.tags.map((t) => (
               <span

@@ -95,6 +95,98 @@ export const POSTS: Post[] = [
       bg: "#eaf2ff",
     },
   },
+  {
+    slug: "ai-agent-vs-chatbot",
+    title: "AI Agent vs Chatbot: What’s the Difference for Customer Support?",
+    description:
+      "Chatbots follow scripts; AI agents understand context and answer from your knowledge. What the difference means for your customers, your team and what you should look for.",
+    tags: ["AI Agents", "Chatbots", "Guides"],
+    date: "2026-12-08",
+    image: {
+      src: "/figma/services/ui-ai-agent.png",
+      alt: "The Providiustech inbox with an AI agent recommending products and explaining each step it takes",
+      width: 1536,
+      height: 1024,
+      fit: "contain",
+      bg: "#eaf2ff",
+    },
+  },
+  {
+    slug: "build-a-knowledge-base-for-ai-support",
+    title: "How to Build a Knowledge Base Your AI Support Agent Can Use",
+    description:
+      "An AI agent is only as accurate as the knowledge behind it. What to include, how to write it and how to keep it current, so your AI gives answers you would give yourself.",
+    tags: ["Knowledge Base", "AI Agents", "Guides"],
+    date: "2026-12-08",
+    image: {
+      src: "/img/phone-knowledge.webp",
+      alt: "A phone showing the Knowledge screen, where documents and a website are added for the AI agent",
+      width: 930,
+      height: 892,
+      fit: "contain",
+      bg: "#eaf2ff",
+    },
+  },
+  {
+    slug: "customer-support-for-fintech",
+    title: "Customer Support for Fintech: Answering KYC, Payment and Fraud Questions",
+    description:
+      "Fintech customers expect fast, accurate answers about accounts, fees, verification and payments. How to automate the routine questions and handle the sensitive ones safely.",
+    tags: ["Fintech", "Financial Services", "Human Escalation"],
+    date: "2026-12-08",
+    image: {
+      src: "/img/ind-fintech.webp",
+      alt: "Support agents with headsets working at a financial services company",
+      width: 900,
+      height: 507,
+    },
+  },
+  {
+    slug: "reduce-where-is-my-order-messages",
+    title: "How Delivery and Logistics Companies Can Cut “Where Is My Order?” Messages",
+    description:
+      "Tracking and delivery questions flood logistics support teams. Practical ways to answer them faster, prevent repeat messages and keep your team for the deliveries that go wrong.",
+    tags: ["Logistics", "Delivery", "Customer Experience"],
+    date: "2026-12-08",
+    image: {
+      src: "/figma/industries/right-courier.jpg",
+      alt: "A smiling courier handing a parcel to a customer at a logistics counter",
+      width: 1400,
+      height: 788,
+    },
+  },
+  {
+    slug: "instagram-dm-customer-service-guide",
+    title: "Instagram DM Customer Service: A Guide for Online Brands",
+    description:
+      "When Instagram is your shop window, DMs are your sales desk. How to answer price, product and delivery questions quickly and turn interested followers into customers.",
+    tags: ["Instagram", "E-commerce", "Guides"],
+    date: "2026-12-08",
+    image: {
+      src: "/figma/services/instagram-card.png",
+      alt: "An Instagram message asking about the price of a premium plan",
+      width: 1533,
+      height: 1026,
+      fit: "contain",
+      bg: "#eaf2ff",
+    },
+  },
+  {
+    slug: "handling-customer-voice-notes",
+    title: "Customers Love Voice Notes. Here’s How to Handle Them in Support",
+    description:
+      "Many customers would rather speak than type. Why voice notes matter in customer support, the problems they create for busy teams, and how to handle them well.",
+    tags: ["Voice Notes", "WhatsApp", "Customer Experience"],
+    date: "2026-12-08",
+    image: {
+      src: "/img/ch-voice.webp",
+      alt: "A voice channel card with a phone icon and a sound wave",
+      width: 450,
+      height: 509,
+      fit: "contain",
+      bg: "#eaf2ff",
+    },
+  },
 ];
 
 export function getPost(slug: string): Post | undefined {
