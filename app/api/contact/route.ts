@@ -59,7 +59,7 @@ export async function POST(request: Request) {
           headline: `Thanks, ${name}. We got your message.`,
           preheader: "Our team will get back to you within one business day.",
           paragraphs: [
-            "Thanks for reaching out to ProvidiusTech. Our team will get back to you within one business day.",
+            "Thanks for reaching out to Providiustech. Our team will get back to you within one business day.",
             "Here is a copy of what you sent us:",
           ],
           details,

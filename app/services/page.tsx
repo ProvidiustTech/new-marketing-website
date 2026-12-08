@@ -36,7 +36,7 @@ export default function ServicesPage() {
           <Reveal delay={0.35} className="font-jakarta text-[clamp(15px,1.4vw,20px)] leading-[1.2] text-[#1e293b]">
             <p>
               From AI-powered customer interactions and centralised conversation management to business knowledge
-              configuration and human escalation, ProvidiusTech provides the capabilities businesses need to manage
+              configuration and human escalation, Providiustech provides the capabilities businesses need to manage
               customer support more effectively.
             </p>
           </Reveal>
@@ -70,7 +70,7 @@ export default function ServicesPage() {
             >
               <CropImg
                 src="/figma/services/conversations.png"
-                alt="ProvidiusTech conversations dashboard"
+                alt="Providiustech conversations dashboard"
                 className="size-full"
                 style={{ borderRadius: cq(44, SKY_W) }}
                 crop={{ left: 0, top: -0.49, width: 100.63, height: 101.6 }}

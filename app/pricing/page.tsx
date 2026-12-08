@@ -26,7 +26,7 @@ const faqs: FaqItem[] = [
     ago: "2m ago",
     q: "Is the price per agent or per business?",
     a: [
-      "Our pricing is structured around the ProvidiusTech platform subscription rather than simply charging for each individual support agent. The final account structure and any usage-based limits should be confirmed in our pricing terms.",
+      "Our pricing is structured around the Providiustech platform subscription rather than simply charging for each individual support agent. The final account structure and any usage-based limits should be confirmed in our pricing terms.",
     ],
   },
   {

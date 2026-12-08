@@ -58,13 +58,13 @@ export async function POST(request: Request) {
       {
         to: email,
         replyTo: SALES_EMAIL,
-        subject: "Welcome to ProvidiusTech: next steps",
+        subject: "Welcome to Providiustech: next steps",
         content: {
           label: "Welcome",
           headline: `Thanks for signing up, ${business}`,
           preheader: "Our team will reach out within one business day to set you up.",
           paragraphs: [
-            "Thanks for choosing ProvidiusTech. We've received your details and a member of our team will reach out within one business day to set up your AI assistant.",
+            "Thanks for choosing Providiustech. We've received your details and a member of our team will reach out within one business day to set up your AI assistant.",
             "Here is what you told us:",
           ],
           details,

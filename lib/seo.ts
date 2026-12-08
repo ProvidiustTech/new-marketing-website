@@ -7,12 +7,12 @@ import { EMAIL, PHONE_DISPLAY, SOCIALS } from "./site";
  * sitemap, robots.txt and the structured data all build on it.
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.providiustech.com").replace(/\/$/, "");
-export const SITE_NAME = "ProvidiusTech";
+export const SITE_NAME = "Providiustech";
 export const LEGAL_NAME = "Providius Tech";
 export const DASHBOARD_URL = "https://dashboard.providiustech.com";
 
 export const SITE_DESCRIPTION =
-  "ProvidiusTech gives your business AI-powered customer support agents that handle everyday conversations across WhatsApp, web chat, Instagram, Telegram, Facebook and email, so you can serve more customers without constantly growing your support team.";
+  "Providiustech gives your business AI-powered customer support agents that handle everyday conversations across WhatsApp, web chat, Instagram, Telegram, Facebook and email, so you can serve more customers without constantly growing your support team.";
 
 /** Only phrases that appear in the site's own copy. */
 export const KEYWORDS = [
@@ -25,7 +25,7 @@ export const KEYWORDS = [
   "human escalation",
   "centralised conversation management",
   "agentic systems for SMEs",
-  "ProvidiusTech",
+  "Providiustech",
   "Providius Tech",
 ];
 
@@ -34,7 +34,7 @@ const SHARE_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "ProvidiusTech: AI customer support agents for WhatsApp, web chat, Instagram, Telegram, Facebook and email",
+  alt: "Providiustech: AI customer support agents for WhatsApp, web chat, Instagram, Telegram, Facebook and email",
 };
 
 /** Per-page metadata with a canonical link and matching Open Graph / X card text. */

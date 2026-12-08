@@ -178,7 +178,7 @@ export default function DemoScheduler() {
           </div>
           <p className="mt-4 flex items-center gap-1.5 font-inter text-[10px] text-[#9ca3af]">
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" /><path d="M1 5h10M4 1v2M8 1v2" stroke="currentColor" /></svg>
-            Scheduling by ProvidiusTech
+            Scheduling by Providiustech
           </p>
         </aside>
 

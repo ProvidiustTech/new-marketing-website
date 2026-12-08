@@ -70,13 +70,13 @@ export default function PageNav({
         } ${stuck ? "shadow-[0_8px_30px_rgba(0,64,133,0.12)]" : ""}`}
       >
         <div className="mx-auto flex max-w-[1180px] items-center justify-between gap-6 px-4 md:px-10">
-          <Link href="/" aria-label="ProvidiusTech home" className="shrink-0">
+          <Link href="/" aria-label="Providiustech home" className="shrink-0">
             {mode === "dark" ? (
-              <img src="/img/logo.png" alt="ProvidiusTech" width={720} height={135} className="h-[30px] w-[160px] object-contain object-left" />
+              <img src="/img/logo.png" alt="Providiustech" width={720} height={135} className="h-[30px] w-[160px] object-contain object-left" />
             ) : (
               <CropImg
                 src="/figma/blog/logo.png"
-                alt="ProvidiusTech"
+                alt="Providiustech"
                 className="h-[30px] w-[165px]"
                 crop={{ left: -0.13, top: -45.61, width: 100.27, height: 184.21 }}
               />

@@ -1,6 +1,6 @@
-# ProvidiusTech
+# Providiustech
 
-> ProvidiusTech (also written Providius Tech) is an AI customer support platform. It gives businesses AI agents that answer customers across WhatsApp, web chat, Instagram, Telegram, Facebook and email, using the business's own knowledge, and hands conversations to a human on the team when needed. It is built for SMEs.
+> Providiustech (also written Providius Tech) is an AI customer support platform. It gives businesses AI agents that answer customers across WhatsApp, web chat, Instagram, Telegram, Facebook and email, using the business's own knowledge, and hands conversations to a human on the team when needed. It is built for SMEs.
 
 ## What it does
 

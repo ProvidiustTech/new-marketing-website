@@ -2,7 +2,7 @@ import { ImageResponse } from "next/og";
 import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 
-export const alt = "ProvidiusTech: AI customer support agents for WhatsApp, web chat, Instagram, Telegram, Facebook and email";
+export const alt = "Providiustech: AI customer support agents for WhatsApp, web chat, Instagram, Telegram, Facebook and email";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -27,7 +27,7 @@ export default async function Image() {
       >
         <div style={{ display: "flex", alignItems: "center", gap: 20 }}>
           <img src={logoSrc} width={60} height={64} alt="" />
-          <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: -1 }}>ProvidiusTech</div>
+          <div style={{ fontSize: 40, fontWeight: 700, letterSpacing: -1 }}>Providiustech</div>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
           <div style={{ fontSize: 76, fontWeight: 700, lineHeight: 1.02, letterSpacing: -2 }}>New Frontiers In</div>
