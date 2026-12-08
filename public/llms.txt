@@ -1,0 +1,42 @@
+# ProvidiusTech
+
+> ProvidiusTech (also written Providius Tech) is an AI customer support platform. It gives businesses AI agents that answer customers across WhatsApp, web chat, Instagram, Telegram, Facebook and email, using the business's own knowledge, and hands conversations to a human on the team when needed. It is built for small and growing businesses (SMEs) and is based in Nigeria, serving customers worldwide.
+
+## What it does
+
+- AI support agents answer everyday customer questions from the business's products, services, policies and FAQs.
+- Channels: WhatsApp, web chat, Instagram, Telegram, Facebook and email. Voice notes are supported on every channel.
+- Omnichannel inbox: every conversation lands in one place, so the team sees the full history wherever it started.
+- Human escalation: when the AI is unsure, or an issue is sensitive, the conversation goes to the right person with full context.
+- No code needed: connect a channel, upload documents or a website, and the agent starts answering.
+
+## Who it is for
+
+- E-commerce: product questions, ordering guidance, delivery, returns and refunds.
+- Fintech and financial services: account and product information, payments, KYC and onboarding guidance, fees and limits, escalation of fraud or sensitive issues.
+- Delivery and logistics: shipment and delivery enquiries.
+- Service-based businesses: bookings, service information and follow-ups.
+
+## Pricing
+
+- Early Access Package: free for 14 days.
+- Pay as you go: charged by platform usage, with rates set upfront.
+- Fixed Package: ₦200,000 per year (about ₦16,667 a month), billed annually.
+
+## Pages
+
+- [Home](https://www.providiustech.com/): overview of the platform
+- [Services](https://www.providiustech.com/services): capabilities in detail
+- [Pricing](https://www.providiustech.com/pricing): plans and pricing FAQs
+- [Industries](https://www.providiustech.com/industries): how it works for each industry
+- [Blog](https://www.providiustech.com/blog): articles on AI, agentic systems and customer support
+- [Get started](https://www.providiustech.com/get-started): create a business account
+- [Contact sales](https://www.providiustech.com/contact-sales): talk to sales or book a demo
+
+## Contact
+
+- Sales: sales@providiustech.com
+- Support: support@providiustech.com
+- Phone and WhatsApp: +234 913 465 7970
+- X: https://x.com/providiustech
+- Instagram: https://www.instagram.com/providiustech

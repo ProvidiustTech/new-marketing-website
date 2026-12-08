@@ -1,18 +1,23 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import GetStartedForm from "@/components/figma/GetStartedForm";
 import PageNav from "@/components/figma/PageNav";
 import { Reveal, Words } from "@/components/motion";
 
 /* eslint-disable @next/next/no-img-element */
 
-export const metadata: Metadata = {
-  title: "Get Started | ProvidiusTech",
-  description: "Create your business account and take the first step towards a more manageable customer support experience.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Get Started: Create Your Business Account",
+  description:
+    "Create your business account and take the first step towards a more manageable customer support experience.",
+  path: "/get-started",
+});
 
 export default function GetStartedPage() {
   return (
     <main className="relative min-h-svh overflow-x-clip bg-[#0b0b0d] text-white">
+      <JsonLd data={breadcrumbJsonLd("Get Started", "/get-started")} />
       <img src="/img/faq-bg.webp" alt="" className="pointer-events-none absolute inset-0 size-full object-cover" />
 
       {/* No active item: this page is reached from the GET STARTED button, not a nav section. */}
