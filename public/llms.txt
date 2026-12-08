@@ -33,6 +33,14 @@
 - [Get started](https://www.providiustech.com/get-started): create a business account
 - [Contact sales](https://www.providiustech.com/contact-sales): talk to sales or book a demo
 
+## Articles
+
+- [How to Automate Customer Support for E-commerce (Step-by-Step Guide)](https://www.providiustech.com/blog/automate-customer-support-for-ecommerce)
+- [How Slow Response Times Are Costing You Sales (And How to Fix It)](https://www.providiustech.com/blog/slow-response-times-cost-sales)
+- [WhatsApp Customer Support for Small Businesses: A Practical Guide](https://www.providiustech.com/blog/whatsapp-customer-support-for-small-businesses)
+- [When Should AI Hand a Conversation to a Human? A Guide to Escalation](https://www.providiustech.com/blog/when-ai-should-hand-over-to-a-human)
+- [One Inbox for WhatsApp, Instagram, Email and Web Chat: Why It Matters](https://www.providiustech.com/blog/one-inbox-for-every-customer-channel)
+
 ## Contact
 
 - Sales: sales@providiustech.com

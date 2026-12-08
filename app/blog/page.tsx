@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
+import { POSTS, formatPostDate, type Post } from "@/lib/blog";
+import { CONTENT, readMinutes } from "@/lib/blog-content";
 import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
-import BlogIndex from "@/components/figma/BlogIndex";
+import BlogIndex, { type PostCard } from "@/components/figma/BlogIndex";
 import FullControlBanner from "@/components/figma/FullControlBanner";
 import PageNav from "@/components/figma/PageNav";
 import SiteFooter from "@/components/figma/SiteFooter";
@@ -16,7 +18,25 @@ export const metadata: Metadata = pageMetadata({
   path: "/blog",
 });
 
+function toCard(p: Post): PostCard {
+  return {
+    slug: p.slug,
+    title: p.title,
+    highlight: p.highlight,
+    description: p.description,
+    tags: p.tags,
+    date: formatPostDate(p.date),
+    minutes: readMinutes(CONTENT[p.slug] ?? []),
+    image: { src: p.image.src, alt: p.image.alt, fit: p.image.fit, bg: p.image.bg },
+  };
+}
+
 export default function BlogPage() {
+  // Only posts with a written article are listed; newest first.
+  const published = POSTS.filter((p) => CONTENT[p.slug]).sort((a, b) => b.date.localeCompare(a.date));
+  const featured = published.find((p) => p.featured) ?? published[0];
+  const rest = published.filter((p) => p !== featured);
+
   return (
     <main className="overflow-x-clip bg-[#fafafa] text-[#1e293b]">
       <JsonLd data={breadcrumbJsonLd("Blog", "/blog")} />
@@ -44,7 +64,7 @@ export default function BlogPage() {
         </div>
 
         <div className="relative mt-[60px] md:mt-[80px]">
-          <BlogIndex />
+          <BlogIndex featured={toCard(featured)} posts={rest.map(toCard)} />
         </div>
       </section>
 

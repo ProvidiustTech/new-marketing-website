@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import Faq, { type FaqItem } from "@/components/Faq";
+import LocalPrice from "@/components/LocalPrice";
 import CropImg from "@/components/figma/CropImg";
 import FullControlBanner from "@/components/figma/FullControlBanner";
 import PageNav from "@/components/figma/PageNav";
@@ -14,6 +15,9 @@ export const metadata: Metadata = pageMetadata({
     "Simple pricing for AI customer support: an early access package, usage-based billing, or a fixed annual subscription.",
   path: "/pricing",
 });
+
+/** Fixed Package price in naira; shown in the visitor's currency by LocalPrice. */
+const FIXED_NGN = 200_000;
 
 // The first answer is from Figma; the other answers are drafted and need sign-off.
 const faqs: FaqItem[] = [
@@ -172,9 +176,11 @@ export default function PricingPage() {
               <div className={`${glass} flex min-h-[575px] flex-col p-8 pt-11`}>
                 <h2 className="font-inter text-[28px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">Fixed Package</h2>
                 <p className="mt-3 font-inter text-[34px] font-semibold leading-none text-[#1a1a1a]">
-                  ₦200,000 <span className="text-[16px] font-normal">/ yr</span>
+                  <LocalPrice ngn={FIXED_NGN} /> <span className="text-[16px] font-normal">/ yr</span>
                 </p>
-                <p className="mt-2 font-inter text-[15px] text-[#1e293b]">Approximately ₦16,667/month</p>
+                <p className="mt-2 font-inter text-[15px] text-[#1e293b]">
+                  Approximately <LocalPrice ngn={FIXED_NGN / 12} />/month
+                </p>
                 <p className="mt-7 font-inter text-[16px] leading-[1.35]">A fixed annual subscription for businesses that want predictable platform costs.</p>
                 <div className="my-6 h-px bg-white/70" />
                 <Bullets
@@ -190,7 +196,14 @@ export default function PricingPage() {
                   Custom quote
                 </a>
                 <p className="mt-4 font-inter text-[11px] leading-[1.4] text-[#1e293b]">
-                  ₦200,000 billed annually. Monthly equivalent shown for reference only.
+                  <LocalPrice
+                    ngn={FIXED_NGN}
+                    render={(price, currency) =>
+                      currency === "NGN"
+                        ? `${price} billed annually. Monthly equivalent shown for reference only.`
+                        : `${price} billed annually (converted from ₦200,000 at a fixed rate). Monthly equivalent shown for reference only.`
+                    }
+                  />
                 </p>
               </div>
             </Reveal>
