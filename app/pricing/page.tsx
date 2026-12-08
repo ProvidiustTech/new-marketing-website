@@ -26,7 +26,7 @@ const faqs: FaqItem[] = [
     ago: "2m ago",
     q: "Is the price per agent or per business?",
     a: [
-      "Our pricing is structured around the ProvidiusTech platform subscription rather than simply charging for each individual support agent. The final account structure and any usage-based limits should be confirmed in our pricing terms.",
+      "Our pricing is structured around the Providiustech platform subscription rather than simply charging for each individual support agent. The final account structure and any usage-based limits should be confirmed in our pricing terms.",
     ],
   },
   {
@@ -130,7 +130,7 @@ export default function PricingPage() {
                 <h2 className="font-inter text-[28px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">Early Access Package</h2>
                 <p className="mt-5 font-inter text-[16px] leading-[1.35]">Be among the businesses shaping the future of customer support.</p>
                 <div className="my-6 h-px bg-white/70" />
-                <Bullets light items={["Every Feature available on Providius Tech in your region"]} />
+                <Bullets light items={["Every Feature available on Providiustech in your region"]} />
                 <a href="/get-started" className={`${cta} mt-auto mb-16`}>
                   Free for 14 Days
                 </a>

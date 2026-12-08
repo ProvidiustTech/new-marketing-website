@@ -19,11 +19,11 @@ const inter = Inter({
   subsets: ["latin"],
 });
 
-const HOME_TITLE = "ProvidiusTech | New Frontiers In Customer Support";
+const HOME_TITLE = "Providiustech | New Frontiers In Customer Support";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
-  title: { default: HOME_TITLE, template: "%s | ProvidiusTech" },
+  title: { default: HOME_TITLE, template: "%s | Providiustech" },
   description: SITE_DESCRIPTION,
   applicationName: SITE_NAME,
   keywords: KEYWORDS,

@@ -36,7 +36,7 @@ function transport() {
     secure: Number(SMTP_PORT) === 465,
     auth: { user: SMTP_USER, pass: SMTP_PASSWORD },
   });
-  return { transporter, from: `ProvidiusTech <${FROM_EMAIL}>` };
+  return { transporter, from: `Providiustech <${FROM_EMAIL}>` };
 }
 
 /** Sends one branded email. Throws if SMTP isn't set up or the send fails. */

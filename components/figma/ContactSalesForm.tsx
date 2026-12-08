@@ -124,7 +124,7 @@ export default function ContactSalesForm() {
                 className="mt-0.5 size-[22px] shrink-0 cursor-pointer appearance-none rounded-[4px] border border-[#d1d5db] bg-white bg-center bg-no-repeat transition checked:border-[#146ef5] checked:bg-[#146ef5] checked:bg-[url('/icons/check.svg')] checked:bg-[length:11px]"
               />
               <span className="font-inter text-[13px] leading-[1.45] text-[#1e1e1e]">
-                Yes, I&apos;d like to receive product updates, resources, and news from ProvidiusTech. I can unsubscribe at any time.
+                Yes, I&apos;d like to receive product updates, resources, and news from Providiustech. I can unsubscribe at any time.
               </span>
             </label>
 

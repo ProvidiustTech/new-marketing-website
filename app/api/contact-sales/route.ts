@@ -55,13 +55,13 @@ export async function POST(request: Request) {
       {
         to: email,
         replyTo: SALES_EMAIL,
-        subject: "Your ProvidiusTech demo request",
+        subject: "Your Providiustech demo request",
         content: {
           label: "Demo requested",
           headline: `Thanks, ${name}. Your demo is requested.`,
           preheader: `We'll confirm ${slot} with a calendar invite shortly.`,
           paragraphs: [
-            "Thanks for booking a demo with ProvidiusTech. We'll send you a Google Meet calendar invite to confirm the time shortly.",
+            "Thanks for booking a demo with Providiustech. We'll send you a Google Meet calendar invite to confirm the time shortly.",
           ],
           detailsTitle: "Your request",
           details,
@@ -115,7 +115,7 @@ export async function POST(request: Request) {
           headline: `Thanks, ${first}. We'll be in touch.`,
           preheader: "Our sales team will get back to you within one business day.",
           paragraphs: [
-            "Thanks for contacting ProvidiusTech. Our sales team will get back to you within one business day.",
+            "Thanks for contacting Providiustech. Our sales team will get back to you within one business day.",
             "Here is a copy of what you sent us:",
           ],
           details,

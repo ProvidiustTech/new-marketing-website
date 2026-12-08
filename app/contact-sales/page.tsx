@@ -13,7 +13,7 @@ import { Reveal, Words } from "@/components/motion";
 export const metadata: Metadata = pageMetadata({
   title: "Contact Sales & Book a Demo",
   description:
-    "Questions about ProvidiusTech, implementation, pricing or partnerships? Talk to our sales team or book a 20-minute demo.",
+    "Questions about Providiustech, implementation, pricing or partnerships? Talk to our sales team or book a 20-minute demo.",
   path: "/contact-sales",
 });
 
@@ -34,7 +34,7 @@ export default function ContactSalesPage() {
             </h1>
             <Reveal delay={0.35} className="mt-5 font-jakarta text-[clamp(15px,1.4vw,19px)] leading-[1.35] text-white/90">
               <p>
-                Questions about Providius Tech, implementation, pricing, partnerships, or something else? Tell us what you
+                Questions about Providiustech, implementation, pricing, partnerships, or something else? Tell us what you
                 need and we&apos;ll get you to the right person.
               </p>
             </Reveal>
@@ -65,7 +65,7 @@ export default function ContactSalesPage() {
           title={["See your", "business in the", "workflow"]}
           bodySize={16}
           body={[
-            "See how ProvidiusTech can fit into",
+            "See how Providiustech can fit into",
             "your business, handle recurring",
             "customer enquiries and help your",
             "team focus on the conversations",

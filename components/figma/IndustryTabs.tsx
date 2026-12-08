@@ -65,7 +65,7 @@ const industries: Industry[] = [
     title: "Your Customers Need Your Services, Support Shouldn’t Be A Blocker.",
     body: [
       "Whether you're providing consultations, treatments, repairs, professional services or specialised customer experiences, customers often need information before they're ready to book or engage.",
-      "ProvidiusTech helps service-based businesses turn incoming enquiries into informed customers, while keeping their teams available for the work that actually requires them.",
+      "Providiustech helps service-based businesses turn incoming enquiries into informed customers, while keeping their teams available for the work that actually requires them.",
     ],
     tags: ["Beauty and wellness businesses", "Consulting firms", "Appointment-based services.", "Repair and maintenance businesses"],
     cards: [

@@ -5,7 +5,7 @@
  * `WHATSAPP_NUMBER` below. Local Nigerian format is fine ("0913 465 7970");
  * it is converted to international format (234…) automatically.
  */
-export const WHATSAPP_NUMBER = "0913 465 7970"; // Providius Tech Sales
+export const WHATSAPP_NUMBER = "0913 465 7970"; // Providiustech Sales
 
 /** How the number is shown on the site. */
 export const PHONE_DISPLAY = "+234 913 465 7970";
@@ -38,7 +38,7 @@ export function whatsappLink(message?: string): string {
 }
 
 /**
- * Providia, the AI chat widget. Messages go to the Providius Tech platform's
+ * Providia, the AI chat widget. Messages go to the Providiustech platform's
  * webchat endpoint under this organisation, and the platform's AI replies.
  * The org id is a public identifier (it ships in the page anyway). The site's
  * domain must be registered in the dashboard (Settings -> API Keys -> Webchat

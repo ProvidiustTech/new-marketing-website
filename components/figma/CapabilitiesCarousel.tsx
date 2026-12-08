@@ -82,7 +82,7 @@ const slides: Slide[] = [
     title: "Business knowledge management",
     body: [
       "Give your AI agents the information to represent your business accurately.",
-      "ProvidiusTech provides a knowledge management environment where your businesses can organise the information their agents use when responding to customers. From company information and business documentation, Organise FAQs, products and service information and also update knowledge as your business evolves.",
+      "Providiustech provides a knowledge management environment where your businesses can organise the information their agents use when responding to customers. From company information and business documentation, Organise FAQs, products and service information and also update knowledge as your business evolves.",
     ],
     text: { left: 59, bottom: 17.75, titleW: 404 },
     art: [{ src: "/figma/services/knowledge-ui.png", left: 473, top: 106, w: 527, h: 351 }],

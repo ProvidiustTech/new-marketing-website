@@ -12,7 +12,7 @@ import { Reveal, Words } from "@/components/motion";
 export const metadata: Metadata = pageMetadata({
   title: "AI Customer Support for E-commerce, Finance & Logistics",
   description:
-    "See how ProvidiusTech AI agents support e-commerce, financial services, delivery and logistics, and professional service businesses.",
+    "See how Providiustech AI agents support e-commerce, financial services, delivery and logistics, and professional service businesses.",
   path: "/industries",
 });
 
@@ -21,9 +21,9 @@ const faqs: FaqItem[] = [
   {
     from: "Emma Wilson",
     ago: "2m ago",
-    q: "Can Providius Tech work for my particular business?",
+    q: "Can Providiustech work for my particular business?",
     a: [
-      "ProvidiusTech is designed for businesses that receive recurring customer enquiries and need a more efficient way to respond. Your agents can be configured around the information, policies and processes relevant to your business.",
+      "Providiustech is designed for businesses that receive recurring customer enquiries and need a more efficient way to respond. Your agents can be configured around the information, policies and processes relevant to your business.",
     ],
   },
   {
@@ -37,7 +37,7 @@ const faqs: FaqItem[] = [
   {
     from: "Sophia Chen",
     ago: "3hrs ago",
-    q: "Can Providius Tech provide live order, payment or delivery updates?",
+    q: "Can Providiustech provide live order, payment or delivery updates?",
     a: [
       "Yes, when the relevant data is connected. Live order, payment or delivery status can be shared when your systems provide that information. Otherwise your agents guide customers through the next steps and hand over to your team.",
     ],
@@ -45,9 +45,9 @@ const faqs: FaqItem[] = [
   {
     from: "Andrew Thomas",
     ago: "4hrs ago",
-    q: "Does my business need to operate in one of these industries to use ProvidiusTech?",
+    q: "Does my business need to operate in one of these industries to use Providiustech?",
     a: [
-      "No. ProvidiusTech works for any business that receives recurring customer enquiries. These industries are examples of where it fits well.",
+      "No. Providiustech works for any business that receives recurring customer enquiries. These industries are examples of where it fits well.",
     ],
   },
 ];
@@ -102,7 +102,7 @@ export default function IndustriesPage() {
           title={["See your", "business in the", "workflow"]}
           bodySize={16}
           body={[
-            "See how ProvidiusTech can fit into",
+            "See how Providiustech can fit into",
             "your business, handle recurring",
             "customer enquiries and help your",
             "team focus on the conversations",

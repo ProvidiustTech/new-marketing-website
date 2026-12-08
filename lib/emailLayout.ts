@@ -1,7 +1,7 @@
 import { EMAIL, SOCIALS, whatsappLink } from "@/lib/site";
 
 /**
- * The HTML layout every ProvidiusTech email uses. This is a copy of the
+ * The HTML layout every Providiustech email uses. This is a copy of the
  * backend's app/services/email_layout.py (password resets, alerts): keep the
  * two in step.
  *
@@ -174,7 +174,7 @@ ${STYLE}
 <tr><td align="center" style="padding:28px 12px;">
 <table class="em-card" role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:100%;max-width:600px;background-color:#FFFFFF;border-radius:18px;">
   <tr><td class="em-pad" bgcolor="${NAVY_900}" style="background-color:${NAVY_900};background-image:${HEADER_BG};border-radius:18px 18px 0 0;padding:30px 36px 38px;">
-    <a href="${SITE_URL}" target="_blank" style="text-decoration:none;color:#FFFFFF;"><img src="${LOGO_URL}" width="168" height="32" alt="ProvidiusTech" style="display:block;border:0;outline:none;width:168px;height:auto;color:#FFFFFF;font-family:${FONT};font-size:22px;font-weight:700;line-height:32px;"></a>
+    <a href="${SITE_URL}" target="_blank" style="text-decoration:none;color:#FFFFFF;"><img src="${LOGO_URL}" width="168" height="32" alt="Providiustech" style="display:block;border:0;outline:none;width:168px;height:auto;color:#FFFFFF;font-family:${FONT};font-size:22px;font-weight:700;line-height:32px;"></a>
     <table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin:34px 0 14px;"><tr>
       <td bgcolor="${BLUE_600}" style="background-color:${BLUE_600};background-image:${SOLID_BLUE};border-radius:6px;padding:6px 12px;">${white(label)}</td>
     </tr></table>
@@ -186,7 +186,7 @@ ${STYLE}
   <tr><td class="em-pad" style="padding:0 36px 32px;">
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr>
       <td class="em-rule" style="border-top:1px solid ${BLUE_200};padding-top:24px;">
-        <p class="em-strong" style="margin:0 0 12px;font-family:${FONT};font-size:15px;font-weight:700;color:${NAVY_900};">Follow ProvidiusTech</p>
+        <p class="em-strong" style="margin:0 0 12px;font-family:${FONT};font-size:15px;font-weight:700;color:${NAVY_900};">Follow Providiustech</p>
         ${c.socials === "text" ? socialText() : socialIcons()}
         <p class="em-text" style="margin:0 0 8px;font-family:${FONT};font-size:14px;line-height:1.6;color:${TEXT};">Need help? Email ${link(`mailto:${EMAIL}`, EMAIL)}</p>
         <p class="em-muted" style="margin:0;font-family:${FONT};font-size:13px;line-height:1.6;color:${MUTED};">${e(c.reason)}</p>
@@ -194,7 +194,7 @@ ${STYLE}
     </tr></table>
   </td></tr>
 </table>
-<p class="em-muted" style="margin:18px 0 0;font-family:${FONT};font-size:12px;color:${MUTED};">&copy; ProvidiusTech &nbsp;&middot;&nbsp; ${link(SITE_URL, "providiustech.com")}</p>
+<p class="em-muted" style="margin:18px 0 0;font-family:${FONT};font-size:12px;color:${MUTED};">&copy; Providiustech &nbsp;&middot;&nbsp; ${link(SITE_URL, "providiustech.com")}</p>
 </td></tr>
 </table>
 </body>
@@ -207,6 +207,6 @@ export function renderText(c: EmailContent): string {
   if (c.details?.length) lines.push(...(c.detailsTitle ? [c.detailsTitle] : []), ...c.details.map(([k, v]) => `${k}: ${v}`), "");
   if (c.note) lines.push(...(c.noteTitle ? [`${c.noteTitle}:`] : []), c.note, "");
   if (c.buttonText && c.buttonUrl) lines.push(`${c.buttonText}: ${c.buttonUrl}`, "");
-  lines.push(...(c.afterButton ?? []).flatMap((t) => [t, ""]), "--", `ProvidiusTech | ${SITE_URL} | ${EMAIL}`, c.reason);
+  lines.push(...(c.afterButton ?? []).flatMap((t) => [t, ""]), "--", `Providiustech | ${SITE_URL} | ${EMAIL}`, c.reason);
   return lines.join("\n");
 }

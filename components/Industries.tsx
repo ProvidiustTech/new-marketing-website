@@ -15,17 +15,17 @@ const industries = [
   {
     title: "Fintech & Financial Services",
     src: "ind-fintech",
-    body: "ProvidiusTech guides customers through their support journey, providing answers and escalate sensitive or complex issues to the right team when human assistance is needed.",
+    body: "Providiustech guides customers through their support journey, providing answers and escalate sensitive or complex issues to the right team when human assistance is needed.",
   },
   {
     title: "Delivery & Logistics",
     src: "ind-logistics",
-    body: "From shipment enquiries to delivery updates and issue resolution, ProvidiusTech keeps customers informed and guides them through each stage of the delivery journey.",
+    body: "From shipment enquiries to delivery updates and issue resolution, Providiustech keeps customers informed and guides them through each stage of the delivery journey.",
   },
   {
     title: "Service-Based Businesses",
     src: "ind-services",
-    body: "From the first service enquiry to booking and follow-up, ProvidiusTech guides customers through the process, helping them move from interest to confirmed appointments.",
+    body: "From the first service enquiry to booking and follow-up, Providiustech guides customers through the process, helping them move from interest to confirmed appointments.",
   },
 ];
 

@@ -125,9 +125,9 @@ export default function DemoScheduler() {
         {/* Event details and month picker */}
         <aside className="flex w-full shrink-0 flex-col gap-3 lg:w-[230px]">
           <img src="/img/mariam-yusuf.png" alt="Mariam Yusuf" className="size-14 rounded-full object-cover" />
-          <h3 className="font-jakarta text-[18px] font-bold text-[#111827]">Providius Tech Demo</h3>
+          <h3 className="font-jakarta text-[18px] font-bold text-[#111827]">Providiustech Demo</h3>
           <p className="font-inter text-[13px] leading-[1.5] text-[#6b7280]">
-            See how Providius Tech would work across your different existing channels and your team&apos;s workflows.
+            See how Providiustech would work across your different existing channels and your team&apos;s workflows.
           </p>
           <ul className="mt-1 flex flex-col gap-2.5 font-inter text-[14px] text-[#374151]">
             <li className="flex items-center gap-2.5">
@@ -178,7 +178,7 @@ export default function DemoScheduler() {
           </div>
           <p className="mt-4 flex items-center gap-1.5 font-inter text-[10px] text-[#9ca3af]">
             <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden><rect x="1" y="2" width="10" height="9" rx="1.5" stroke="currentColor" /><path d="M1 5h10M4 1v2M8 1v2" stroke="currentColor" /></svg>
-            Scheduling by ProvidiusTech
+            Scheduling by Providiustech
           </p>
         </aside>
 

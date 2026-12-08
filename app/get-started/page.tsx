@@ -30,7 +30,7 @@ export default function GetStartedPage() {
               <Words segments={[{ text: "Get started with" }]} onView={false} stagger={0.05} />
             </span>
             <span className="block">
-              <Words segments={[{ text: "ProvidiusTech." }]} onView={false} delay={0.15} />
+              <Words segments={[{ text: "Providiustech." }]} onView={false} delay={0.15} />
             </span>
           </h1>
           <Reveal delay={0.35} className="mt-6 font-jakarta text-[clamp(16px,1.6vw,22px)] leading-[1.4] text-white/85 lg:mt-8">

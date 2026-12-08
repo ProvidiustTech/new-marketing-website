@@ -137,7 +137,7 @@ export default function SiteFooter() {
               {/* New brand logo (white version, same file as the dark nav). */}
               <img
                 src="/img/logo.png"
-                alt="ProvidiusTech"
+                alt="Providiustech"
                 width={720}
                 height={135}
                 className="h-[30px] w-[160px] shrink-0 object-contain object-right"

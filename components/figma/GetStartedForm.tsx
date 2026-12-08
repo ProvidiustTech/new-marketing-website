@@ -115,7 +115,7 @@ function SuccessModal({ open, onClose }: { open: boolean; onClose: () => void })
               </motion.div>
 
               <h2 id="signup-success-title" className="mt-12 font-jakarta text-[clamp(22px,2.4vw,32px)] font-semibold leading-[1.25] md:mt-[60px]">
-                Your business is now on ProvidiusTech{" "}
+                Your business is now on Providiustech{" "}
                 <motion.span
                   className="inline-block"
                   initial={{ rotate: -20, scale: 0.6 }}
@@ -139,7 +139,7 @@ function SuccessModal({ open, onClose }: { open: boolean; onClose: () => void })
                   <br />
                   Skip the wait and{" "}
                   <a
-                    href={whatsappLink("Hi, I just signed up on ProvidiusTech and would like to book a quick call.")}
+                    href={whatsappLink("Hi, I just signed up on Providiustech and would like to book a quick call.")}
                     target="_blank"
                     rel="noreferrer"
                     className="font-bold text-[#22c3ee] underline underline-offset-4 transition hover:text-[#7fe3ff]"
@@ -221,7 +221,7 @@ export default function GetStartedForm() {
             <Select name="industry" placeholder="Select an Option" options={INDUSTRIES} />
           </label>
           <label className="block">
-            <span className={label}>What would you like ProvidiusTech to help your business with? (Optional)</span>
+            <span className={label}>What would you like Providiustech to help your business with? (Optional)</span>
             <textarea
               name="help"
               rows={5}
@@ -238,7 +238,7 @@ export default function GetStartedForm() {
               className="size-6 shrink-0 cursor-pointer appearance-none rounded-[4px] border border-[#d1d5db] bg-white bg-center bg-no-repeat transition checked:border-[#146ef5] checked:bg-[#146ef5] checked:bg-[url('/icons/check.svg')] checked:bg-[length:12px]"
             />
             <span className="font-inter text-[15px] leading-[1.35] text-[#1e1e1e] sm:text-[16px]">
-              I agree to ProvidiusTech&apos;s Terms of Service and Privacy Policy.
+              I agree to Providiustech&apos;s Terms of Service and Privacy Policy.
             </span>
           </label>
 

@@ -7,12 +7,14 @@ import { EMAIL, PHONE_DISPLAY, SOCIALS } from "./site";
  * sitemap, robots.txt and the structured data all build on it.
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.providiustech.com").replace(/\/$/, "");
-export const SITE_NAME = "ProvidiusTech";
-export const LEGAL_NAME = "Providius Tech";
+export const SITE_NAME = "Providiustech";
+export const LEGAL_NAME = "Providiustech";
+/** Other ways people write the name; kept only so searches for them still find the site. */
+export const NAME_ALIASES = ["Providius Tech", "ProvidiusTech", "Providius"];
 export const DASHBOARD_URL = "https://dashboard.providiustech.com";
 
 export const SITE_DESCRIPTION =
-  "ProvidiusTech gives your business AI-powered customer support agents that handle everyday conversations across WhatsApp, web chat, Instagram, Telegram, Facebook and email, so you can serve more customers without constantly growing your support team.";
+  "Providiustech gives your business AI-powered customer support agents that handle everyday conversations across WhatsApp, web chat, Instagram, Telegram, Facebook and email, so you can serve more customers without constantly growing your support team.";
 
 /** Only phrases that appear in the site's own copy. */
 export const KEYWORDS = [
@@ -25,7 +27,7 @@ export const KEYWORDS = [
   "human escalation",
   "centralised conversation management",
   "agentic systems for SMEs",
-  "ProvidiusTech",
+  "Providiustech",
   "Providius Tech",
 ];
 
@@ -34,7 +36,7 @@ const SHARE_IMAGE = {
   url: "/opengraph-image",
   width: 1200,
   height: 630,
-  alt: "ProvidiusTech: AI customer support agents for WhatsApp, web chat, Instagram, Telegram, Facebook and email",
+  alt: "Providiustech: AI customer support agents for WhatsApp, web chat, Instagram, Telegram, Facebook and email",
 };
 
 /** Per-page metadata with a canonical link and matching Open Graph / X card text. */
@@ -84,7 +86,7 @@ export const organizationJsonLd = {
       "@type": "Organization",
       "@id": ORG_ID,
       name: SITE_NAME,
-      alternateName: [LEGAL_NAME, "Providius"],
+      alternateName: NAME_ALIASES,
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png`, width: 512, height: 512 },
       description: SITE_DESCRIPTION,
@@ -110,7 +112,7 @@ export const organizationJsonLd = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
-      alternateName: LEGAL_NAME,
+      alternateName: NAME_ALIASES,
       description: SITE_DESCRIPTION,
       publisher: { "@id": ORG_ID },
       inLanguage: "en",

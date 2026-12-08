@@ -76,7 +76,7 @@ function Card({
 
 const copy = {
   title: "One connected system. From customer enquiry to resolution.",
-  body: "Each capability plays a role in delivering a more connected customer support experience. From the moment a customer reaches your business to the point their request is handled or escalated, ProvidiusTech helps keep the process organised.",
+  body: "Each capability plays a role in delivering a more connected customer support experience. From the moment a customer reaches your business to the point their request is handled or escalated, Providiustech helps keep the process organised.",
 };
 
 /** Channel cards floating over a dotted grid, tied together by the headline copy. */
@@ -170,7 +170,7 @@ export default function ConnectedSystem() {
             >
               <CropImg
                 src="/figma/blog/logo.png"
-                alt="ProvidiusTech"
+                alt="Providiustech"
                 className="absolute"
                 style={{ left: "14%", top: `${(19 / 99) * 100}%`, width: "70%", height: `${(58 / 99) * 100}%` }}
                 crop={{ left: -0.62, top: -45.61, width: 459.57, height: 184.21 }}

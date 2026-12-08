@@ -6,7 +6,7 @@ import { EASE, Reveal, Words } from "./motion";
 
 
 const DEFAULT_COPY =
-  "We’ve got one connected experience for your customers and your team. Customers shouldn’t have to figure out which channel to use to get help. Your support operation should be ready wherever the conversation starts. ProvidiusTech brings your supported communication channels into one connected customer support system.";
+  "We’ve got one connected experience for your customers and your team. Customers shouldn’t have to figure out which channel to use to get help. Your support operation should be ready wherever the conversation starts. Providiustech brings your supported communication channels into one connected customer support system.";
 
 type Channel = {
   id: string;

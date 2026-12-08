@@ -1,6 +1,6 @@
 /**
  * Article bodies, keyed by the slug in lib/blog.ts.
- * Statements about ProvidiusTech are limited to what the rest of the site says.
+ * Statements about Providiustech are limited to what the rest of the site says.
  */
 export type Block =
   | { type: "p"; text: string }
@@ -70,7 +70,7 @@ export const CONTENT: Record<string, Block[]> = {
     },
     {
       type: "p",
-      text: "ProvidiusTech is built for exactly this. Your AI agents answer from the business knowledge you provide, across WhatsApp, web chat, Instagram, Telegram, Facebook and email, and every conversation lands in one omnichannel inbox. When the AI is unsure, the conversation is passed to the right person on your team with the full context. No code and no engineering team required.",
+      text: "Providiustech is built for exactly this. Your AI agents answer from the business knowledge you provide, across WhatsApp, web chat, Instagram, Telegram, Facebook and email, and every conversation lands in one omnichannel inbox. When the AI is unsure, the conversation is passed to the right person on your team with the full context. No code and no engineering team required.",
     },
   ],
 
@@ -137,7 +137,7 @@ export const CONTENT: Record<string, Block[]> = {
     },
     {
       type: "p",
-      text: "That is what ProvidiusTech does: AI-powered customer support agents that handle everyday conversations across WhatsApp, web chat, Instagram, Telegram, Facebook and email, so you can serve more customers without constantly expanding your support team.",
+      text: "That is what Providiustech does: AI-powered customer support agents that handle everyday conversations across WhatsApp, web chat, Instagram, Telegram, Facebook and email, so you can serve more customers without constantly expanding your support team.",
     },
   ],
 
@@ -213,7 +213,7 @@ export const CONTENT: Record<string, Block[]> = {
     },
     {
       type: "p",
-      text: "With ProvidiusTech, you connect WhatsApp, add your business knowledge and your AI agent starts answering customers. Voice notes are supported, and WhatsApp sits alongside web chat, Instagram, Telegram, Facebook and email in one omnichannel inbox, so your team sees every conversation wherever it started.",
+      text: "With Providiustech, you connect WhatsApp, add your business knowledge and your AI agent starts answering customers. Voice notes are supported, and WhatsApp sits alongside web chat, Instagram, Telegram, Facebook and email in one omnichannel inbox, so your team sees every conversation wherever it started.",
     },
   ],
 
@@ -278,10 +278,10 @@ export const CONTENT: Record<string, Block[]> = {
       type: "p",
       text: "The most common failure is an AI that keeps trying when it should step aside, looping through unhelpful answers while the customer grows more frustrated. The opposite mistake is escalating everything, which defeats the purpose. The aim is simple: the AI handles what it can answer accurately, and your team handles the rest.",
     },
-    { type: "h2", text: "How ProvidiusTech handles it" },
+    { type: "h2", text: "How Providiustech handles it" },
     {
       type: "p",
-      text: "When a ProvidiusTech AI agent is unsure, it escalates. The conversation is passed to the right person on your team with the full context, so the customer never has to repeat themselves. Your team stays in control of what the AI can access and share, and every conversation, automated or human, sits in the same omnichannel inbox.",
+      text: "When a Providiustech AI agent is unsure, it escalates. The conversation is passed to the right person on your team with the full context, so the customer never has to repeat themselves. Your team stays in control of what the AI can access and share, and every conversation, automated or human, sits in the same omnichannel inbox.",
     },
   ],
 
@@ -347,7 +347,7 @@ export const CONTENT: Record<string, Block[]> = {
     },
     {
       type: "p",
-      text: "ProvidiusTech connects WhatsApp, web chat, Instagram, Telegram, Facebook and email, with voice notes supported across all channels. Everything lands in one omnichannel inbox, so your team sees the full conversation wherever it started.",
+      text: "Providiustech connects WhatsApp, web chat, Instagram, Telegram, Facebook and email, with voice notes supported across all channels. Everything lands in one omnichannel inbox, so your team sees the full conversation wherever it started.",
     },
   ],
 };
