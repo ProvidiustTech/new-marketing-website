@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import Faq, { type FaqItem } from "@/components/Faq";
 import FullControlBanner from "@/components/figma/FullControlBanner";
 import IndustryCollage from "@/components/figma/IndustryCollage";
@@ -7,11 +9,12 @@ import PageNav from "@/components/figma/PageNav";
 import SiteFooter from "@/components/figma/SiteFooter";
 import { Reveal, Words } from "@/components/motion";
 
-export const metadata: Metadata = {
-  title: "Industries | ProvidiusTech",
+export const metadata: Metadata = pageMetadata({
+  title: "AI Customer Support for E-commerce, Finance & Logistics",
   description:
     "See how ProvidiusTech AI agents support e-commerce, financial services, delivery and logistics, and professional service businesses.",
-};
+  path: "/industries",
+});
 
 // The first question and answer are from Figma; the other answers are drafted and need sign-off.
 const faqs: FaqItem[] = [
@@ -52,6 +55,8 @@ const faqs: FaqItem[] = [
 export default function IndustriesPage() {
   return (
     <main className="overflow-x-clip bg-[#fafafa] text-[#1e293b]">
+      <JsonLd data={breadcrumbJsonLd("Industries", "/industries")} />
+      <JsonLd data={faqJsonLd(faqs)} />
       <PageNav active="INDUSTRIES" variant="dark" />
 
       <section className="relative pt-[135px]">

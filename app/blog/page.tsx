@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import BlogIndex from "@/components/figma/BlogIndex";
 import FullControlBanner from "@/components/figma/FullControlBanner";
 import PageNav from "@/components/figma/PageNav";
@@ -7,15 +9,17 @@ import { Reveal, Words } from "@/components/motion";
 
 /* eslint-disable @next/next/no-img-element */
 
-export const metadata: Metadata = {
-  title: "Resources & Blog | ProvidiusTech",
+export const metadata: Metadata = pageMetadata({
+  title: "Blog: AI, Agentic Systems & Customer Support Insights",
   description:
     "Insights, practical guides and fresh perspectives on customer experience, AI-powered support and building businesses that scale.",
-};
+  path: "/blog",
+});
 
 export default function BlogPage() {
   return (
     <main className="overflow-x-clip bg-[#fafafa] text-[#1e293b]">
+      <JsonLd data={breadcrumbJsonLd("Blog", "/blog")} />
       <PageNav active="RESOURCES" variant="clear" order={["SERVICES", "PRICING", "INDUSTRIES", "RESOURCES"]} />
 
       <section className="relative px-4 pt-[130px]">

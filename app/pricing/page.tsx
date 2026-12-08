@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import Faq, { type FaqItem } from "@/components/Faq";
 import CropImg from "@/components/figma/CropImg";
 import FullControlBanner from "@/components/figma/FullControlBanner";
@@ -6,11 +8,12 @@ import PageNav from "@/components/figma/PageNav";
 import SiteFooter from "@/components/figma/SiteFooter";
 import { Reveal, Words } from "@/components/motion";
 
-export const metadata: Metadata = {
-  title: "Pricing | ProvidiusTech",
+export const metadata: Metadata = pageMetadata({
+  title: "Pricing: AI Customer Support Plans & Free Early Access",
   description:
     "Simple pricing for AI customer support: an early access package, usage-based billing, or a fixed annual subscription.",
-};
+  path: "/pricing",
+});
 
 // The first answer is from Figma; the other answers are drafted and need sign-off.
 const faqs: FaqItem[] = [
@@ -87,6 +90,8 @@ const glass = "rounded-[18px] border-[1.5px] border-white/80 bg-white/20 backdro
 export default function PricingPage() {
   return (
     <main className="overflow-x-clip bg-[#fafafa] text-[#1e293b]">
+      <JsonLd data={breadcrumbJsonLd("Pricing", "/pricing")} />
+      <JsonLd data={faqJsonLd(faqs)} />
       <PageNav active="PRICING" />
 
       <section className="pt-[131px]">

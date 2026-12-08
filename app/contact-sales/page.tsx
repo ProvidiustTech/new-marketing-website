@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import ContactSalesForm from "@/components/figma/ContactSalesForm";
 import DemoScheduler from "@/components/figma/DemoScheduler";
 import FullControlBanner from "@/components/figma/FullControlBanner";
@@ -8,15 +10,17 @@ import { Reveal, Words } from "@/components/motion";
 
 /* eslint-disable @next/next/no-img-element */
 
-export const metadata: Metadata = {
-  title: "Contact Sales | ProvidiusTech",
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Sales & Book a Demo",
   description:
     "Questions about ProvidiusTech, implementation, pricing or partnerships? Talk to our sales team or book a 20-minute demo.",
-};
+  path: "/contact-sales",
+});
 
 export default function ContactSalesPage() {
   return (
     <main className="overflow-x-clip bg-[#fafafa] text-[#1e293b]">
+      <JsonLd data={breadcrumbJsonLd("Contact Sales", "/contact-sales")} />
       {/* Figma highlights INDUSTRIES here; ignored, as on Get Started. */}
       <PageNav variant="dark" />
 

@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import JsonLd from "@/components/JsonLd";
+import { breadcrumbJsonLd, pageMetadata } from "@/lib/seo";
 import CapabilitiesCarousel from "@/components/figma/CapabilitiesCarousel";
 import ChallengeTabs from "@/components/figma/ChallengeTabs";
 import ChannelShortcuts from "@/components/figma/ChannelShortcuts";
@@ -10,11 +12,12 @@ import SiteFooter from "@/components/figma/SiteFooter";
 import { cq } from "@/components/figma/frame";
 import { Reveal, Words } from "@/components/motion";
 
-export const metadata: Metadata = {
-  title: "Services | ProvidiusTech",
+export const metadata: Metadata = pageMetadata({
+  title: "AI Customer Support Services: WhatsApp, Web Chat & Omnichannel Inbox",
   description:
     "AI-powered customer interactions, centralised conversation management, business knowledge configuration and human escalation for your support team.",
-};
+  path: "/services",
+});
 
 // Sky panel from the Figma Service page (div.framer-59tqrf, 1379 x 852, starts 61px from the left).
 const SKY_W = 1379;
@@ -22,6 +25,7 @@ const SKY_W = 1379;
 export default function ServicesPage() {
   return (
     <main className="overflow-x-clip bg-[#fafafa] text-[#1e293b]">
+      <JsonLd data={breadcrumbJsonLd("Services", "/services")} />
       <PageNav active="SERVICES" />
 
       <section className="pt-[131px]">
