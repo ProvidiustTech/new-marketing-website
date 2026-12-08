@@ -7,6 +7,9 @@
  */
 export const RATES_AS_OF = "7 December 2026";
 
+/** The fixed annual package on /pricing, in naira. */
+export const ANNUAL_PACKAGE_NGN = 200_000;
+
 export const NGN_PER: Record<string, number> = {
   USD: 1387.14,
   GBP: 1801.89,

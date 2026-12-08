@@ -12,8 +12,8 @@ export default function HomeCalculator() {
           <Words segments={[{ text: "How much is answering customer messages costing you?" }]} />
         </h2>
         <Reveal delay={0.15} className="text-[15px] leading-[1.55] text-[#1e293b] md:text-[16px]">
-          Enter your own numbers to see the hours and money your team spends on customer messages each month, and how much
-          of it goes on routine questions.
+          Enter your own numbers to see the hours and money your team spends on customer messages each month, side by side
+          with what changes when Providiustech answers for you.
         </Reveal>
       </div>
       <Reveal y={30} className="rounded-[32px] bg-white p-6 drop-shadow-[0_8px_15px_rgba(0,0,0,0.04)] md:p-10">
