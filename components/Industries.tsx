@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { EASE, Reveal, Words } from "./motion";
 
@@ -9,21 +10,25 @@ import { EASE, Reveal, Words } from "./motion";
 const industries = [
   {
     title: "E-commerce",
+    href: "/industries/ecommerce",
     src: "ind-ecommerce",
     body: "From the first product enquiry to purchase, through product questions, pricing, order details and checkout, We help customers  complete their purchases while your team focuses on running the business.",
   },
   {
     title: "Fintech & Financial Services",
+    href: "/industries/financial-services",
     src: "ind-fintech",
     body: "Providiustech guides customers through their support journey, providing answers and escalate sensitive or complex issues to the right team when human assistance is needed.",
   },
   {
     title: "Delivery & Logistics",
+    href: "/industries/logistics",
     src: "ind-logistics",
     body: "From shipment enquiries to delivery updates and issue resolution, Providiustech keeps customers informed and guides them through each stage of the delivery journey.",
   },
   {
     title: "Service-Based Businesses",
+    href: "/industries/service-businesses",
     src: "ind-services",
     body: "From the first service enquiry to booking and follow-up, Providiustech guides customers through the process, helping them move from interest to confirmed appointments.",
   },
@@ -115,12 +120,13 @@ export default function Industries() {
                 <h3 className="text-[20px] font-bold leading-[1.15]">{it.title}</h3>
                 <p className="text-[14px] leading-[1.45] text-white/90">{it.body}</p>
               </div>
-              <a
-                href="#contact"
+              <Link
+                href={it.href}
+                aria-label={`Explore AI customer support for ${it.title}`}
                 className="flex h-8 w-full items-center justify-center rounded-[24px] bg-[#2563eb] text-[14px] font-semibold text-white transition-colors hover:bg-[#1d4fd8]"
               >
                 Explore More
-              </a>
+              </Link>
             </div>
           </motion.article>
         ))}
