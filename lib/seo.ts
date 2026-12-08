@@ -14,19 +14,17 @@ export const DASHBOARD_URL = "https://dashboard.providiustech.com";
 export const SITE_DESCRIPTION =
   "ProvidiusTech gives your business AI-powered customer support agents that handle everyday conversations across WhatsApp, web chat, Instagram, Telegram, Facebook and email, so you can serve more customers without constantly growing your support team.";
 
+/** Only phrases that appear in the site's own copy. */
 export const KEYWORDS = [
   "AI customer support",
-  "AI customer service agents",
-  "WhatsApp AI chatbot",
-  "WhatsApp customer support automation",
+  "AI-powered customer support agents",
+  "AI agents",
   "omnichannel inbox",
-  "AI support for SMEs",
-  "customer support software Nigeria",
-  "AI chatbot for business Nigeria",
-  "Instagram DM automation",
-  "Telegram customer support bot",
-  "web chat AI agent",
-  "agentic AI customer support",
+  "WhatsApp customer support",
+  "web chat",
+  "human escalation",
+  "centralised conversation management",
+  "agentic systems for SMEs",
   "ProvidiusTech",
   "Providius Tech",
 ];
@@ -92,8 +90,6 @@ export const organizationJsonLd = {
       description: SITE_DESCRIPTION,
       email: EMAIL,
       telephone: PHONE_DISPLAY,
-      areaServed: "Worldwide",
-      address: { "@type": "PostalAddress", addressCountry: "NG" },
       sameAs: [SOCIALS.facebook.split("?")[0], "https://www.instagram.com/providiustech", "https://x.com/providiustech"],
       contactPoint: [
         {
@@ -101,13 +97,11 @@ export const organizationJsonLd = {
           contactType: "sales",
           email: "sales@providiustech.com",
           telephone: PHONE_DISPLAY,
-          availableLanguage: ["English"],
         },
         {
           "@type": "ContactPoint",
           contactType: "customer support",
           email: EMAIL,
-          availableLanguage: ["English"],
         },
       ],
     },
