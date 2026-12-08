@@ -1,27 +1,12 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Link from "next/link";
+import { FOOTER_COLUMNS } from "@/lib/footer-links";
 import { EMAIL, PHONE_DISPLAY, SOCIALS } from "@/lib/site";
 import { Reveal } from "../motion";
 
 /* eslint-disable @next/next/no-img-element */
-
-const info = [
-  ["Company", "/#about"],
-  ["Products", "/services"],
-  ["Pricing", "/pricing"],
-  ["Services", "/services"],
-  ["Blog", "/blog"],
-  ["WhatsApp support", "/channels/whatsapp-customer-support"],
-  ["Instagram DM support", "/channels/instagram-dm-automation"],
-  ["Website live chat", "/channels/website-live-chat"],
-  ["Support cost calculator", "/tools/support-cost-calculator"],
-] as const;
-
-const about = [
-  ["Our Team", "/#about"],
-  ["Contacts", "/#contact"],
-] as const;
 
 // Order and artwork from the Figma footer: Facebook, Instagram, YouTube, X.
 const socials: { label: string; icon: string; href?: string }[] = [
@@ -63,7 +48,7 @@ export default function SiteFooter() {
 
   return (
     <footer className="w-full overflow-hidden bg-[#22242a] px-5 pb-6 pt-16 text-white lg:px-[108px]">
-      <div className="mx-auto flex max-w-[1224px] flex-col gap-12 lg:flex-row lg:items-center lg:gap-[128px]">
+      <div className="mx-auto flex max-w-[1224px] flex-col gap-12 lg:flex-row lg:items-stretch lg:gap-[128px]">
         {/* Feedback card */}
         <Reveal className="flex w-full max-w-[392px] flex-col justify-between gap-9 rounded-[16px] bg-[#17181c] px-6 py-8 lg:h-[461px]">
           <div className="flex flex-col gap-6">
@@ -116,37 +101,24 @@ export default function SiteFooter() {
         </Reveal>
 
         {/* Links */}
-        <Reveal delay={0.1} className="flex w-full flex-col justify-between gap-10 py-8 lg:h-[461px] lg:w-[704px]">
+        <Reveal delay={0.1} className="flex w-full flex-col justify-between gap-10 py-8 lg:min-h-[461px] lg:w-[704px]">
           <div className="flex flex-col gap-9">
-            <div className="flex items-start gap-6">
-              <div className="flex flex-1 flex-col gap-6">
-                <p className={heading}>Info</p>
-                <div className="flex flex-col gap-[5px]">
-                  {info.map(([label, href]) => (
-                    <a key={label} href={href} className={linkCls}>
-                      {label}
-                    </a>
-                  ))}
+            {/* New brand logo (white version, same file as the dark nav). */}
+            <img src="/img/logo.png" alt="Providiustech" width={720} height={135} className="h-[30px] w-[160px] object-contain object-left" />
+
+            <div className="grid grid-cols-2 gap-x-6 gap-y-9 sm:grid-cols-3">
+              {FOOTER_COLUMNS.map((col) => (
+                <div key={col.title} className="flex flex-col gap-6">
+                  <p className={heading}>{col.title}</p>
+                  <div className="flex flex-col gap-[5px]">
+                    {col.links.map(([label, href]) => (
+                      <Link key={label} href={href} className={`w-fit ${linkCls}`}>
+                        {label}
+                      </Link>
+                    ))}
+                  </div>
                 </div>
-              </div>
-              <div className="flex flex-1 flex-col gap-6">
-                <p className={heading}>About us</p>
-                <div className="flex flex-col gap-[5px]">
-                  {about.map(([label, href]) => (
-                    <a key={label} href={href} className={linkCls}>
-                      {label}
-                    </a>
-                  ))}
-                </div>
-              </div>
-              {/* New brand logo (white version, same file as the dark nav). */}
-              <img
-                src="/img/logo.png"
-                alt="Providiustech"
-                width={720}
-                height={135}
-                className="h-[30px] w-[160px] shrink-0 object-contain object-right"
-              />
+              ))}
             </div>
 
             <div className="flex flex-col gap-6">

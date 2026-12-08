@@ -7,6 +7,7 @@ import Channels from "@/components/Channels";
 import Faq from "@/components/Faq";
 import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
+import HomeCalculator from "@/components/HomeCalculator";
 import HowItWorks from "@/components/HowItWorks";
 import Industries from "@/components/Industries";
 import Nav from "@/components/Nav";
@@ -30,6 +31,7 @@ export default function Home() {
       <HowItWorks />
       <Channels />
       <Industries />
+      <HomeCalculator />
       <Reviews />
       <Banner />
       <Faq />

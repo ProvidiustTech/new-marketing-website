@@ -1,13 +1,10 @@
 import type { Metadata } from "next";
-import { headers } from "next/headers";
-import { Suspense } from "react";
 import JsonLd from "@/components/JsonLd";
-import SupportCostCalculator from "@/components/SupportCostCalculator";
+import LocalCalculator from "@/components/LocalCalculator";
 import FullControlBanner from "@/components/figma/FullControlBanner";
 import PageNav from "@/components/figma/PageNav";
 import SiteFooter from "@/components/figma/SiteFooter";
 import { Reveal, Words } from "@/components/motion";
-import { currencyFor } from "@/lib/currency";
 import { SITE_URL, pageMetadata } from "@/lib/seo";
 
 const TITLE = "Customer Support Cost Calculator";
@@ -15,12 +12,6 @@ const DESCRIPTION =
   "Free calculator: work out how many hours and how much money your team spends answering customer messages each month, and how much of it goes on routine questions.";
 
 export const metadata: Metadata = pageMetadata({ title: TITLE, description: DESCRIPTION, path: "/tools/support-cost-calculator" });
-
-/** Starts the calculator in the visitor's currency; the rest of the page is prerendered. */
-async function LocalCalculator() {
-  const h = await headers();
-  return <SupportCostCalculator defaultCurrency={currencyFor(h.get("x-vercel-ip-country") ?? h.get("cf-ipcountry"))} />;
-}
 
 export default function CalculatorPage() {
   const jsonLd = {
@@ -57,9 +48,7 @@ export default function CalculatorPage() {
 
       <section className="px-4 pt-14">
         <div className="mx-auto max-w-[1252px] rounded-[48px] bg-white p-6 md:p-12">
-          <Suspense fallback={<SupportCostCalculator defaultCurrency="USD" />}>
-            <LocalCalculator />
-          </Suspense>
+          <LocalCalculator />
         </div>
       </section>
 

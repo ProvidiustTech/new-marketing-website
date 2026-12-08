@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { EASE } from "./motion";
+import { ResourcesAccordion, ResourcesDropdown } from "./ResourcesMenu";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -14,7 +15,6 @@ const links = [
   { label: "SERVICES", href: "/services" },
   { label: "INDUSTRIES", href: "/industries" },
   { label: "PRICING", href: "/pricing" },
-  { label: "RESOURCES", href: "/blog", chevron: true },
 ];
 
 /** Transparent over the hero, then a frosted bar once the page scrolls. */
@@ -73,14 +73,10 @@ export default function Nav() {
               className="group relative flex items-center gap-[9px] text-[12px] font-medium leading-[13.8px] tracking-[1px] text-white transition-opacity hover:opacity-80"
             >
               {l.label}
-              {l.chevron && (
-                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden>
-                  <path d="M3 4.5 6 7.5l3-3" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              )}
               <span className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 bg-white/80 transition-transform duration-300 ease-out group-hover:scale-x-100" />
             </Link>
           ))}
+          <ResourcesDropdown className="text-[12px] font-medium leading-[13.8px] tracking-[1px] text-white transition-opacity hover:opacity-80" />
         </div>
 
         <div className="flex items-center gap-2 lg:gap-8">
@@ -155,6 +151,11 @@ export default function Nav() {
                 {l.label}
               </Link>
             ))}
+            <ResourcesAccordion
+              onNavigate={close}
+              className="rounded-2xl px-4 py-3 text-[15px] font-medium hover:bg-white/10"
+              linkClassName="rounded-2xl px-4 py-2.5 text-[14px] text-white/85 hover:bg-white/10"
+            />
             <Link
               href="/get-started"
               onClick={close}

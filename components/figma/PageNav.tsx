@@ -5,6 +5,7 @@ import { motion } from "motion/react";
 import { useEffect, useState } from "react";
 import { EASE } from "../motion";
 import CropImg from "./CropImg";
+import { ResourcesAccordion, ResourcesDropdown } from "../ResourcesMenu";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -86,25 +87,18 @@ export default function PageNav({
           <ul className="hidden items-center gap-[35px] md:flex">
             {order.map((label) => {
               const isActive = active === label;
-              const chevron = label === "RESOURCES" && !isLight;
+              const cls = `flex items-center gap-[9px] font-sans text-[12px] font-medium leading-[13.8px] tracking-[1px] transition-colors ${
+                isActive ? `rounded-[12px] px-3 py-2 ${activePill}` : `${linkText} hover:text-[#2563eb]`
+              }`;
               return (
                 <li key={label}>
-                  <Link
-                    href={HREF[label]}
-                    aria-current={isActive ? "page" : undefined}
-                    className={`flex items-center gap-[9px] font-sans text-[12px] font-medium leading-[13.8px] tracking-[1px] transition-colors ${
-                      isActive ? `rounded-[12px] px-3 py-2 ${activePill}` : `${linkText} hover:text-[#2563eb]`
-                    }`}
-                  >
-                    {label}
-                    {chevron && (
-                      <img
-                        src="/figma/services/icon-chevron.svg"
-                        alt=""
-                        className={`size-3 ${mode === "clear" ? "brightness-0 opacity-80" : ""}`}
-                      />
-                    )}
-                  </Link>
+                  {label === "RESOURCES" ? (
+                    <ResourcesDropdown className={cls} />
+                  ) : (
+                    <Link href={HREF[label]} aria-current={isActive ? "page" : undefined} className={cls}>
+                      {label}
+                    </Link>
+                  )}
                 </li>
               );
             })}
@@ -147,19 +141,26 @@ export default function PageNav({
       {open && (
         <div className="mt-2 w-full max-w-[1337px] rounded-[24px] bg-white p-4 shadow-[0_8px_30px_rgba(0,64,133,0.12)] md:hidden">
           <ul className="flex flex-col">
-            {order.map((label) => (
-              <li key={label}>
-                <Link
-                  href={HREF[label]}
-                  onClick={() => setOpen(false)}
-                  className={`block rounded-[12px] px-4 py-3 font-sans text-[13px] font-medium tracking-[1px] hover:bg-[#f1f5f9] ${
-                    active === label ? "bg-[rgba(37,99,235,0.12)] text-[#2563eb]" : "text-[#1e293b]"
-                  }`}
-                >
-                  {label}
-                </Link>
-              </li>
-            ))}
+            {order.map((label) => {
+              const cls = `rounded-[12px] px-4 py-3 font-sans text-[13px] font-medium tracking-[1px] hover:bg-[#f1f5f9] ${
+                active === label ? "bg-[rgba(37,99,235,0.12)] text-[#2563eb]" : "text-[#1e293b]"
+              }`;
+              return (
+                <li key={label}>
+                  {label === "RESOURCES" ? (
+                    <ResourcesAccordion
+                      onNavigate={() => setOpen(false)}
+                      className={cls}
+                      linkClassName="rounded-[12px] px-4 py-2.5 font-sans text-[14px] text-[#334155] hover:bg-[#f1f5f9]"
+                    />
+                  ) : (
+                    <Link href={HREF[label]} onClick={() => setOpen(false)} className={`block ${cls}`}>
+                      {label}
+                    </Link>
+                  )}
+                </li>
+              );
+            })}
             {getStarted && (
               <li className="sm:hidden">
                 <Link

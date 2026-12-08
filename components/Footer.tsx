@@ -1,23 +1,13 @@
 "use client";
 
 import { motion } from "motion/react";
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
+import { FOOTER_COLUMNS } from "@/lib/footer-links";
 import { EMAIL, PHONE_DISPLAY, SOCIALS, whatsappLink } from "@/lib/site";
 import { Reveal } from "./motion";
 
 /* eslint-disable @next/next/no-img-element */
-
-const infoLinks = [
-  { label: "Company", href: "#about" },
-  { label: "Products", href: "#how-it-works" },
-  { label: "Pricing", href: "#contact" },
-  { label: "Services", href: "#channels" },
-];
-
-const aboutLinks = [
-  { label: "Our Team", href: "#about" },
-  { label: "Contacts", href: "#contact" },
-];
 
 const socials = [
   {
@@ -152,35 +142,21 @@ export default function Footer() {
         </Reveal>
 
         {/* Links, contact details and socials */}
-        <Reveal delay={0.12} className="relative flex flex-col gap-10 pt-[30px]">
-          <img
-            alt="Providiustech"
-            src="/img/logo.png"
-            width={720}
-            height={135}
-            className="absolute right-0 top-[28px] hidden h-[28px] w-auto md:block"
-          />
-          <div className="grid grid-cols-2 gap-10 md:max-w-[480px] md:gap-[115px]">
-            <div className="flex flex-col gap-[22px]">
-              <Heading>Info</Heading>
-              <nav className="flex flex-col gap-[7px] text-[11px] text-white/90">
-                {infoLinks.map((l) => (
-                  <a key={l.label} href={l.href} className="w-fit transition-colors hover:text-white">
-                    {l.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
-            <div className="flex flex-col gap-[22px]">
-              <Heading>About us</Heading>
-              <nav className="flex flex-col gap-[7px] text-[11px] text-white/90">
-                {aboutLinks.map((l) => (
-                  <a key={l.label} href={l.href} className="w-fit transition-colors hover:text-white">
-                    {l.label}
-                  </a>
-                ))}
-              </nav>
-            </div>
+        <Reveal delay={0.12} className="relative flex flex-col gap-10 pt-[30px] md:pt-[34px]">
+          <img alt="Providiustech" src="/img/logo.png" width={720} height={135} className="h-[28px] w-fit" />
+          <div className="grid grid-cols-2 gap-x-8 gap-y-10 sm:grid-cols-3">
+            {FOOTER_COLUMNS.map((col) => (
+              <div key={col.title} className="flex flex-col gap-[22px]">
+                <Heading>{col.title}</Heading>
+                <nav aria-label={col.title} className="flex flex-col gap-[7px] text-[11px] text-white/90">
+                  {col.links.map(([label, href]) => (
+                    <Link key={label} href={href} className="w-fit transition-colors hover:text-white">
+                      {label}
+                    </Link>
+                  ))}
+                </nav>
+              </div>
+            ))}
           </div>
 
           <div className="flex flex-col gap-[22px]">
