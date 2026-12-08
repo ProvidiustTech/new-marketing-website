@@ -20,7 +20,7 @@ const AppIdentity = ({ color, icon, name }: { color: string; icon: string; name:
     </div>
     <div className="flex flex-col items-start whitespace-nowrap">
       <p className="font-inter text-[11px] font-semibold text-[#171717]">{name}</p>
-      <p className="font-inter text-[8px] text-[#989898]">Providius Tech</p>
+      <p className="font-inter text-[8px] text-[#989898]">Providiustech</p>
     </div>
   </div>
 );
@@ -231,7 +231,7 @@ export default function Hero() {
           transition={{ duration: 0.9, delay: 0.7, ease: EASE }}
           className="mt-4 max-w-[671px] text-[15px] leading-[1.35] text-white md:mt-[11px] md:text-[17px] md:leading-[20.06px]"
         >
-          Providius Tech gives your business AI-powered customer support agents that handle everyday
+          Providiustech gives your business AI-powered customer support agents that handle everyday
           conversations across WhatsApp, web chat, Instagram, Telegram, Facebook and email, so you can
           serve more customers without constantly expanding your support team.
         </motion.p>

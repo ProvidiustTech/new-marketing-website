@@ -21,7 +21,7 @@ const faqs: FaqItem[] = [
   {
     from: "Emma Wilson",
     ago: "2m ago",
-    q: "Can Providius Tech work for my particular business?",
+    q: "Can Providiustech work for my particular business?",
     a: [
       "Providiustech is designed for businesses that receive recurring customer enquiries and need a more efficient way to respond. Your agents can be configured around the information, policies and processes relevant to your business.",
     ],
@@ -37,7 +37,7 @@ const faqs: FaqItem[] = [
   {
     from: "Sophia Chen",
     ago: "3hrs ago",
-    q: "Can Providius Tech provide live order, payment or delivery updates?",
+    q: "Can Providiustech provide live order, payment or delivery updates?",
     a: [
       "Yes, when the relevant data is connected. Live order, payment or delivery status can be shared when your systems provide that information. Otherwise your agents guide customers through the next steps and hand over to your team.",
     ],

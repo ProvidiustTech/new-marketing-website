@@ -8,7 +8,9 @@ import { EMAIL, PHONE_DISPLAY, SOCIALS } from "./site";
  */
 export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.providiustech.com").replace(/\/$/, "");
 export const SITE_NAME = "Providiustech";
-export const LEGAL_NAME = "Providius Tech";
+export const LEGAL_NAME = "Providiustech";
+/** Other ways people write the name; kept only so searches for them still find the site. */
+export const NAME_ALIASES = ["Providius Tech", "ProvidiusTech", "Providius"];
 export const DASHBOARD_URL = "https://dashboard.providiustech.com";
 
 export const SITE_DESCRIPTION =
@@ -84,7 +86,7 @@ export const organizationJsonLd = {
       "@type": "Organization",
       "@id": ORG_ID,
       name: SITE_NAME,
-      alternateName: [LEGAL_NAME, "Providius"],
+      alternateName: NAME_ALIASES,
       url: SITE_URL,
       logo: { "@type": "ImageObject", url: `${SITE_URL}/icon.png`, width: 512, height: 512 },
       description: SITE_DESCRIPTION,
@@ -110,7 +112,7 @@ export const organizationJsonLd = {
       "@id": `${SITE_URL}/#website`,
       url: SITE_URL,
       name: SITE_NAME,
-      alternateName: LEGAL_NAME,
+      alternateName: NAME_ALIASES,
       description: SITE_DESCRIPTION,
       publisher: { "@id": ORG_ID },
       inLanguage: "en",

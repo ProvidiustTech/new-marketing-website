@@ -34,7 +34,7 @@ export default function ContactSalesPage() {
             </h1>
             <Reveal delay={0.35} className="mt-5 font-jakarta text-[clamp(15px,1.4vw,19px)] leading-[1.35] text-white/90">
               <p>
-                Questions about Providius Tech, implementation, pricing, partnerships, or something else? Tell us what you
+                Questions about Providiustech, implementation, pricing, partnerships, or something else? Tell us what you
                 need and we&apos;ll get you to the right person.
               </p>
             </Reveal>
