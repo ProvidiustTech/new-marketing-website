@@ -11,6 +11,11 @@ const info = [
   ["Products", "/services"],
   ["Pricing", "/pricing"],
   ["Services", "/services"],
+  ["Blog", "/blog"],
+  ["WhatsApp support", "/channels/whatsapp-customer-support"],
+  ["Instagram DM support", "/channels/instagram-dm-automation"],
+  ["Website live chat", "/channels/website-live-chat"],
+  ["Support cost calculator", "/tools/support-cost-calculator"],
 ] as const;
 
 const about = [

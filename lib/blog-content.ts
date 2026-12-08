@@ -350,6 +350,332 @@ export const CONTENT: Record<string, Block[]> = {
       text: "Providiustech connects WhatsApp, web chat, Instagram, Telegram, Facebook and email, with voice notes supported across all channels. Everything lands in one omnichannel inbox, so your team sees the full conversation wherever it started.",
     },
   ],
+
+  "ai-agent-vs-chatbot": [
+    {
+      type: "p",
+      text: "Most people have met a frustrating chatbot. You ask a simple question, it offers four buttons that don’t match, and after a few tries you are hunting for a phone number. So when a business hears “AI customer support”, a reasonable first reaction is: isn’t that just another chatbot? It isn’t, and the difference matters for your customers.",
+    },
+    { type: "h2", text: "What a traditional chatbot does" },
+    {
+      type: "p",
+      text: "A traditional chatbot follows a script. Someone designs a decision tree in advance: if the customer clicks this, show that. Some match keywords to canned replies. They work for a small set of predictable questions, but they break as soon as a customer phrases something differently, asks two things at once or goes off-script.",
+    },
+    {
+      type: "ul",
+      items: [
+        "Answers come from fixed scripts and menus",
+        "Every new question needs someone to build a new path",
+        "They lose track of what the customer already said",
+        "When they fail, customers are stuck or start again",
+      ],
+    },
+    { type: "h2", text: "What an AI agent does differently" },
+    {
+      type: "p",
+      text: "An AI agent understands what the customer means, not just the words they used. Instead of following a script, it answers from your business knowledge: your products, services, policies and FAQs. It keeps the context of the conversation, so a follow-up question makes sense, and it can recognise when it should not answer and a person should step in.",
+    },
+    {
+      type: "ul",
+      items: [
+        "Understands questions however they are phrased",
+        "Answers from the knowledge you provide, not a fixed script",
+        "Remembers the context of the conversation",
+        "Hands over to your team with the full history when needed",
+      ],
+    },
+    { type: "h2", text: "Why the difference matters to customers" },
+    {
+      type: "p",
+      text: "Customers don’t care what technology sits behind the chat. They care whether they got a correct answer quickly, and whether they had to repeat themselves. A scripted bot that can’t answer makes the experience worse than no bot at all. An AI agent that answers the routine questions well and hands the rest to a person with context makes support feel faster and more personal.",
+    },
+    { type: "h2", text: "Why it matters to your team" },
+    {
+      type: "p",
+      text: "Scripted bots need constant maintenance: every product change and every new question means editing flows. An AI agent is maintained by keeping your knowledge up to date. Update your delivery policy once and every answer reflects it. Your team spends less time building bot logic and more time on the conversations that genuinely need them.",
+    },
+    { type: "h2", text: "What to look for in AI customer support" },
+    {
+      type: "ol",
+      items: [
+        "Answers come from your own business knowledge, so they match your policies.",
+        "It works on the channels your customers use, not just your website.",
+        "It recognises when it is unsure and escalates instead of guessing.",
+        "Handovers include the full conversation, so customers never repeat themselves.",
+        "You stay in control of what the AI can access and share.",
+        "You don’t need an engineering team to set it up or keep it current.",
+      ],
+    },
+    { type: "h2", text: "Where Providiustech fits" },
+    {
+      type: "p",
+      text: "Providiustech goes beyond basic automated chatbots. It understands context, uses your knowledge, and improves over time so conversations feel more natural and accurate. Your AI agents answer on WhatsApp, web chat, Instagram, Telegram, Facebook and email, and when the AI is unsure, the conversation is passed to the right person on your team with the full context.",
+    },
+  ],
+
+  "build-a-knowledge-base-for-ai-support": [
+    {
+      type: "p",
+      text: "When businesses worry about AI giving wrong answers, the cause is almost always the same: missing, vague or outdated information. An AI support agent answers from the knowledge you give it. Get that right and the answers follow. This guide covers what to include, how to write it and how to keep it current.",
+    },
+    { type: "h2", text: "Start from your real conversations" },
+    {
+      type: "p",
+      text: "Don’t start with a blank page. Look through recent messages on WhatsApp, Instagram, email and your website chat, and list the questions customers actually ask. Group them by topic. This tells you what your knowledge base must cover first, and in the words your customers use.",
+    },
+    { type: "h2", text: "What to include" },
+    {
+      type: "ul",
+      items: [
+        "Company details: who you are, where you operate, opening hours and how to reach you",
+        "Products and services: what each one is, who it is for, what is included and prices",
+        "Ordering and booking: the steps, payment options and what happens next",
+        "Delivery or service areas, timelines and fees",
+        "Policies: returns, refunds, cancellations, warranties and any eligibility rules",
+        "Account and onboarding steps, including documents customers need",
+        "FAQs: the questions you answer every week, with the answer you would give",
+        "What the AI should not handle, and when it should bring in a person",
+      ],
+    },
+    { type: "h2", text: "How to write it so the AI gets it right" },
+    {
+      type: "ol",
+      items: [
+        "Be specific. “Returns are accepted within 7 days of delivery” beats “we have a flexible returns policy”.",
+        "Write one fact once. Two documents that disagree produce answers that disagree.",
+        "Use the words customers use, as well as your internal terms.",
+        "State the conditions. If a fee only applies in some cases, say which.",
+        "Say what to do next. Good answers end with the step the customer should take.",
+        "Mark what is sensitive. Note topics that always go to a person, such as complaints, refunds and payment issues.",
+      ],
+    },
+    { type: "h2", text: "Use what you already have" },
+    {
+      type: "p",
+      text: "You probably have more knowledge written down than you think: your website, product catalogues, policy documents, onboarding guides and price lists. These are a good start. Read them with fresh eyes, remove anything out of date and fill the gaps you found in your conversations.",
+    },
+    { type: "h2", text: "Keep it current" },
+    {
+      type: "p",
+      text: "A knowledge base is never finished. Prices change, products launch, policies are updated. Make one person responsible for keeping it current, and update it whenever something changes. Each week, review conversations the AI could not answer or that were escalated. Most of them point to a missing or unclear piece of information that takes minutes to fix.",
+    },
+    { type: "h2", text: "Test before you trust it" },
+    {
+      type: "p",
+      text: "Before going live, ask your AI agent twenty real questions from past conversations. Check every answer against your policies. Where an answer is wrong or incomplete, fix the knowledge, not the question, and test again.",
+    },
+    { type: "h2", text: "How it works in Providiustech" },
+    {
+      type: "p",
+      text: "In Providiustech you upload your documents or add your website, and your AI agent answers from that knowledge. No code and no engineering team required. Keep that knowledge up to date and your agents stay accurate. Conversations and knowledge are kept private to your workspace, and you stay in control of what your AI agents can access and share.",
+    },
+  ],
+
+  "customer-support-for-fintech": [
+    {
+      type: "p",
+      text: "When money is involved, customers expect answers immediately. Account access, fees, verification requirements, payment issues and product explanations all generate support requests, and for a fintech business a slow or wrong answer doesn’t just frustrate a customer. It affects trust in the product.",
+    },
+    { type: "h2", text: "The questions fintech support teams answer every day" },
+    {
+      type: "ul",
+      items: [
+        "Product and account information: features, account types, eligibility and requirements",
+        "Transactions and payments: how transfers work, timelines and what transaction terms mean",
+        "Verification and onboarding: KYC steps and the documents customers need",
+        "Fees, limits and service policies",
+        "Reports of fraud, suspicious activity or a transaction that went wrong",
+      ],
+    },
+    {
+      type: "p",
+      text: "The first four are routine. The answer comes from information you already publish or document. The last group is different: it needs a trained person, quickly.",
+    },
+    { type: "h2", text: "Automate the routine, protect the sensitive" },
+    {
+      type: "p",
+      text: "The right split for fintech support is clear. Let AI agents answer the routine questions instantly and accurately from your approved knowledge. Make sure anything sensitive reaches a trained member of your team straight away, with the full conversation, so they can act without asking the customer to explain again.",
+    },
+    { type: "h2", text: "Getting KYC and onboarding questions right" },
+    {
+      type: "p",
+      text: "Onboarding is where many fintech customers first need help, and where drop-off is costly. Write your verification steps in plain language: which documents are accepted, what a clear photo looks like, how long verification takes and what to do if it fails. When your AI agent explains these consistently on every channel, fewer customers abandon sign-up halfway.",
+    },
+    { type: "h2", text: "Payment questions without the risk" },
+    {
+      type: "p",
+      text: "General payment questions, such as how transfers work, typical timelines and what a status means, can be answered from your knowledge base. Questions about a specific transaction usually need your systems and your team. Live payment status can be shared when your systems provide that information; otherwise the AI should guide the customer through the next steps and hand over.",
+    },
+    { type: "h2", text: "Escalation rules for fintech" },
+    {
+      type: "ol",
+      items: [
+        "Any report of fraud or suspicious activity goes to a person immediately.",
+        "Disputed or failed transactions that need investigation go to your team.",
+        "Complaints and frustrated customers get a human response.",
+        "Anything outside your approved knowledge is escalated, never guessed.",
+      ],
+    },
+    { type: "h2", text: "Privacy and control" },
+    {
+      type: "p",
+      text: "Financial customers share sensitive information, so control matters. Choose support tools that keep conversations and knowledge private to your workspace and let you decide what the AI can access and share.",
+    },
+    { type: "h2", text: "How Providiustech helps fintech teams" },
+    {
+      type: "p",
+      text: "Providiustech AI agents explain account features, payment processes, KYC requirements, fees and limits using your approved knowledge base, and recognise when a customer reports fraud, suspicious activity or a sensitive complaint that requires a trained support specialist. Every conversation, across WhatsApp, web chat, Instagram, Telegram, Facebook and email, sits in one omnichannel inbox.",
+    },
+  ],
+
+  "reduce-where-is-my-order-messages": [
+    {
+      type: "p",
+      text: "Ask any delivery or logistics support team what they hear most and the answer is the same: “Where is my order?”. Customers want to know where their package is, when it will arrive, how to arrange a delivery and what happens when one fails. When dispatch, operations and support all deal with the same questions, the team gets overwhelmed fast.",
+    },
+    { type: "h2", text: "Why these messages pile up" },
+    {
+      type: "ul",
+      items: [
+        "Customers don’t know how to track a shipment, or what a tracking update means",
+        "Delivery windows are vague, so customers check in “just to be sure”",
+        "A delay with no explanation triggers several messages from the same person",
+        "The same questions arrive on WhatsApp, phone, email and social media at once",
+      ],
+    },
+    { type: "h2", text: "Prevent the question before it’s asked" },
+    {
+      type: "ol",
+      items: [
+        "Send the tracking link and a clear delivery window as soon as an order ships.",
+        "Explain what each tracking status means in plain words.",
+        "Tell customers about delays before they ask, with a new estimate.",
+        "Explain what happens after a failed delivery attempt, and how to rebook.",
+        "Publish your coverage areas, timelines and fees where customers can find them.",
+      ],
+    },
+    { type: "h2", text: "Answer the rest instantly" },
+    {
+      type: "p",
+      text: "Even with good communication, customers will still ask. Most of these questions have a standard answer: how to track, what a status means, how pickup works, what to do after a missed delivery. An AI agent can answer them immediately on every channel, from your own process documents. Live shipment status can be provided when the relevant tracking data is connected and available; otherwise the AI explains how to check it.",
+    },
+    { type: "h2", text: "Keep your team for deliveries that go wrong" },
+    {
+      type: "p",
+      text: "Delayed, missed or unsuccessful deliveries and missing packages need someone to investigate. These are the conversations where a fast, human response protects your reputation. When routine tracking questions are handled automatically, your team has the time to resolve these properly, with the full conversation history in front of them.",
+    },
+    { type: "h2", text: "Don’t forget merchants and partners" },
+    {
+      type: "p",
+      text: "Logistics companies support more than end customers. Merchants ask about pickups, requirements and service coverage; delivery partners ask about processes. These recurring questions can be answered the same way, from the same knowledge.",
+    },
+    { type: "h2", text: "How Providiustech helps logistics teams" },
+    {
+      type: "p",
+      text: "Providiustech AI agents explain delivery options, coverage, timelines and pricing, answer pickup and scheduling questions, guide customers through delays and failed deliveries, and help them track shipments. They answer customers, merchants and delivery partners on WhatsApp, web chat, Instagram, Telegram, Facebook and email, and hand conversations to your team when an investigation is needed.",
+    },
+  ],
+
+  "instagram-dm-customer-service-guide": [
+    {
+      type: "p",
+      text: "For many online brands, Instagram is the shop window. Customers discover a product in a post or a story, and their first step is a DM: “How much?”, “Do you have it in black?”, “Do you deliver to my area?”. Those messages are buying signals. How quickly and how well you answer them decides whether the interest turns into a sale.",
+    },
+    { type: "h2", text: "Why Instagram DMs are different" },
+    {
+      type: "ul",
+      items: [
+        "Messages arrive at the moment of interest, often in the evening or at weekends",
+        "Questions are short and direct, and customers expect a short, direct reply",
+        "Many people message several brands at once and buy from the first good answer",
+        "DMs mix with comments, collaborations and spam, so customer questions get lost",
+      ],
+    },
+    { type: "h2", text: "The questions to have answers ready for" },
+    {
+      type: "ol",
+      items: [
+        "Price, and what is included",
+        "Sizes, colours and availability",
+        "How to order and how to pay",
+        "Delivery areas, fees and timelines",
+        "Returns and exchanges",
+        "Where to find you, if you also sell in person",
+      ],
+    },
+    { type: "h2", text: "Tips for better DM customer service" },
+    {
+      type: "ul",
+      items: [
+        "Answer the question first, then add detail. Lead with the price if they asked for the price.",
+        "Keep replies short enough to read on a phone screen.",
+        "Guide the next step: send the order link or tell them exactly how to order.",
+        "Be consistent. Every customer should get the same price and policy, whoever replies.",
+        "Move complaints to a person quickly, with the conversation history.",
+      ],
+    },
+    { type: "h2", text: "Don’t run Instagram as a separate support desk" },
+    {
+      type: "p",
+      text: "Customers who DM you on Instagram often follow up on WhatsApp or by email. If each channel is handled separately, the second message arrives with no context and the customer has to explain again. Bringing Instagram into the same inbox as your other channels keeps the whole conversation in one place.",
+    },
+    { type: "h2", text: "When AI makes sense for Instagram" },
+    {
+      type: "p",
+      text: "If you notice the same questions in your DMs every day, replies that wait overnight, or sales lost to slow answers, an AI agent can take the routine questions. It answers from your product and policy information the moment a message arrives, and passes anything that needs a person to your team.",
+    },
+    {
+      type: "p",
+      text: "Providiustech connects Instagram alongside WhatsApp, web chat, Telegram, Facebook and email. Your AI agents answer from the business knowledge you provide, everything lands in one omnichannel inbox, and conversations that need a person go to the right member of your team with the full context.",
+    },
+  ],
+
+  "handling-customer-voice-notes": [
+    {
+      type: "p",
+      text: "Voice notes have become a normal way to communicate. For many customers, especially on WhatsApp, speaking is faster and easier than typing, particularly when the problem takes a while to explain. For businesses, that is good news: a voice note often carries more detail and more feeling than a short text. It also creates real problems for busy support teams.",
+    },
+    { type: "h2", text: "Why customers send voice notes" },
+    {
+      type: "ul",
+      items: [
+        "It is quicker than typing a long message on a phone",
+        "It is easier to explain a complicated problem out loud",
+        "Some customers are more comfortable speaking than writing",
+        "It feels more personal, like talking to a person",
+      ],
+    },
+    { type: "h2", text: "Why voice notes are hard for support teams" },
+    {
+      type: "ul",
+      items: [
+        "Someone has to stop and listen, often more than once, in a quiet place",
+        "You can’t skim or search a voice note the way you can a text",
+        "Details like order numbers or addresses are easy to mishear",
+        "Voice notes often sit unanswered longer than text, because they take more effort",
+      ],
+    },
+    { type: "h2", text: "How to handle voice notes well" },
+    {
+      type: "ol",
+      items: [
+        "Treat them like any other message. Customers who send a voice note expect the same response time.",
+        "Reply in writing when the answer includes details like prices, links or steps, so the customer can refer back to it.",
+        "Confirm key details back to the customer, such as an order number, address or date.",
+        "Keep the voice note in the conversation history, so anyone picking it up later has the context.",
+        "Don’t ask customers to type it out instead. That tells them their preferred way of talking isn’t welcome.",
+      ],
+    },
+    { type: "h2", text: "Where AI helps" },
+    {
+      type: "p",
+      text: "Support tools that handle voice notes alongside text, in the same conversation and the same inbox, remove the biggest problem with them: voice notes getting set aside until someone finds time to listen. Customers can keep talking to you the way they prefer, and your team never loses the context.",
+    },
+    {
+      type: "p",
+      text: "With Providiustech, voice notes are supported across all channels. Your AI agents answer from your business knowledge on WhatsApp, web chat, Instagram, Telegram, Facebook and email, and when a conversation needs a person, it is passed to your team with the full context, voice notes included.",
+    },
+  ],
 };
 
 /** Reading time at about 200 words a minute, rounded up. */

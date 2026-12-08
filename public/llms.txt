@@ -32,6 +32,20 @@
 - [Blog](https://www.providiustech.com/blog): articles on AI, agentic systems and customer support
 - [Get started](https://www.providiustech.com/get-started): create a business account
 - [Contact sales](https://www.providiustech.com/contact-sales): talk to sales or book a demo
+- [Support cost calculator](https://www.providiustech.com/tools/support-cost-calculator): free tool to estimate time and money spent answering customer messages
+
+## Channels
+
+- [WhatsApp customer support](https://www.providiustech.com/channels/whatsapp-customer-support)
+- [Instagram DM customer support](https://www.providiustech.com/channels/instagram-dm-automation)
+- [Website live chat](https://www.providiustech.com/channels/website-live-chat)
+
+## Industries
+
+- [E-commerce and retail](https://www.providiustech.com/industries/ecommerce)
+- [Fintech and financial services](https://www.providiustech.com/industries/financial-services)
+- [Delivery and logistics](https://www.providiustech.com/industries/logistics)
+- [Service and appointment-based businesses](https://www.providiustech.com/industries/service-businesses)
 
 ## Articles
 
@@ -40,6 +54,12 @@
 - [WhatsApp Customer Support for Small Businesses: A Practical Guide](https://www.providiustech.com/blog/whatsapp-customer-support-for-small-businesses)
 - [When Should AI Hand a Conversation to a Human? A Guide to Escalation](https://www.providiustech.com/blog/when-ai-should-hand-over-to-a-human)
 - [One Inbox for WhatsApp, Instagram, Email and Web Chat: Why It Matters](https://www.providiustech.com/blog/one-inbox-for-every-customer-channel)
+- [AI Agent vs Chatbot: What’s the Difference for Customer Support?](https://www.providiustech.com/blog/ai-agent-vs-chatbot)
+- [How to Build a Knowledge Base Your AI Support Agent Can Use](https://www.providiustech.com/blog/build-a-knowledge-base-for-ai-support)
+- [Customer Support for Fintech: Answering KYC, Payment and Fraud Questions](https://www.providiustech.com/blog/customer-support-for-fintech)
+- [How Delivery and Logistics Companies Can Cut “Where Is My Order?” Messages](https://www.providiustech.com/blog/reduce-where-is-my-order-messages)
+- [Instagram DM Customer Service: A Guide for Online Brands](https://www.providiustech.com/blog/instagram-dm-customer-service-guide)
+- [Customers Love Voice Notes. Here’s How to Handle Them in Support](https://www.providiustech.com/blog/handling-customer-voice-notes)
 
 ## Contact
 
