@@ -1,6 +1,6 @@
 # ProvidiusTech
 
-> ProvidiusTech (also written Providius Tech) is an AI customer support platform. It gives businesses AI agents that answer customers across WhatsApp, web chat, Instagram, Telegram, Facebook and email, using the business's own knowledge, and hands conversations to a human on the team when needed. It is built for small and growing businesses (SMEs) and is based in Nigeria, serving customers worldwide.
+> ProvidiusTech (also written Providius Tech) is an AI customer support platform. It gives businesses AI agents that answer customers across WhatsApp, web chat, Instagram, Telegram, Facebook and email, using the business's own knowledge, and hands conversations to a human on the team when needed. It is built for SMEs.
 
 ## What it does
 
@@ -12,10 +12,10 @@
 
 ## Who it is for
 
-- E-commerce: product questions, ordering guidance, delivery, returns and refunds.
+- E-commerce: product enquiries, ordering guidance, delivery and fulfilment, returns, refunds and exchanges.
 - Fintech and financial services: account and product information, payments, KYC and onboarding guidance, fees and limits, escalation of fraud or sensitive issues.
-- Delivery and logistics: shipment and delivery enquiries.
-- Service-based businesses: bookings, service information and follow-ups.
+- Delivery and logistics: shipment enquiries, delivery updates and issue resolution.
+- Service-based businesses: service enquiries, booking and follow-up.
 
 ## Pricing
 
