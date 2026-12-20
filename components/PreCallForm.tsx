@@ -21,8 +21,10 @@ import {
 // (components/figma/GetStartedForm.tsx) so the two look the same.
 const label = "font-inter text-[16px] leading-[1.3] text-[#1e1e1e]";
 const hint = "mt-1 block font-inter text-[13px] leading-[1.4] text-[#6b7280]";
+// 16px text on phones: iPhone Safari zooms the page in when you tap a field
+// with smaller text, which makes the page scroll sideways.
 const field =
-  "mt-3 h-12 w-full rounded-[4px] border border-[#e5e7eb] bg-white px-4 font-inter text-[15px] text-[#1e1e1e] outline-none transition placeholder:text-[#9ca3af] focus:border-[#146ef5] focus:shadow-[0_0_0_3px_rgba(20,110,245,0.15)]";
+  "mt-3 block h-12 w-full min-w-0 max-w-full rounded-[4px] border border-[#e5e7eb] bg-white px-4 font-inter text-[16px] text-[#1e1e1e] outline-none sm:text-[15px] transition placeholder:text-[#9ca3af] focus:border-[#146ef5] focus:shadow-[0_0_0_3px_rgba(20,110,245,0.15)]";
 const box =
   "size-5 shrink-0 cursor-pointer appearance-none rounded-[4px] border border-[#d1d5db] bg-white bg-center bg-no-repeat transition checked:border-[#146ef5] checked:bg-[#146ef5] checked:bg-[url('/icons/check.svg')] checked:bg-[length:11px]";
 
@@ -87,7 +89,7 @@ function ReadyQuestion({ id, text }: { id: string; text: string }) {
   return (
     <div role="radiogroup" aria-label={text} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
       <span className="font-inter text-[15px] leading-[1.4] text-[#1e1e1e]">{text}</span>
-      <span className="flex shrink-0 gap-2">
+      <span className="flex shrink-0 flex-wrap gap-2">
         {READY_ANSWERS.map((a) => (
           <label key={a} className="cursor-pointer">
             <input type="radio" name={`ready_${id}`} value={a} className="peer sr-only" />
@@ -181,7 +183,7 @@ export default function PreCallForm() {
   }
 
   return (
-    <form onSubmit={submit} className="w-full max-w-[760px] rounded-[12px] bg-white p-5 shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-8">
+    <form onSubmit={submit} className="w-full min-w-0 max-w-[760px] overflow-hidden rounded-[12px] bg-white p-5 shadow-[0_30px_80px_rgba(0,0,0,0.35)] sm:p-8">
       <div className="flex flex-col gap-8">
         {/* Hidden from people; bots that fill every field get caught. */}
         <div aria-hidden className="absolute -left-[9999px] h-0 w-0 overflow-hidden">
@@ -192,7 +194,7 @@ export default function PreCallForm() {
         </div>
 
         <Section n={1} title="About you" intro="Use the same business name and email you signed up with, so we can match your account.">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
             <label className="block">
               <span className={label}>Business name*</span>
               <input name="business" required maxLength={LIMITS.short} autoComplete="organization" className={field} />
@@ -222,9 +224,14 @@ export default function PreCallForm() {
             <span className={label}>What do you sell?</span>
             <input name="sells" maxLength={LIMITS.medium} placeholder="For example: women's clothing, home delivery in Lagos" className={field} />
           </label>
-          <label className="block sm:max-w-[50%]">
+          <label className="block min-w-0 sm:max-w-[50%]">
             <span className={label}>Date of your onboarding call, if you have one</span>
-            <input name="callDate" type="date" className={field} />
+            {/* iPhone Safari gives date fields a fixed native width; appearance-none lets it take the field's width. */}
+            <input
+              name="callDate"
+              type="date"
+              className={`${field} appearance-none text-left [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:leading-[46px]`}
+            />
           </label>
         </Section>
 
@@ -272,7 +279,7 @@ export default function PreCallForm() {
         </Section>
 
         <Section n={4} title="How you reply today">
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
             <label className="block">
               <span className={label}>Who replies to customers now?</span>
               <Select name="whoReplies" placeholder="Select one" options={WHO_REPLIES} />
