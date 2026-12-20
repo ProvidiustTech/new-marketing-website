@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { type EmailContent, renderEmail, renderText } from "@/lib/emailLayout";
+import { newSubmission, saveSubmission } from "@/lib/store";
 
 // Shared SMTP sender for the website forms (Resend's SMTP relay). Required env
 // vars, set in Vercel and in .env.local for local development:
@@ -15,6 +16,10 @@ import { type EmailContent, renderEmail, renderText } from "@/lib/emailLayout";
 //   2. a confirmation to that person, so they know it arrived.
 // The request fails only if the team notification fails: a lead must never be
 // lost silently. A failed confirmation is logged and otherwise ignored.
+//
+// Every submission is also saved as a backup copy (lib/store.ts) before the
+// emails go, with the email's status updated after. If the backup can't be
+// saved, the emails still go and the failure is logged.
 
 export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -52,12 +57,39 @@ export async function sendSiteMail({ to, replyTo, subject, content }: Mail) {
   });
 }
 
+/** "Get started form" -> "get-started": the form's key in the backup store. */
+const formKey = (formName: string) =>
+  formName
+    .toLowerCase()
+    .replace(/\bform\b/g, "")
+    .trim()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+
 /**
- * Sends the team notification, then the confirmation to the person who filled
- * the form. Throws only if the team notification fails.
+ * Saves a backup copy, sends the team notification, then the confirmation to
+ * the person who filled the form. Throws only if the team notification fails
+ * (the backup copy is kept either way, marked "failed").
  */
-export async function sendFormEmails(team: Mail, confirmation: Mail, formName: string) {
-  await sendSiteMail(team);
+export async function sendFormEmails(team: Mail, confirmation: Mail, formName: string, answers?: Record<string, unknown>) {
+  const backup = newSubmission(
+    formKey(formName),
+    { to: team.to, replyTo: team.replyTo, subject: team.subject, text: renderText(team.content) },
+    answers,
+  );
+  const saved = await saveSubmission(backup, true);
+
+  try {
+    await sendSiteMail(team);
+    backup.email.status = "sent";
+  } catch (err) {
+    backup.email.status = "failed";
+    backup.email.error = err instanceof MailNotConfiguredError ? "SMTP not configured" : "Send failed";
+    throw err;
+  } finally {
+    if (saved) await saveSubmission(backup, false);
+  }
+
   try {
     await sendSiteMail(confirmation);
   } catch (err) {

@@ -31,5 +31,11 @@ export const PAGES: {
   ...POSTS.map((p) => ({ path: `/blog/${p.slug}`, priority: 0.7, changeFrequency: "monthly" as const, lastModified: p.date })),
 ];
 
+/**
+ * Pages shared by link only: served, but kept out of the sitemap and search
+ * (each sets robots noindex).
+ */
+export const UNLISTED = ["/before-your-call"];
+
 /** Generated routes without a file extension that are not pages. */
 export const OTHER_ROUTES = ["/opengraph-image"];

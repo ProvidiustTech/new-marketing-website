@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { OTHER_ROUTES, PAGES } from "@/lib/routes";
+import { OTHER_ROUTES, PAGES, UNLISTED } from "@/lib/routes";
 
-const KNOWN = new Set([...PAGES.map((p) => p.path), ...OTHER_ROUTES]);
+const KNOWN = new Set([...PAGES.map((p) => p.path), ...UNLISTED, ...OTHER_ROUTES]);
 
 /**
  * Any page URL that is not in this site answers "410 Gone" with noindex.
