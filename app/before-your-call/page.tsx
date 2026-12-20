@@ -20,7 +20,7 @@ export default function BeforeYourCallPage() {
     <main className="relative min-h-svh overflow-x-clip bg-[#0b0b0d] text-white">
       <img src="/img/faq-bg.webp" alt="" className="pointer-events-none absolute inset-0 size-full object-cover" />
 
-      <PageNav variant="dark" getStarted={false} />
+      <PageNav variant="dark" />
 
       <section className="relative mx-auto flex max-w-[1440px] flex-col items-center gap-10 px-5 pb-20 pt-32 md:px-12 lg:pt-[145px]">
         <div className="w-full max-w-[760px] text-center">
