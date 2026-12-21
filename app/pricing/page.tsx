@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { GRACE_CONVERSATIONS, PACK_CONVERSATIONS, PACK_PRICE_NGN, TRIAL_DAYS } from "@/lib/currency";
+import { ANNUAL_PACKAGE_NGN, GRACE_CONVERSATIONS, PACK_CONVERSATIONS, PACK_PRICE_NGN, TRIAL_DAYS } from "@/lib/currency";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import Faq, { type FaqItem } from "@/components/Faq";
 import LocalPrice from "@/components/LocalPrice";
@@ -13,7 +13,7 @@ import { Reveal, Words } from "@/components/motion";
 export const metadata: Metadata = pageMetadata({
   title: "Pricing: Pay As You Go AI Customer Support",
   description:
-    `Start with a free ${TRIAL_DAYS}-day trial, then pay ₦15,000 for every ${PACK_CONVERSATIONS} customer conversations. No monthly subscription.`,
+    `Start with a free ${TRIAL_DAYS}-day trial, then pay ₦15,000 for every ${PACK_CONVERSATIONS} customer conversations, or choose the ₦200,000 annual package.`,
   path: "/pricing",
 });
 
@@ -23,7 +23,7 @@ const faqs: FaqItem[] = [
     ago: "2m ago",
     q: "Is the price per agent or per business?",
     a: [
-      `Neither. You pay for conversations: ₦15,000 for ${PACK_CONVERSATIONS}. There is no monthly fee, and you can add as many team members as you like.`,
+      `Neither. With pay as you go, you pay for conversations: ₦15,000 for ${PACK_CONVERSATIONS}, with no monthly fee and as many team members as you like. The Fixed Package is one yearly price for your business.`,
     ],
   },
   {
@@ -37,7 +37,7 @@ const faqs: FaqItem[] = [
     ago: "3hrs ago",
     q: "What happens when the free trial ends?",
     a: [
-      `You buy conversations to carry on. If you have not paid yet, you get ${GRACE_CONVERSATIONS} more conversations before your AI agents stop. Your agents, knowledge and conversation history stay in place.`,
+      `You buy conversations to carry on, or talk to our team about the annual package. If you have not paid yet, you get ${GRACE_CONVERSATIONS} more conversations before your AI agents stop. Your agents, knowledge and conversation history stay in place.`,
     ],
   },
   {
@@ -139,7 +139,7 @@ export default function PricingPage() {
         {/* Sky panel, same artwork and offset as the Services hero. */}
         <div className="relative mt-[23px] overflow-hidden rounded-tl-[clamp(48px,8.3vw,120px)] md:ml-[4.24%]">
           <CropImg src="/figma/services/conversations-bg.jpg" className="absolute inset-0" />
-          <div className="relative mx-auto grid max-w-[900px] gap-6 px-5 pb-[140px] pt-[50px] md:grid-cols-2 md:gap-[26px]">
+          <div className="relative mx-auto grid max-w-[1252px] gap-6 px-5 pb-[140px] pt-[50px] lg:grid-cols-3 lg:gap-[26px] lg:px-[63px]">
             {/* Free trial */}
             <Reveal className="flex flex-col gap-6">
               <Badge>Start here</Badge>
@@ -196,6 +196,41 @@ export default function PricingPage() {
                     ngn={PACK_PRICE_NGN}
                     render={(_price, currency) =>
                       currency === "NGN" ? "Paid by bank transfer." : "Charged as ₦15,000 by bank transfer. Shown here at a fixed rate."
+                    }
+                  />
+                </p>
+              </div>
+            </Reveal>
+
+            {/* Fixed package */}
+            <Reveal delay={0.2} className="flex flex-col gap-6">
+              <Badge>For predictable costs</Badge>
+              <div className={`${glass} flex flex-1 flex-col p-8 pt-11`}>
+                <h2 className="font-inter text-[28px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">Fixed Package</h2>
+                <p className="mt-3 font-inter text-[34px] font-semibold leading-none text-[#1a1a1a]">
+                  <LocalPrice ngn={ANNUAL_PACKAGE_NGN} /> <span className="text-[16px] font-normal">/ yr</span>
+                </p>
+                <p className="mt-2 font-inter text-[16px] text-[#1e293b]">
+                  Approximately <LocalPrice ngn={ANNUAL_PACKAGE_NGN / 12} />/month
+                </p>
+                <p className="mt-5 font-inter text-[16px] leading-[1.35]">A fixed annual subscription for businesses that want predictable platform costs.</p>
+                <div className="my-6 h-px bg-white/70" />
+                <Bullets
+                  light
+                  items={["AI-powered customer support", "Limited supported channel connections", "Human escalation", "Support monitoring and visibility"]}
+                />
+                <div className="mt-auto pt-9">
+                  <a href="/contact-sales" className={cta}>
+                    Talk to our team
+                  </a>
+                </div>
+                <p className="mt-4 text-center font-inter text-[12px] leading-[1.4] text-[#1e293b]">
+                  <LocalPrice
+                    ngn={ANNUAL_PACKAGE_NGN}
+                    render={(price, currency) =>
+                      currency === "NGN"
+                        ? `${price} billed annually.`
+                        : `${price} billed annually (converted from ₦200,000 at a fixed rate).`
                     }
                   />
                 </p>
