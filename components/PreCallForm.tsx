@@ -1,21 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import {
-  CHANNELS,
-  DAILY_MESSAGES,
-  DOCUMENTS,
-  GOALS,
-  HELP_NEEDED,
-  LIMITS,
-  READINESS,
-  READY_ANSWERS,
-  REPLY_SPEED,
-  TEAM_SIZES,
-  WEBSITE_PLATFORMS,
-  WHO_REPLIES,
-  type Channel,
-} from "@/lib/precall-questions";
+import { CHANNELS, DOCUMENTS, HELP_NEEDED, LIMITS, type Channel } from "@/lib/precall-questions";
 
 // Styling copied from the marketing site's Get started form
 // (components/figma/GetStartedForm.tsx) so the two look the same.
@@ -45,32 +31,6 @@ function Section({ n, title, intro, children }: { n: number; title: string; intr
   );
 }
 
-function Select({ name, placeholder, options }: { name: string; placeholder: string; options: string[] }) {
-  const [value, setValue] = useState("");
-  return (
-    <span className="relative block">
-      <select
-        name={name}
-        value={value}
-        onChange={(e) => setValue(e.target.value)}
-        className={`${field} cursor-pointer appearance-none pr-10 ${value ? "" : "text-[#9ca3af]"}`}
-      >
-        <option value="" disabled>
-          {placeholder}
-        </option>
-        {options.map((o) => (
-          <option key={o} value={o} className="text-[#1e1e1e]">
-            {o}
-          </option>
-        ))}
-      </select>
-      <svg width="12" height="8" viewBox="0 0 12 8" fill="none" aria-hidden className="pointer-events-none absolute right-4 top-[calc(50%+6px)] -translate-y-1/2 text-[#6b7280]">
-        <path d="M1 1.5l5 5 5-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-      </svg>
-    </span>
-  );
-}
-
 function Checks({ name, options }: { name: string; options: string[] }) {
   return (
     <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -80,25 +40,6 @@ function Checks({ name, options }: { name: string; options: string[] }) {
           <span className="font-inter text-[15px] leading-[1.4] text-[#1e1e1e]">{o}</span>
         </label>
       ))}
-    </div>
-  );
-}
-
-/** Yes / No / Not sure as a row of pills. */
-function ReadyQuestion({ id, text }: { id: string; text: string }) {
-  return (
-    <div role="radiogroup" aria-label={text} className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-      <span className="font-inter text-[15px] leading-[1.4] text-[#1e1e1e]">{text}</span>
-      <span className="flex shrink-0 flex-wrap gap-2">
-        {READY_ANSWERS.map((a) => (
-          <label key={a} className="cursor-pointer">
-            <input type="radio" name={`ready_${id}`} value={a} className="peer sr-only" />
-            <span className="block rounded-full border border-[#d1d5db] px-3.5 py-1.5 font-inter text-[14px] text-[#374151] transition peer-checked:border-[#146ef5] peer-checked:bg-[#146ef5] peer-checked:text-white peer-focus-visible:shadow-[0_0_0_3px_rgba(20,110,245,0.3)]">
-              {a}
-            </span>
-          </label>
-        ))}
-      </span>
     </div>
   );
 }
@@ -125,9 +66,6 @@ export default function PreCallForm() {
       return;
     }
 
-    const readiness: Record<string, string> = {};
-    for (const ch of channels) for (const q of READINESS[ch]) readiness[q.id] = get(`ready_${q.id}`);
-
     setStatus({ type: "sending" });
     try {
       const res = await fetch("/api/pre-call", {
@@ -138,21 +76,10 @@ export default function PreCallForm() {
           contactName: get("contactName"),
           email: get("email"),
           phone: get("phone"),
-          callDate: get("callDate"),
-          sells: get("sells"),
-          location: get("location"),
-          teamSize: get("teamSize"),
           channels,
-          dailyMessages: get("dailyMessages"),
-          readiness,
-          websitePlatform: get("websitePlatform"),
-          whoReplies: get("whoReplies"),
-          replySpeed: get("replySpeed"),
           commonQuestions: get("commonQuestions"),
-          goals: all("goals"),
           documents: all("documents"),
           help: all("help"),
-          notes: get("notes"),
           company_fax: get("company_fax"),
           startedAt: startedAt.current,
         }),
@@ -176,7 +103,7 @@ export default function PreCallForm() {
         </div>
         <h2 className="mt-6 font-jakarta text-[26px] font-semibold text-[#0b0b0d]">Thanks, we&apos;ve got your answers</h2>
         <p className="mx-auto mt-4 max-w-[520px] font-inter text-[16px] leading-[1.6] text-[#4b5563]">
-          We&apos;ve emailed you a copy with anything to sort out before your onboarding call. See you then.
+          We&apos;ve emailed you a short confirmation. See you on your onboarding call.
         </p>
       </div>
     );
@@ -193,7 +120,7 @@ export default function PreCallForm() {
           </label>
         </div>
 
-        <Section n={1} title="About you" intro="Use the same business name and email you signed up with, so we can match your account.">
+        <Section n={1} title="About you" intro="Use the business name and email you signed up with, so we can match your account.">
           <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
             <label className="block">
               <span className={label}>Business name*</span>
@@ -211,28 +138,7 @@ export default function PreCallForm() {
               <span className={label}>Phone or WhatsApp number*</span>
               <input name="phone" type="tel" required maxLength={LIMITS.phone} autoComplete="tel" placeholder="+234 ..." className={field} />
             </label>
-            <label className="block">
-              <span className={label}>Where are you based?</span>
-              <input name="location" maxLength={LIMITS.short} placeholder="City, state" className={field} />
-            </label>
-            <label className="block">
-              <span className={label}>How many people work in the business?</span>
-              <Select name="teamSize" placeholder="Select team size" options={TEAM_SIZES} />
-            </label>
           </div>
-          <label className="block">
-            <span className={label}>What do you sell?</span>
-            <input name="sells" maxLength={LIMITS.medium} placeholder="For example: women's clothing, home delivery in Lagos" className={field} />
-          </label>
-          <label className="block min-w-0 sm:max-w-[50%]">
-            <span className={label}>Date of your onboarding call, if you have one</span>
-            {/* iPhone Safari gives date fields a fixed native width; appearance-none lets it take the field's width. */}
-            <input
-              name="callDate"
-              type="date"
-              className={`${field} appearance-none text-left [&::-webkit-date-and-time-value]:text-left [&::-webkit-date-and-time-value]:leading-[46px]`}
-            />
-          </label>
         </Section>
 
         <Section n={2} title="Your channels" intro="Pick the channels you want Providiustech to answer on.">
@@ -247,78 +153,28 @@ export default function PreCallForm() {
               </label>
             ))}
           </div>
-          <label className="block">
-            <span className={label}>Roughly how many customer messages do you get a day, across all channels?</span>
-            <Select name="dailyMessages" placeholder="Select messages a day" options={DAILY_MESSAGES} />
-          </label>
         </Section>
 
-        <Section
-          n={3}
-          title="Ready to connect"
-          intro={
-            channels.length
-              ? "A quick check for each channel you picked. A No or Not sure is fine: we'll tell you how to sort it before the call."
-              : "Pick your channels above and the checks for each one show up here."
-          }
-        >
-          {channels.map((ch) => (
-            <div key={ch} className="flex flex-col gap-4 rounded-[8px] bg-[#f8fafc] p-4 sm:p-5">
-              <span className="font-inter text-[15px] font-semibold text-[#0b0b0d]">{CHANNELS.find((c) => c.id === ch)!.label}</span>
-              {READINESS[ch].map((q) => (
-                <ReadyQuestion key={q.id} id={q.id} text={q.label} />
-              ))}
-              {ch === "webchat" && (
-                <label className="block">
-                  <span className={label}>What is your website built on?</span>
-                  <Select name="websitePlatform" placeholder="Select a platform" options={WEBSITE_PLATFORMS} />
-                </label>
-              )}
-            </div>
-          ))}
-        </Section>
-
-        <Section n={4} title="How you reply today">
-          <div className="grid gap-5 sm:grid-cols-2 [&>*]:min-w-0">
-            <label className="block">
-              <span className={label}>Who replies to customers now?</span>
-              <Select name="whoReplies" placeholder="Select one" options={WHO_REPLIES} />
-            </label>
-            <label className="block">
-              <span className={label}>How fast do customers usually get a reply?</span>
-              <Select name="replySpeed" placeholder="Select one" options={REPLY_SPEED} />
-            </label>
-          </div>
+        <Section n={3} title="Getting your assistant ready">
           <label className="block">
-            <span className={label}>What do customers ask most?</span>
-            <span className={hint}>A few examples help us set up your assistant faster.</span>
+            <span className={label}>What do customers ask you most?</span>
+            <span className={hint}>Optional. A few examples help us set up answers faster.</span>
             <textarea
               name="commonQuestions"
-              rows={4}
+              rows={3}
               maxLength={LIMITS.long}
               placeholder={"How much is delivery to Ikeja?\nDo you have this in size 40?"}
-              className={`${field} h-[120px] resize-none py-3`}
+              className={`${field} h-[100px] resize-none py-3`}
             />
           </label>
-        </Section>
-
-        <Section n={5} title="Goals and help">
           <div>
-            <span className={label}>What should your assistant do?</span>
-            <Checks name="goals" options={GOALS} />
-          </div>
-          <div>
-            <span className={label}>What can you share for us to train it on?</span>
+            <span className={label}>What can you share on the call?</span>
             <Checks name="documents" options={DOCUMENTS} />
           </div>
           <div>
-            <span className={label}>Do you need help with any of these before the call?</span>
+            <span className={label}>Need help with any of these before the call?</span>
             <Checks name="help" options={HELP_NEEDED} />
           </div>
-          <label className="block">
-            <span className={label}>Anything else we should know?</span>
-            <textarea name="notes" rows={3} maxLength={LIMITS.long} className={`${field} h-[100px] resize-none py-3`} />
-          </label>
         </Section>
 
         <p className="rounded-[8px] bg-[#fff7ed] px-4 py-3 font-inter text-[14px] leading-[1.5] text-[#9a3412]">

@@ -29,7 +29,7 @@ export default function BeforeYourCallPage() {
           </h1>
           <Reveal delay={0.3} className="mt-6 font-jakarta text-[clamp(16px,1.5vw,20px)] leading-[1.5] text-white/85">
             <p>
-              A few quick questions, about five minutes. Your answers let us spend the call setting up your assistant, not
+              A few quick questions, about two minutes. Your answers let us spend the call setting up your assistant, not
               asking questions.
             </p>
           </Reveal>
