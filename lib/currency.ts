@@ -7,8 +7,12 @@
  */
 export const RATES_AS_OF = "7 December 2026";
 
-/** The fixed annual package on /pricing, in naira. */
-export const ANNUAL_PACKAGE_NGN = 200_000;
+/** Pay as you go, the only price: this many naira for this many conversations. */
+export const PACK_PRICE_NGN = 15_000;
+export const PACK_CONVERSATIONS = 500;
+/** Conversations a business can still have after its trial or its paid ones finish. */
+export const GRACE_CONVERSATIONS = 20;
+export const TRIAL_DAYS = 15;
 
 export const NGN_PER: Record<string, number> = {
   USD: 1387.14,

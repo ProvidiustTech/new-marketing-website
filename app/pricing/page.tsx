@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import JsonLd from "@/components/JsonLd";
-import { ANNUAL_PACKAGE_NGN } from "@/lib/currency";
+import { GRACE_CONVERSATIONS, PACK_CONVERSATIONS, PACK_PRICE_NGN, TRIAL_DAYS } from "@/lib/currency";
 import { breadcrumbJsonLd, faqJsonLd, pageMetadata } from "@/lib/seo";
 import Faq, { type FaqItem } from "@/components/Faq";
 import LocalPrice from "@/components/LocalPrice";
@@ -11,38 +11,54 @@ import SiteFooter from "@/components/figma/SiteFooter";
 import { Reveal, Words } from "@/components/motion";
 
 export const metadata: Metadata = pageMetadata({
-  title: "Pricing: AI Customer Support Plans & Free Early Access",
+  title: "Pricing: Pay As You Go AI Customer Support",
   description:
-    "Simple pricing for AI customer support: an early access package, usage-based billing, or a fixed annual subscription.",
+    `Start with a free ${TRIAL_DAYS}-day trial, then pay ₦15,000 for every ${PACK_CONVERSATIONS} customer conversations. No monthly subscription.`,
   path: "/pricing",
 });
 
-/** Fixed Package price in naira; shown in the visitor's currency by LocalPrice. */
-const FIXED_NGN = ANNUAL_PACKAGE_NGN;
-
-// The first answer is from Figma; the other answers are drafted and need sign-off.
 const faqs: FaqItem[] = [
   {
     from: "Emma Wilson",
     ago: "2m ago",
     q: "Is the price per agent or per business?",
     a: [
-      "Our pricing is structured around the Providiustech platform subscription rather than simply charging for each individual support agent. The final account structure and any usage-based limits should be confirmed in our pricing terms.",
+      `Neither. You pay for conversations: ₦15,000 for ${PACK_CONVERSATIONS}. There is no monthly fee, and you can add as many team members as you like.`,
     ],
   },
   {
     from: "James Rodriguez",
     ago: "1hrs ago",
     q: "Is the testing period paid?",
-    a: ["No. The Early Access Package is free for 14 days, so you can set up your agents and test them with real conversations first."],
+    a: [`No. The first ${TRIAL_DAYS} days are free, so you can set up your agents and test them with real conversations first.`],
   },
   {
     from: "Sophia Chen",
     ago: "3hrs ago",
-    q: "For the Early Access Program what happens when the testing period ends?",
+    q: "What happens when the free trial ends?",
     a: [
-      "When the 14 days end, you choose the plan that fits: pay as you go, or the fixed annual package. Your agents, knowledge and conversation history stay in place.",
+      `You buy conversations to carry on. If you have not paid yet, you get ${GRACE_CONVERSATIONS} more conversations before your AI agents stop. Your agents, knowledge and conversation history stay in place.`,
     ],
+  },
+  {
+    from: "Rukayat Ahmed",
+    ago: "3hrs ago",
+    q: "What counts as one conversation?",
+    a: ["All the messages with one customer until they have been quiet for 24 hours. If they write again after that, it counts as a new conversation."],
+  },
+  {
+    from: "Daniel Okoye",
+    ago: "4hrs ago",
+    q: `What happens when my ${PACK_CONVERSATIONS} conversations finish?`,
+    a: [
+      `We remind you when 50 are left. You can pay early, and the new conversations are added to what you have, or pay after they finish. You get ${GRACE_CONVERSATIONS} more conversations while you pay, and those come off your next ${PACK_CONVERSATIONS}. After that your AI agents stop until your payment is confirmed.`,
+    ],
+  },
+  {
+    from: "Aisha Bello",
+    ago: "4hrs ago",
+    q: "How do I pay?",
+    a: ["By bank transfer. The account details are on the Billing page of your dashboard. Send us your receipt on WhatsApp, and we add your conversations once we confirm the payment."],
   },
   {
     from: "Andrew Thomas",
@@ -123,86 +139,63 @@ export default function PricingPage() {
         {/* Sky panel, same artwork and offset as the Services hero. */}
         <div className="relative mt-[23px] overflow-hidden rounded-tl-[clamp(48px,8.3vw,120px)] md:ml-[4.24%]">
           <CropImg src="/figma/services/conversations-bg.jpg" className="absolute inset-0" />
-          <div className="relative mx-auto grid max-w-[1252px] gap-6 px-5 pb-[140px] pt-[50px] md:grid-cols-3 md:gap-[26px] md:px-[63px]">
-            {/* Early access */}
+          <div className="relative mx-auto grid max-w-[900px] gap-6 px-5 pb-[140px] pt-[50px] md:grid-cols-2 md:gap-[26px]">
+            {/* Free trial */}
             <Reveal className="flex flex-col gap-6">
-              <Badge>Limited Slot</Badge>
-              <div className={`${glass} flex min-h-[575px] flex-col p-8 pt-11`}>
-                <h2 className="font-inter text-[28px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">Early Access Package</h2>
-                <p className="mt-5 font-inter text-[16px] leading-[1.35]">Be among the businesses shaping the future of customer support.</p>
+              <Badge>Start here</Badge>
+              <div className={`${glass} flex flex-1 flex-col p-8 pt-11`}>
+                <h2 className="font-inter text-[28px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">Free trial</h2>
+                <p className="mt-3 font-inter text-[34px] font-semibold leading-none text-[#1a1a1a]">{TRIAL_DAYS} days</p>
+                <p className="mt-5 font-inter text-[16px] leading-[1.35]">Set up your AI agents and test them with real customers before you pay anything.</p>
                 <div className="my-6 h-px bg-white/70" />
-                <Bullets light items={["Every Feature available on Providiustech in your region"]} />
-                <a href="/get-started" className={`${cta} mt-auto mb-16`}>
-                  Free for 14 Days
-                </a>
+                <Bullets
+                  light
+                  items={[
+                    "Every feature available in your region",
+                    "Conversations are free for the whole trial",
+                    `${GRACE_CONVERSATIONS} more conversations after it ends, while you pay`,
+                  ]}
+                />
+                <div className="mt-auto pt-9">
+                  <a href="/get-started" className={cta}>
+                    Start free
+                  </a>
+                </div>
               </div>
             </Reveal>
 
             {/* Pay as you go */}
             <Reveal delay={0.1} className="flex flex-col gap-6">
-              <Badge solid>Standard</Badge>
-              <div className="-my-[15px] flex min-h-[602px] flex-col rounded-[18px] bg-white p-8 shadow-[0_20px_50px_rgba(37,99,235,0.15)]">
-                <h2 className="text-center font-inter text-[30px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">Pay as you go</h2>
-                <div className="my-4 h-px bg-[#e5e7eb]" />
-                <p className="font-inter text-[16px] leading-[1.35]">Pay for what your business uses. Get started without committing to a fixed subscription.</p>
-                <div className="my-5 h-px bg-[#e5e7eb]" />
+              <Badge solid>After the trial</Badge>
+              <div className="flex flex-1 flex-col rounded-[18px] bg-white p-8 pt-11 shadow-[0_20px_50px_rgba(37,99,235,0.15)]">
+                <h2 className="font-inter text-[28px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">Pay as you go</h2>
+                <p className="mt-3 font-inter text-[34px] font-semibold leading-none text-[#1a1a1a]">
+                  <LocalPrice ngn={PACK_PRICE_NGN} />
+                </p>
+                <p className="mt-2 font-inter text-[16px] text-[#1e293b]">for {PACK_CONVERSATIONS} conversations</p>
+                <p className="mt-5 font-inter text-[16px] leading-[1.35]">No monthly subscription. Your conversations don&apos;t expire, and you can buy more any time.</p>
+                <div className="my-6 h-px bg-[#e5e7eb]" />
                 <Bullets
                   items={[
-                    "AI-powered customer support",
-                    "Business knowledge configuration",
-                    "Unlimited supported channel connections",
-                    "Unified customer conversations",
+                    "AI agents on every supported channel",
+                    "Your business knowledge",
+                    "One inbox for all conversations",
                     "Human escalation",
-                    "Support monitoring",
-                    "AI agent configuration",
-                    "Support analytics and AI Insights",
-                    "Usage-based billing",
+                    "Unlimited team members",
+                    "Analytics and AI Insights",
+                    "Voice notes",
                   ]}
                 />
-                <a href="/contact-sales" className={`${cta} mt-7`}>
-                  Talk to our team
-                </a>
-                <a href="/contact-sales" className="mt-5 text-center font-inter text-[18px] font-medium text-[#2563eb] hover:underline">
-                  Custom quote
-                </a>
-                <p className="mt-4 text-center font-inter text-[11px] leading-[1.4] text-[#334155]">
-                  Charged according to platform usage, with usage rates defined upfront.
-                </p>
-              </div>
-            </Reveal>
-
-            {/* Fixed package */}
-            <Reveal delay={0.2} className="flex flex-col gap-6">
-              <Badge>for predictable costs</Badge>
-              <div className={`${glass} flex min-h-[575px] flex-col p-8 pt-11`}>
-                <h2 className="font-inter text-[28px] font-semibold leading-[1.1] tracking-[-0.6px] text-[#1a1a1a]">Fixed Package</h2>
-                <p className="mt-3 font-inter text-[34px] font-semibold leading-none text-[#1a1a1a]">
-                  <LocalPrice ngn={FIXED_NGN} /> <span className="text-[16px] font-normal">/ yr</span>
-                </p>
-                <p className="mt-2 font-inter text-[15px] text-[#1e293b]">
-                  Approximately <LocalPrice ngn={FIXED_NGN / 12} />/month
-                </p>
-                <p className="mt-7 font-inter text-[16px] leading-[1.35]">A fixed annual subscription for businesses that want predictable platform costs.</p>
-                <div className="my-6 h-px bg-white/70" />
-                <Bullets
-                  light
-                  items={["AI-powered customer support", "limited supported channel connections", "Human escalation", "Support monitoring and Visibility"]}
-                />
-                <div className="mt-auto pt-7">
-                  <a href="/contact-sales" className={cta}>
-                    Talk to our team
+                <div className="mt-auto pt-9">
+                  <a href="/get-started" className={cta}>
+                    Get started
                   </a>
                 </div>
-                <a href="/contact-sales" className="mt-5 text-center font-inter text-[18px] font-medium text-[#2563eb] hover:underline">
-                  Custom quote
-                </a>
-                <p className="mt-4 font-inter text-[11px] leading-[1.4] text-[#1e293b]">
+                <p className="mt-4 text-center font-inter text-[12px] leading-[1.4] text-[#334155]">
                   <LocalPrice
-                    ngn={FIXED_NGN}
-                    render={(price, currency) =>
-                      currency === "NGN"
-                        ? `${price} billed annually. Monthly equivalent shown for reference only.`
-                        : `${price} billed annually (converted from ₦200,000 at a fixed rate). Monthly equivalent shown for reference only.`
+                    ngn={PACK_PRICE_NGN}
+                    render={(_price, currency) =>
+                      currency === "NGN" ? "Paid by bank transfer." : "Charged as ₦15,000 by bank transfer. Shown here at a fixed rate."
                     }
                   />
                 </p>

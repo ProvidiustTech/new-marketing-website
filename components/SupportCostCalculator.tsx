@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { ANNUAL_PACKAGE_NGN, formatFromNgn } from "@/lib/currency";
+import { PACK_CONVERSATIONS, PACK_PRICE_NGN, TRIAL_DAYS, formatFromNgn } from "@/lib/currency";
 
 const CURRENCIES = ["NGN", "USD", "GBP", "EUR", "CAD", "AUD", "ZAR", "KES", "GHS", "INR", "AED"];
 
@@ -87,6 +87,10 @@ export default function SupportCostCalculator({ defaultCurrency }: { defaultCurr
     return { hours, cost: hours * Math.max(0, hourly) };
   }, [messages, minutes, hourly]);
 
+  // The most it could cost: every message counted as its own conversation. Real
+  // conversations hold several messages, so the true figure is lower.
+  const packs = Math.ceil(Math.max(0, messages) / PACK_CONVERSATIONS);
+
   const money = (n: number) =>
     new Intl.NumberFormat("en", {
       style: "currency",
@@ -155,7 +159,7 @@ export default function SupportCostCalculator({ defaultCurrency }: { defaultCurr
         <Field label="Hourly cost of a support person" value={hourly} onChange={setHourly} suffix={currency} hint="Salary and overheads, per hour." />
       </div>
 
-      {/* Headline numbers: the team's time and cost today, beside the annual package. */}
+      {/* Headline numbers: the team's time and cost today, beside pay as you go. */}
       <div className="grid gap-4 md:grid-cols-2">
         <div className="flex flex-col gap-2 rounded-[24px] border border-[#e2e8f0] bg-[#f8fafc] p-6 md:p-8">
           <p className="font-inter text-[14px] font-semibold uppercase tracking-[0.04em] text-[#64748b]">Your team today</p>
@@ -165,10 +169,12 @@ export default function SupportCostCalculator({ defaultCurrency }: { defaultCurr
         <div className="flex flex-col gap-2 rounded-[24px] bg-gradient-to-b from-[#e3edfd] to-[#bed6fb] p-6 md:p-8">
           <p className="font-inter text-[14px] font-semibold uppercase tracking-[0.04em] text-[#2563eb]">With Providiustech</p>
           <p className="font-inter text-[34px] font-semibold leading-none text-[#1a1a1a]">
-            {formatFromNgn(ANNUAL_PACKAGE_NGN / 12, currency)}<span className="text-[18px] font-medium text-[#334155]"> / month</span>
+            <span className="text-[18px] font-medium text-[#334155]">At most </span>
+            {formatFromNgn(packs * PACK_PRICE_NGN, currency)}<span className="text-[18px] font-medium text-[#334155]"> / month</span>
           </p>
           <p className="font-inter text-[15px] text-[#334155]">
-            Approximately, on the fixed annual package of {formatFromNgn(ANNUAL_PACKAGE_NGN, currency)} a year. Start with the free 14-day Early Access Package.
+            {formatFromNgn(PACK_PRICE_NGN, currency)} for every {PACK_CONVERSATIONS} conversations, counting each message as its own conversation. Most
+            conversations have several messages, so you would usually pay less. The first {TRIAL_DAYS} days are free.
           </p>
         </div>
       </div>
@@ -200,7 +206,7 @@ export default function SupportCostCalculator({ defaultCurrency }: { defaultCurr
       <div className="flex flex-col gap-5 md:flex-row md:items-center md:justify-between">
         <p className="max-w-[640px] font-inter text-[12.5px] leading-[1.45] text-[#64748b]">
           Your team cost is an estimate from the numbers you entered. Your team still handles the conversations that need a person.
-          Prices are converted from naira at a fixed rate; see the pricing page for both plans, including pay as you go.
+          Prices are converted from naira at a fixed rate; see the pricing page for how pay as you go works.
         </p>
         <div className="flex flex-wrap gap-3">
           <a href="/get-started" className="inline-flex h-12 items-center rounded-full bg-[#146ef5] px-8 font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5">

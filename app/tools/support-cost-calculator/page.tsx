@@ -57,8 +57,9 @@ export default function CalculatorPage() {
           <h2 className="font-jakarta text-[clamp(22px,2vw,28px)] font-bold leading-[1.2]">How the calculation works</h2>
           <p>
             Monthly hours are your monthly messages multiplied by the minutes spent on each, divided by 60. Monthly cost is those
-            hours multiplied by the hourly cost of a support person. The Providiustech figure is the fixed annual package divided
-            by 12, converted from naira at a fixed rate. Pay as you go is also available on the pricing page.
+            hours multiplied by the hourly cost of a support person. The Providiustech figure is ₦15,000 for
+            every 500 conversations, converted from naira at a fixed rate. It counts every message as its own conversation, so it is
+            the most you would pay. A conversation covers all the messages with one customer until they have been quiet for 24 hours.
           </p>
           <p>
             Many customer messages are questions your business has already answered somewhere: prices, availability, delivery,
