@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { CHANNELS, DOCUMENTS, HELP_NEEDED, LIMITS, type Channel } from "@/lib/precall-questions";
+import { CHANNELS, DOCUMENTS, HELP_NEEDED, LIMITS, readyForCall, type Channel } from "@/lib/precall-questions";
 
 // Styling copied from the marketing site's Get started form
 // (components/figma/GetStartedForm.tsx) so the two look the same.
@@ -28,6 +28,21 @@ function Section({ n, title, intro, children }: { n: number; title: string; intr
       {intro && <p className="-mt-2 font-inter text-[14px] leading-[1.5] text-[#4b5563]">{intro}</p>}
       {children}
     </fieldset>
+  );
+}
+
+/** "Have these ready" list for the picked channels; nothing when none apply. */
+function ReadyList({ items, title }: { items: string[]; title: string }) {
+  if (items.length === 0) return null;
+  return (
+    <div className="rounded-[8px] border border-[#146ef5]/25 bg-[#146ef5]/5 px-4 py-4 text-left sm:px-5">
+      <p className="font-inter text-[15px] font-semibold text-[#0b0b0d]">{title}</p>
+      <ol className="mt-2 list-decimal space-y-1.5 pl-5 font-inter text-[15px] leading-[1.45] text-[#1e1e1e]">
+        {items.map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -105,6 +120,9 @@ export default function PreCallForm() {
         <p className="mx-auto mt-4 max-w-[520px] font-inter text-[16px] leading-[1.6] text-[#4b5563]">
           We&apos;ve emailed you a short confirmation. See you on your onboarding call.
         </p>
+        <div className="mx-auto mt-6 max-w-[560px]">
+          <ReadyList items={readyForCall(channels)} title="To keep the call quick, please have these ready:" />
+        </div>
       </div>
     );
   }
@@ -153,6 +171,7 @@ export default function PreCallForm() {
               </label>
             ))}
           </div>
+          <ReadyList items={readyForCall(channels)} title="To keep the call quick, please have these ready:" />
         </Section>
 
         <Section n={3} title="Getting your assistant ready">

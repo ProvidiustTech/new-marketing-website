@@ -42,3 +42,20 @@ export const LIMITS = {
   phone: 40,
   long: 1500,
 } as const;
+
+/**
+ * What to have ready on the call, shown under the channel picker as channels
+ * are ticked, on the thank-you screen, and in the confirmation email. Each
+ * item shows only when one of its channels is picked.
+ */
+export const READY_FOR_CALL: { text: string; when: Channel[] }[] = [
+  { text: "The phone with your business WhatsApp number on it", when: ["whatsapp"] },
+  {
+    text: "The login for the Facebook account that has full control of your business Page",
+    when: ["whatsapp", "messenger", "instagram"],
+  },
+  { text: "Your Instagram as a professional account, linked to your Facebook Page", when: ["instagram"] },
+];
+
+export const readyForCall = (channels: readonly Channel[]) =>
+  READY_FOR_CALL.filter((item) => item.when.some((c) => channels.includes(c))).map((item) => item.text);
