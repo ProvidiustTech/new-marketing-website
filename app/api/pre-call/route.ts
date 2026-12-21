@@ -1,7 +1,7 @@
 import { createHash } from "node:crypto";
 import type { EmailContent } from "@/lib/emailLayout";
 import { EMAIL_RE, field, MailNotConfiguredError, replyLink, sendFormEmails } from "@/lib/mailer";
-import { CHANNELS, DOCUMENTS, HELP_NEEDED, LIMITS, type Channel } from "@/lib/precall-questions";
+import { CHANNELS, DOCUMENTS, HELP_NEEDED, LIMITS, readyForCall, type Channel } from "@/lib/precall-questions";
 import { SALES_EMAIL } from "@/lib/site";
 import { countAttempt } from "@/lib/store";
 
@@ -117,6 +117,14 @@ export async function POST(request: Request) {
               : []),
             ...(help.length ? ["We'll reach out before the call to help with what you picked."] : []),
           ],
+          ...(readyForCall(channels).length
+            ? {
+                noteTitle: "To keep the call quick, please have these ready",
+                note: readyForCall(channels)
+                  .map((t, i) => `${i + 1}. ${t}`)
+                  .join("\n"),
+              }
+            : {}),
           afterButton: [
             "Please don't send passwords or codes by email or chat. You'll enter them yourself on the call.",
             "Questions in the meantime? Just reply to this email.",
