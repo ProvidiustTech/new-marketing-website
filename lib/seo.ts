@@ -140,18 +140,18 @@ export const softwareJsonLd = {
   offers: [
     {
       "@type": "Offer",
-      name: "Early Access Package",
+      name: "Free trial",
       price: "0",
       priceCurrency: "NGN",
-      description: "Free for 14 days.",
+      description: "Free for 15 days.",
       url: `${SITE_URL}/pricing`,
     },
     {
       "@type": "Offer",
-      name: "Annual subscription",
-      price: "200000",
+      name: "Pay as you go",
+      price: "15000",
       priceCurrency: "NGN",
-      description: "Fixed annual package, billed yearly.",
+      description: "500 customer conversations. No monthly subscription.",
       url: `${SITE_URL}/pricing`,
     },
   ],

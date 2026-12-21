@@ -19,9 +19,11 @@
 
 ## Pricing
 
-- Early Access Package: free for 14 days.
-- Pay as you go: charged by platform usage, with rates set upfront.
-- Fixed Package: ₦200,000 per year (about ₦16,667 a month), billed annually.
+- Free trial: 15 days, every feature included.
+- Pay as you go: ₦15,000 for 500 conversations. No monthly subscription, and conversations do not expire. This is the only plan.
+- A conversation is all the messages with one customer until they have been quiet for 24 hours.
+- 20 grace conversations after the trial or a paid pack finishes; they come off the next payment.
+- Paid by bank transfer.
 
 ## Pages
 
