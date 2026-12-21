@@ -154,6 +154,14 @@ export const softwareJsonLd = {
       description: "500 customer conversations. No monthly subscription.",
       url: `${SITE_URL}/pricing`,
     },
+    {
+      "@type": "Offer",
+      name: "Annual subscription",
+      price: "200000",
+      priceCurrency: "NGN",
+      description: "Fixed annual package, billed yearly.",
+      url: `${SITE_URL}/pricing`,
+    },
   ],
 };
 
