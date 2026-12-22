@@ -9,6 +9,7 @@ import FullControlBanner from "@/components/figma/FullControlBanner";
 import PageNav from "@/components/figma/PageNav";
 import SiteFooter from "@/components/figma/SiteFooter";
 import { Reveal, Words } from "@/components/motion";
+import { DASHBOARD_URL } from "@/lib/site";
 
 export const metadata: Metadata = pageMetadata({
   title: "Pricing: Pay As You Go AI Customer Support",
@@ -127,7 +128,7 @@ export default function PricingPage() {
             </p>
           </Reveal>
           <Reveal delay={0.5} className="flex flex-wrap justify-center gap-3">
-            <a href="/get-started" className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#146ef5] font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5">
+            <a href={DASHBOARD_URL} className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#146ef5] font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5">
               Get started
             </a>
             <a href="/contact-sales" className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#06b6d4] font-jakarta text-[14px] font-bold text-[#082249] transition hover:-translate-y-0.5">
@@ -157,7 +158,7 @@ export default function PricingPage() {
                   ]}
                 />
                 <div className="mt-auto pt-9">
-                  <a href="/get-started" className={cta}>
+                  <a href={DASHBOARD_URL} className={cta}>
                     Start free
                   </a>
                 </div>
@@ -187,7 +188,7 @@ export default function PricingPage() {
                   ]}
                 />
                 <div className="mt-auto pt-9">
-                  <a href="/get-started" className={cta}>
+                  <a href={DASHBOARD_URL} className={cta}>
                     Get started
                   </a>
                 </div>

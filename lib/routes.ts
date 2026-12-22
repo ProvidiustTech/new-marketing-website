@@ -21,7 +21,6 @@ export const PAGES: {
   { path: "/pricing", priority: 0.9, changeFrequency: "monthly" },
   { path: "/industries", priority: 0.8, changeFrequency: "monthly" },
   { path: "/blog", priority: 0.7, changeFrequency: "weekly" },
-  { path: "/get-started", priority: 0.7, changeFrequency: "yearly" },
   { path: "/contact-sales", priority: 0.6, changeFrequency: "yearly" },
   { path: "/tools/support-cost-calculator", priority: 0.7, changeFrequency: "yearly" },
   // Industry and channel pages, from lib/industries.ts and lib/channels.ts.

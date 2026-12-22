@@ -3,6 +3,7 @@
 import { motion } from "motion/react";
 import CtaButton from "./CtaButton";
 import { EASE } from "./motion";
+import { DASHBOARD_URL } from "@/lib/site";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -60,7 +61,7 @@ export default function Banner() {
         <h2 className="sr-only">Full control of your support</h2>
         <p className="sr-only">{COPY}</p>
         <a
-          href="#contact"
+          href={DASHBOARD_URL}
           aria-label="Get started"
           className="absolute left-[72.98%] top-[71.06%] h-[9.26%] w-[19.44%] rounded-full focus-visible:outline-2 focus-visible:outline-white"
         />

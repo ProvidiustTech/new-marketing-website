@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import { PACK_CONVERSATIONS, PACK_PRICE_NGN, TRIAL_DAYS, formatFromNgn } from "@/lib/currency";
+import { DASHBOARD_URL } from "@/lib/site";
 
 const CURRENCIES = ["NGN", "USD", "GBP", "EUR", "CAD", "AUD", "ZAR", "KES", "GHS", "INR", "AED"];
 
@@ -209,7 +210,7 @@ export default function SupportCostCalculator({ defaultCurrency }: { defaultCurr
           Prices are converted from naira at a fixed rate; see the pricing page for how pay as you go works.
         </p>
         <div className="flex flex-wrap gap-3">
-          <a href="/get-started" className="inline-flex h-12 items-center rounded-full bg-[#146ef5] px-8 font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5">
+          <a href={DASHBOARD_URL} className="inline-flex h-12 items-center rounded-full bg-[#146ef5] px-8 font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5">
             Get started free
           </a>
           <a href="/pricing" className="inline-flex h-12 items-center rounded-full border border-[#146ef5] bg-white px-8 font-jakarta text-[14px] font-bold text-[#146ef5] transition hover:-translate-y-0.5">

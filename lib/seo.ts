@@ -11,7 +11,6 @@ export const SITE_NAME = "Providiustech";
 export const LEGAL_NAME = "Providiustech";
 /** Other ways people write the name; kept only so searches for them still find the site. */
 export const NAME_ALIASES = ["Providius Tech", "ProvidiusTech", "Providius"];
-export const DASHBOARD_URL = "https://dashboard.providiustech.com";
 
 export const SITE_DESCRIPTION =
   "Providiustech gives your business AI-powered customer support agents that handle everyday conversations across WhatsApp, web chat, Instagram, Telegram, Facebook and email, so you can serve more customers without constantly growing your support team.";

@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import CtaButton from "./CtaButton";
 import { EASE, Words } from "./motion";
+import { DASHBOARD_URL } from "@/lib/site";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -241,7 +242,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.85, ease: EASE }}
           className="mt-6 md:mt-[22px]"
         >
-          <CtaButton href="https://dashboard.providiustech.com" />
+          <CtaButton href={DASHBOARD_URL} />
         </motion.div>
       </div>
 

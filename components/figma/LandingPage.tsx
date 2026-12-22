@@ -9,6 +9,7 @@ import { Reveal, Words } from "@/components/motion";
 import { getPost } from "@/lib/blog";
 import type { Card } from "@/lib/industries";
 import { SITE_URL, faqJsonLd } from "@/lib/seo";
+import { DASHBOARD_URL } from "@/lib/site";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -80,7 +81,7 @@ export default function LandingPage({
             <p>{body[0]}</p>
           </Reveal>
           <Reveal delay={0.5} className="flex flex-wrap justify-center gap-3">
-            <a href="/get-started" className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#146ef5] font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5">
+            <a href={DASHBOARD_URL} className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#146ef5] font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5">
               Get started
             </a>
             <a href="/contact-sales" className="inline-flex h-12 w-[209px] items-center justify-center rounded-full bg-[#06b6d4] font-jakarta text-[14px] font-bold text-[#082249] transition hover:-translate-y-0.5">

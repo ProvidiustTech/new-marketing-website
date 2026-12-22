@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { EASE } from "../motion";
 import CropImg from "./CropImg";
 import { ResourcesAccordion, ResourcesDropdown } from "../ResourcesMenu";
+import { DASHBOARD_URL } from "@/lib/site";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -153,7 +154,7 @@ export default function PageNav({
           <div className="flex items-center gap-3 lg:gap-8">
             {getStarted && (
               <Link
-                href="/get-started"
+                href={DASHBOARD_URL}
                 className="hidden h-[41px] items-center justify-center rounded-full bg-[#146ef5] px-7 font-sans text-[13px] font-semibold tracking-[-0.24px] text-white shadow-[0_8px_20px_rgba(20,110,245,0.35)] transition-transform hover:scale-[1.04] sm:flex"
               >
                 GET STARTED
@@ -218,7 +219,7 @@ export default function PageNav({
             })}
             {getStarted && (
               <Link
-                href="/get-started"
+                href={DASHBOARD_URL}
                 onClick={close}
                 className="mt-1 rounded-full bg-[#146ef5] px-4 py-3 text-center font-sans text-[13px] font-semibold text-white"
               >

@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
 import { EASE } from "./motion";
 import { ResourcesAccordion, ResourcesDropdown } from "./ResourcesMenu";
+import { DASHBOARD_URL } from "@/lib/site";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -81,7 +82,7 @@ export default function Nav() {
 
         <div className="flex items-center gap-2 lg:gap-8">
           <Link
-            href="/get-started"
+            href={DASHBOARD_URL}
             className="hidden h-[41px] items-center justify-center rounded-full bg-[#146ef5] px-7 text-[13px] font-semibold tracking-[-0.24px] text-white shadow-[0_8px_20px_rgba(20,110,245,0.35)] transition-transform hover:scale-[1.04] sm:flex"
           >
             GET STARTED
@@ -157,7 +158,7 @@ export default function Nav() {
               linkClassName="rounded-2xl px-4 py-2.5 text-[14px] text-white/85 hover:bg-white/10"
             />
             <Link
-              href="/get-started"
+              href={DASHBOARD_URL}
               onClick={close}
               className="mt-1 rounded-full bg-[#146ef5] px-4 py-3 text-center text-[13px] font-semibold text-white"
             >

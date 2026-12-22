@@ -53,3 +53,6 @@ export const CHAT_WIDGET = {
   greeting: "Hi! I'm Providia. How can we help you today?",
   position: "right" as "left" | "right",
 };
+
+/** The platform. Its home page is the sign-up form for the 15-day free trial; every Get started button goes here. */
+export const DASHBOARD_URL = "https://dashboard.providiustech.com";
