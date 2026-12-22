@@ -83,6 +83,8 @@ export type EmailContent = {
   details?: [string, string][];
   noteTitle?: string;
   note?: string;
+  /** Extra panels after the note, each a title and numbered steps (pre-call help guides). Not in the backend copy. */
+  sections?: { title: string; steps: string[]; note?: string }[];
   buttonText?: string;
   buttonUrl?: string;
   afterButton?: string[];
@@ -145,6 +147,18 @@ export function renderEmail(c: EmailContent): string {
           .join(""),
     );
   }
+  for (const sec of c.sections ?? []) {
+    body += panel(
+      panelTitle(sec.title) +
+        sec.steps
+          .map(
+            (t, i) =>
+              `<p class="em-text" style="margin:0 0 10px;font-family:${FONT};font-size:15px;line-height:1.6;color:${TEXT};"><strong class="em-strong" style="color:${NAVY_900};">${i + 1}.</strong> ${e(t)}</p>`,
+          )
+          .join("") +
+        (sec.note ? `<p class="em-muted" style="margin:6px 0 0;font-family:${FONT};font-size:14px;line-height:1.6;color:${MUTED};">${e(sec.note)}</p>` : ""),
+    );
+  }
   if (c.note) {
     body += panel(
       (c.noteTitle ? panelTitle(c.noteTitle) : "") +
@@ -205,6 +219,9 @@ ${STYLE}
 export function renderText(c: EmailContent): string {
   const lines = [c.headline, "", ...(c.paragraphs ?? []).flatMap((t) => [t, ""])];
   if (c.details?.length) lines.push(...(c.detailsTitle ? [c.detailsTitle] : []), ...c.details.map(([k, v]) => `${k}: ${v}`), "");
+  for (const sec of c.sections ?? []) {
+    lines.push(sec.title.toUpperCase(), ...sec.steps.map((t, i) => `${i + 1}. ${t}`), ...(sec.note ? [sec.note] : []), "");
+  }
   if (c.note) lines.push(...(c.noteTitle ? [`${c.noteTitle}:`] : []), c.note, "");
   if (c.buttonText && c.buttonUrl) lines.push(`${c.buttonText}: ${c.buttonUrl}`, "");
   lines.push(...(c.afterButton ?? []).flatMap((t) => [t, ""]), "--", `Providiustech | ${SITE_URL} | ${EMAIL}`, c.reason);

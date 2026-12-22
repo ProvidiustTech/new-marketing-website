@@ -46,7 +46,7 @@ function ReadyList({ items, title }: { items: string[]; title: string }) {
   );
 }
 
-function Checks({ name, options }: { name: string; options: string[] }) {
+function Checks({ name, options }: { name: string; options: readonly string[] }) {
   return (
     <div className="mt-3 grid gap-3 sm:grid-cols-2">
       {options.map((o) => (

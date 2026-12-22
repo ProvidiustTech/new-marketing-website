@@ -33,7 +33,7 @@ export const HELP_NEEDED = [
   "Linking Instagram to my Facebook Page",
   "Getting admin access to our Facebook Page",
   "Writing our FAQs or price list",
-];
+] as const;
 
 /** Character limits, shared by the page (maxLength) and the server (trimming). */
 export const LIMITS = {
