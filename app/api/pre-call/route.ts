@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
 import type { EmailContent } from "@/lib/emailLayout";
-import { EMAIL_RE, field, MailNotConfiguredError, replyLink, sendFormEmails } from "@/lib/mailer";
+import { EMAIL_RE, field, MailNotConfiguredError, replyLink, sendFormEmails, sendSiteMail } from "@/lib/mailer";
+import { guidesFor } from "@/lib/precall-guides";
 import { CHANNELS, DOCUMENTS, HELP_NEEDED, LIMITS, readyForCall, type Channel } from "@/lib/precall-questions";
 import { SALES_EMAIL } from "@/lib/site";
 import { countAttempt } from "@/lib/store";
@@ -115,7 +116,7 @@ export async function POST(request: Request) {
             ...(documents.length
               ? [`If you can, have these ready to share on the call: ${documents.join(", ").toLowerCase()}.`]
               : []),
-            ...(help.length ? ["We'll reach out before the call to help with what you picked."] : []),
+            ...(help.length ? ["We've sent you a separate email with step-by-step help for what you asked about."] : []),
           ],
           ...(readyForCall(channels).length
             ? {
@@ -135,7 +136,6 @@ export async function POST(request: Request) {
       "Pre-call form",
       answers,
     );
-    return json({ ok: true });
   } catch (err) {
     console.error("Pre-call form:", err);
     if (err instanceof MailNotConfiguredError) {
@@ -143,4 +143,44 @@ export async function POST(request: Request) {
     }
     return json({ error: "We couldn't send your answers right now. Please try again shortly." }, 502);
   }
+
+  // Step-by-step guides for each "help before the call" item, as a separate
+  // email so it's easy to find later. Reply-To is the sales inbox. A failure
+  // here is logged only: the team already has the answers.
+  const guides = guidesFor(help);
+  if (guides.length) {
+    try {
+      await sendSiteMail({
+        to: email,
+        replyTo: SALES_EMAIL,
+        subject: "Step-by-step help before your Providiustech call",
+        content: {
+          label: "Before your call",
+          headline: `Here's how to get set up, ${contactName}`,
+          preheader: `Steps for: ${guides.map((g) => g.title.toLowerCase()).join("; ")}.`,
+          paragraphs: [
+            `You asked for help with ${guides.length === 1 ? "one thing" : `${guides.length} things`} before your onboarding call. Here are the steps for each. Most take about 5 minutes.`,
+          ],
+          sections: guides,
+          ...(readyForCall(channels).length
+            ? {
+                noteTitle: "Have these ready for the call",
+                note: readyForCall(channels)
+                  .map((t, i) => `${i + 1}. ${t}`)
+                  .join("\n"),
+              }
+            : {}),
+          afterButton: [
+            "Stuck on a step? Reply to this email with a screenshot and we'll help.",
+            "Please don't send passwords or codes by email or chat. You'll enter them yourself on the call.",
+          ],
+          reason: "You received this email because you asked for help on the Providiustech pre-call form.",
+        },
+      });
+    } catch (err) {
+      console.error("Pre-call form: help guide email failed (team was notified)", err);
+    }
+  }
+
+  return json({ ok: true });
 }
