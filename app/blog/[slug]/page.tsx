@@ -10,6 +10,7 @@ import { Reveal, Words } from "@/components/motion";
 import { POSTS, formatPostDate, getPost } from "@/lib/blog";
 import { CONTENT, readMinutes, type Block } from "@/lib/blog-content";
 import { SITE_NAME, SITE_URL, pageMetadata } from "@/lib/seo";
+import { DASHBOARD_URL } from "@/lib/site";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -136,7 +137,7 @@ export default async function ArticlePage({ params }: PageProps<"/blog/[slug]">)
             ))}
             <div className="mt-10 flex flex-wrap gap-3">
               <a
-                href="/get-started"
+                href={DASHBOARD_URL}
                 className="inline-flex h-12 items-center rounded-full bg-[#146ef5] px-9 font-jakarta text-[14px] font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#2b7cff]"
               >
                 Get started

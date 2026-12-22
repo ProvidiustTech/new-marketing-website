@@ -1,13 +1,14 @@
 "use client";
 
 import { motion } from "motion/react";
+import { DASHBOARD_URL } from "@/lib/site";
 
 /**
  * The cyan "Get started" pill with the darker chevron tail peeking out
  * behind it, exactly as layered in the design.
  */
 export default function CtaButton({
-  href = "#contact",
+  href = DASHBOARD_URL,
   className = "",
 }: {
   href?: string;

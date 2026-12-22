@@ -4,6 +4,7 @@ import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 import { EASE, Reveal, Words } from "../motion";
 import { cq, pct } from "./frame";
+import { DASHBOARD_URL } from "@/lib/site";
 
 /* eslint-disable @next/next/no-img-element */
 
@@ -96,7 +97,7 @@ export default function FullControlBanner({
 
           {/* Get started pill (front) */}
           <motion.a
-            href="/get-started"
+            href={DASHBOARD_URL}
             className="group absolute bg-[#20edff]"
             style={{ left: pct(836, W), top: pct(319, H), width: pct(175, W), height: pct(41, H), borderRadius: cq(24, W) }}
             initial={{ opacity: 0, x: -16 }}
@@ -136,7 +137,7 @@ export default function FullControlBanner({
           </h3>
           <p className="font-sans text-[15px] leading-[1.3]">{body.join(" ")}</p>
           <a
-            href="/get-started"
+            href={DASHBOARD_URL}
             className="flex h-[41px] w-fit items-center gap-3 rounded-[24px] bg-[#20edff] pl-4 pr-1 font-sans text-[13px] font-semibold text-[#03294a]"
           >
             GET STARTED

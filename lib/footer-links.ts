@@ -1,3 +1,5 @@
+import { DASHBOARD_URL } from "./site";
+
 /** Footer link columns, shared by the home page footer and the inner pages' footer. */
 export const FOOTER_COLUMNS: { title: string; links: [label: string, href: string][] }[] = [
   {
@@ -22,7 +24,7 @@ export const FOOTER_COLUMNS: { title: string; links: [label: string, href: strin
     links: [
       ["About us", "/#about"],
       ["Blog", "/blog"],
-      ["Get started", "/get-started"],
+      ["Get started", DASHBOARD_URL],
       ["Contact sales", "/contact-sales"],
     ],
   },

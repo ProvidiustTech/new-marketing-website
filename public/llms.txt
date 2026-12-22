@@ -33,7 +33,7 @@
 - [Pricing](https://www.providiustech.com/pricing): plans and pricing FAQs
 - [Industries](https://www.providiustech.com/industries): how it works for each industry
 - [Blog](https://www.providiustech.com/blog): articles on AI, agentic systems and customer support
-- [Get started](https://www.providiustech.com/get-started): create a business account
+- [Get started](https://dashboard.providiustech.com): create a business account and start the 15-day free trial
 - [Contact sales](https://www.providiustech.com/contact-sales): talk to sales or book a demo
 - [Support cost calculator](https://www.providiustech.com/tools/support-cost-calculator): free tool to estimate time and money spent answering customer messages
 
