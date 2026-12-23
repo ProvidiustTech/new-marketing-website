@@ -1,10 +1,9 @@
-import { createHash } from "node:crypto";
 import type { EmailContent } from "@/lib/emailLayout";
+import { greetingName, mayConfirm, readForm, tooMany } from "@/lib/formGuard";
 import { EMAIL_RE, field, MailNotConfiguredError, replyLink, sendFormEmails, sendSiteMail } from "@/lib/mailer";
 import { guidesFor } from "@/lib/precall-guides";
 import { CHANNELS, DOCUMENTS, HELP_NEEDED, LIMITS, readyForCall, type Channel } from "@/lib/precall-questions";
 import { SALES_EMAIL } from "@/lib/site";
-import { countAttempt } from "@/lib/store";
 
 // Pre-call form (/before-your-call): the link Tunde sends a business after it
 // signs up, to get it ready for the onboarding call. Checks the answers against
@@ -14,9 +13,7 @@ import { countAttempt } from "@/lib/store";
 
 const json = (body: unknown, status = 200) => Response.json(body, { status });
 
-const MAX_BODY = 20_000; // bytes
 const MIN_FILL_MS = 4_000; // faster than this is a bot
-const MAX_PER_HOUR = 5; // per IP
 
 /** Keeps only values from the allowed list. */
 const pickMany = (v: unknown, allowed: readonly string[]) =>
@@ -25,23 +22,9 @@ const pickMany = (v: unknown, allowed: readonly string[]) =>
 const CHANNEL_IDS = CHANNELS.map((c) => c.id);
 const channelLabel = (id: Channel) => CHANNELS.find((c) => c.id === id)!.label;
 
-function ipHash(request: Request) {
-  const ip = (request.headers.get("x-forwarded-for") ?? "").split(",")[0].trim() || "unknown";
-  return createHash("sha256").update(`${process.env.IP_HASH_SALT ?? "providiustech-precall"}:${ip}`).digest("hex").slice(0, 24);
-}
-
 export async function POST(request: Request) {
-  if (Number(request.headers.get("content-length") ?? 0) > MAX_BODY) return json({ error: "That's more than this form takes." }, 413);
-
-  let input: Record<string, unknown>;
-  try {
-    const raw = await request.text();
-    if (raw.length > MAX_BODY) return json({ error: "That's more than this form takes." }, 413);
-    input = JSON.parse(raw);
-    if (!input || typeof input !== "object" || Array.isArray(input)) throw new Error();
-  } catch {
-    return json({ error: "Invalid request." }, 400);
-  }
+  const { input, refused } = await readForm(request);
+  if (refused) return refused;
 
   // Spam checks. Bots get a normal-looking success so they don't retry.
   const tooFast = typeof input.startedAt !== "number" || Date.now() - input.startedAt < MIN_FILL_MS;
@@ -63,8 +46,8 @@ export async function POST(request: Request) {
   const documents = pickMany(input.documents, DOCUMENTS);
   const help = pickMany(input.help, HELP_NEEDED);
 
-  const rate = await countAttempt("pre-call", ipHash(request));
-  if (rate > MAX_PER_HOUR) return json({ error: "Too many submissions from this connection. Please try again in an hour." }, 429);
+  const limited = await tooMany(request, "pre-call");
+  if (limited) return limited;
 
   const list = (v: string[]) => (v.length ? v.join(", ") : "-");
   const details: [string, string][] = [
@@ -109,7 +92,7 @@ export async function POST(request: Request) {
         subject: "We've got your answers. See you on the call",
         content: {
           label: "Before your call",
-          headline: `Thanks, ${contactName}`,
+          headline: greetingName(contactName) ? `Thanks, ${contactName}` : "Thanks",
           preheader: "We've got your answers for your onboarding call.",
           paragraphs: [
             "We've got your answers, thank you.",
@@ -148,7 +131,7 @@ export async function POST(request: Request) {
   // email so it's easy to find later. Reply-To is the sales inbox. A failure
   // here is logged only: the team already has the answers.
   const guides = guidesFor(help);
-  if (guides.length) {
+  if (guides.length && (await mayConfirm(email))) {
     try {
       await sendSiteMail({
         to: email,
@@ -156,7 +139,7 @@ export async function POST(request: Request) {
         subject: "Step-by-step help before your Providiustech call",
         content: {
           label: "Before your call",
-          headline: `Here's how to get set up, ${contactName}`,
+          headline: greetingName(contactName) ? `Here's how to get set up, ${contactName}` : "Here's how to get set up",
           preheader: `Steps for: ${guides.map((g) => g.title.toLowerCase()).join("; ")}.`,
           paragraphs: [
             `You asked for help with ${guides.length === 1 ? "one thing" : `${guides.length} things`} before your onboarding call. Here are the steps for each. Most take about 5 minutes.`,

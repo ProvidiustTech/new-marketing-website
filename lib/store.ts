@@ -6,10 +6,10 @@ import { randomUUID } from "node:crypto";
  * KV_REST_API_URL and KV_REST_API_TOKEN by itself. This talks to Upstash's
  * REST API with fetch, so no database package is needed.
  *
- * Keys, per form ("get-started", "contact-sales", "contact", "pre-call"):
+ * Keys, per form ("contact-sales", "contact", "demo-request", "pre-call"):
  *   submissions:<form>:<id>   one submission as JSON: what was sent, to whom, email status
- *   submissions:<form>        list of ids, newest first (LRANGE submissions:get-started 0 49)
- *   ratelimit:<form>:<ip>:<h> submissions from one hashed IP in one hour
+ *   submissions:<form>        list of ids, newest first (LRANGE submissions:contact 0 49)
+ *   ratelimit:<what>:<window> how often something happened in one time window (lib/formGuard.ts)
  *
  * If the store isn't set up or is down, saving is skipped and logged and the
  * email still goes: a lead is never lost because the backup failed.
@@ -72,18 +72,34 @@ export async function saveSubmission(sub: Submission, isNew: boolean): Promise<b
   }
 }
 
-/** Counts this submission against the hourly limit. Returns the count so far, or 0 if the store is off or fails. */
-export async function countAttempt(form: string, ipHash: string): Promise<number> {
-  if (!storeConfigured()) return 0;
-  const key = `ratelimit:${form}:${ipHash}:${Math.floor(Date.now() / 3_600_000)}`;
+// Used when the store is missing or down. Each server only sees its own
+// visitors, so this is a weaker limit, but it is better than none.
+const localCounts = new Map<string, { count: number; until: number }>();
+
+function countLocally(key: string, seconds: number) {
+  const now = Date.now();
+  if (localCounts.size > 5_000) {
+    for (const [k, v] of localCounts) if (v.until <= now) localCounts.delete(k);
+    if (localCounts.size > 5_000) localCounts.clear();
+  }
+  const entry = localCounts.get(key) ?? { count: 0, until: now + seconds * 1000 };
+  entry.count += 1;
+  localCounts.set(key, entry);
+  return entry.count;
+}
+
+/** Counts one more of `what` in the current window of `seconds`, and returns the count so far. Never throws. */
+export async function countAttempt(what: string, seconds: number): Promise<number> {
+  const key = `ratelimit:${what}:${Math.floor(Date.now() / (seconds * 1000))}`;
+  if (!storeConfigured()) return countLocally(key, seconds);
   try {
     const [count] = await pipeline([
       ["INCR", key],
-      ["EXPIRE", key, 3600],
+      ["EXPIRE", key, seconds],
     ]);
-    return Number(count) || 0;
+    return Number(count) || countLocally(key, seconds);
   } catch (err) {
-    console.error(`${form} form: rate limit check failed`, err);
-    return 0;
+    console.error(`Limit check for ${what.split(":")[0]} failed, counting on this server only`, err);
+    return countLocally(key, seconds);
   }
 }
