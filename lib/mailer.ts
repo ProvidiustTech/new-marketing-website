@@ -1,5 +1,6 @@
 import nodemailer from "nodemailer";
 import { type EmailContent, renderEmail, renderText } from "@/lib/emailLayout";
+import { mayConfirm } from "@/lib/formGuard";
 import { newSubmission, saveSubmission } from "@/lib/store";
 
 // Shared SMTP sender for the website forms (Resend's SMTP relay). Required env
@@ -13,7 +14,9 @@ import { newSubmission, saveSubmission } from "@/lib/store";
 // Every form submission sends two branded emails:
 //   1. the team notification (support@ or sales@), with Reply-To set to the
 //      person who filled the form, so hitting Reply answers them directly;
-//   2. a confirmation to that person, so they know it arrived.
+//   2. a confirmation to that person, so they know it arrived. Anyone can type
+//      anyone's address into a form, so it never repeats what was typed, and
+//      lib/formGuard.ts limits how many go out.
 // The request fails only if the team notification fails: a lead must never be
 // lost silently. A failed confirmation is logged and otherwise ignored.
 //
@@ -21,7 +24,7 @@ import { newSubmission, saveSubmission } from "@/lib/store";
 // emails go, with the email's status updated after. If the backup can't be
 // saved, the emails still go and the failure is logged.
 
-export const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+export const EMAIL_RE = /^[^\s@,;:<>()"]+@[^\s@,;:<>()"]+\.[^\s@,;:<>()"]+$/;
 
 /** Trims a string field from a JSON body and caps its length; anything else becomes "". */
 export const field = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max) : "");
@@ -57,7 +60,7 @@ export async function sendSiteMail({ to, replyTo, subject, content }: Mail) {
   });
 }
 
-/** "Get started form" -> "get-started": the form's key in the backup store. */
+/** "Contact sales form" -> "contact-sales": the form's key in the backup store. */
 const formKey = (formName: string) =>
   formName
     .toLowerCase()
@@ -91,7 +94,8 @@ export async function sendFormEmails(team: Mail, confirmation: Mail, formName: s
   }
 
   try {
-    await sendSiteMail(confirmation);
+    if (await mayConfirm(confirmation.to)) await sendSiteMail(confirmation);
+    else console.warn(`${formName}: confirmation skipped, limit reached (team was notified)`, backup.id);
   } catch (err) {
     console.error(`${formName}: confirmation email failed (team was notified)`, err);
   }

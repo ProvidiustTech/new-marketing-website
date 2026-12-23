@@ -3,8 +3,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { CHANNELS, DOCUMENTS, HELP_NEEDED, LIMITS, readyForCall, type Channel } from "@/lib/precall-questions";
 
-// Styling copied from the marketing site's Get started form
-// (components/figma/GetStartedForm.tsx) so the two look the same.
+// Styled like the site's other sign-up and contact cards.
 const label = "font-inter text-[16px] leading-[1.3] text-[#1e1e1e]";
 const hint = "mt-1 block font-inter text-[13px] leading-[1.4] text-[#6b7280]";
 // 16px text on phones: iPhone Safari zooms the page in when you tap a field

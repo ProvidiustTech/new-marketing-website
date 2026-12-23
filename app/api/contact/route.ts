@@ -1,3 +1,4 @@
+import { greetingName, readForm, tooMany } from "@/lib/formGuard";
 import { EMAIL_RE, field, MailNotConfiguredError, replyLink, sendFormEmails } from "@/lib/mailer";
 import { EMAIL } from "@/lib/site";
 
@@ -7,12 +8,8 @@ import { EMAIL } from "@/lib/site";
 const json = (body: unknown, status = 200) => Response.json(body, { status });
 
 export async function POST(request: Request) {
-  let input: Record<string, unknown>;
-  try {
-    input = await request.json();
-  } catch {
-    return json({ error: "Invalid request." }, 400);
-  }
+  const { input, refused } = await readForm(request);
+  if (refused) return refused;
 
   const name = field(input.name, 120);
   const email = field(input.email, 200);
@@ -21,6 +18,9 @@ export async function POST(request: Request) {
 
   if (!name) return json({ error: "Please enter your name." }, 400);
   if (!EMAIL_RE.test(email)) return json({ error: "Please enter a valid email address." }, 400);
+
+  const limited = await tooMany(request, "contact");
+  if (limited) return limited;
 
   const subject = `Website enquiry from ${name}`;
   const details: [string, string][] = [
@@ -56,15 +56,11 @@ export async function POST(request: Request) {
         subject: "We got your message",
         content: {
           label: "Message received",
-          headline: `Thanks, ${name}. We got your message.`,
+          headline: greetingName(name) ? `Thanks, ${name}. We got your message.` : "Thanks. We got your message.",
           preheader: "Our team will get back to you within one business day.",
           paragraphs: [
             "Thanks for reaching out to Providiustech. Our team will get back to you within one business day.",
-            "Here is a copy of what you sent us:",
           ],
-          details,
-          noteTitle: "Your message",
-          note: message || "(no message)",
           afterButton: ["Need to add something? Just reply to this email."],
           reason: "You received this email because you contacted us through providiustech.com.",
         },
